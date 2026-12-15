@@ -1,0 +1,5 @@
+:HL["/_next/static/chunks/07-p-xislw1kq.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"quando-e-como-reajustar-precos","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
+0:{"b":"MUUGdkA8lU4yN0ZkW6mVV","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
