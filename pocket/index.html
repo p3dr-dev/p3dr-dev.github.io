@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POCKET - Template de Gestão Financeira | Next.js + Prisma + NextAuth</title>
+<meta name="description" content="Template completo de app de finanças pessoais em Next.js 16, React 19, Prisma e NextAuth, com PWA, 12 módulos prontos, migrações e seeds.">
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#0b0d12; color:#e6e8ee; line-height:1.6; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 48px 16px 72px; }
+  h1 { font-size: clamp(28px, 4.5vw, 40px); line-height:1.15; margin: 0 0 12px; }
+  h1 span { color:#7c5cff; }
+  .sub { color:#9aa3b2; font-size: 18px; margin: 0 0 26px; }
+  .btn { display:inline-block; background:#7c5cff; color:#fff; text-decoration:none; padding: 14px 26px; border-radius: 12px; font-weight: 700; }
+  .price { font-size: 24px; font-weight: 800; margin-right: 12px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 34px 0; }
+  .card { background:#141824; border:1px solid #232838; border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin:0 0 6px; font-size: 15px; }
+  .card p { margin:0; color:#9aa3b2; font-size: 14px; }
+  .stack { display:flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0; }
+  .tag { background:#141824; border:1px solid #232838; border-radius: 999px; padding: 4px 12px; font-size: 13px; color:#c9cfdb; }
+  code { background:#141824; border:1px solid #232838; border-radius: 6px; padding: 2px 6px; font-size: 13px; }
+  pre { background:#141824; border:1px solid #232838; border-radius: 10px; padding: 14px 16px; overflow:auto; font-size: 13px; }
+  .muted { color:#9aa3b2; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span>POCKET</span> - Template de Gestão Financeira</h1>
+  <p class="sub">Lance seu app de finanças pessoais com sua marca, sem começar do zero: 12 módulos prontos em Next.js 16 + Prisma + NextAuth + PWA.</p>
+  <div><span class="price">R$ 97,00</span><a class="btn" href="https://pay.hotmart.com/L108983137M">Comprar agora</a></div>
+  <p class="muted" style="margin-top:10px">Compra segura pela Hotmart - acesso imediato ao arquivo após o pagamento.</p>
+
+  <div class="grid">
+    <div class="card"><h3>12 módulos prontos</h3><p>Dashboard, contas, transações, categorias, dívidas, metas, investimentos, assinaturas, configurações, admin, login e registro.</p></div>
+    <div class="card"><h3>Banco incluído</h3><p>Schema Prisma, migrações e seeds de exemplo - SQLite por padrão, pronto para trocar de provider.</p></div>
+    <div class="card"><h3>Autenticação</h3><p>NextAuth já integrado com sessão, cadastro e rotas protegidas.</p></div>
+    <div class="card"><h3>PWA instalável</h3><p>O app pode ser instalado no celular e no desktop.</p></div>
+    <div class="card"><h3>Extras</h3><p>Importação de extratos em PDF, command bar, tema e layout responsivo.</p></div>
+    <div class="card"><h3>Seu, personalizável</h3><p>Troque marca, cores e módulos. O código é entregue completo, sem ofuscação.</p></div>
+  </div>
+
+  <img src="pocket-dashboard.jpeg" alt="Dashboard do POCKET rodando" style="width:100%;border-radius:12px;border:1px solid #232838;margin:22px 0">
+
+  <div class="stack">
+    <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span>
+    <span class="tag">Prisma</span><span class="tag">NextAuth</span><span class="tag">PWA</span>
+  </div>
+
+  <h2>Como começar</h2>
+  <pre>npm install
+cp .env.example .env
+npm run db:push
+npm run db:seed
+npm run dev</pre>
+  <p class="muted">Entrega: ZIP com o código-fonte completo, schema Prisma, migrações, seeds e guia de setup. Para desenvolvedores e empreendedores.</p>
+  <p class="muted">É afiliado ou criador de conteúdo? Divulgue o POCKET e ganhe <strong>40% de comissão</strong>: <a href="https://affiliate.hotmart.com/affiliate-recruiting/view/4712P108983158" style="color:#7c5cff">quero ser afiliado</a>.</p>
+</div>
+</body>
+</html>
