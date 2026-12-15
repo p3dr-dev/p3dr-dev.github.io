@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/07-p-xislw1kq.css","style"]
+:HL["/_next/static/chunks/1knghtqh0j_rp.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"nicho","t":"d","k":"revenda-de-utilidades","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"calculadora-de-precificacao","h":131136,"c":"$Q2"}]]
-0:{"b":"qoLc3dSABtnmegyUEYpnu","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"aAe-UTfgUCzLa_U3UISpf","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
