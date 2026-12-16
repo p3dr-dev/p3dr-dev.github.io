@@ -12,23 +12,16 @@
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css">
-<link rel="canonical" href="https://p3dr-dev.github.io/monta-setup/">
-  <meta property="og:url" content="https://p3dr-dev.github.io/monta-setup/">
-  <meta property="og:locale" content="pt_BR">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Monta Setup - monte seu PC por especificação e preço real">
-  <meta name="twitter:description" content="Monte o PC e o setup com especificações reais, checagem de compatibilidade e preços reais. Grátis, no navegador.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Monta Setup",
-    "description": "Montador de PC por especificação e preço: base de 1055 peças, checagem de compatibilidade (socket, memória, gabinete, consumo x fonte).",
-    "url": "https://p3dr-dev.github.io/monta-setup/",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Web",
-    "inLanguage": "pt-BR",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Preciso instalar algo para usar o Monta Setup?", "acceptedAnswer": { "@type": "Answer", "text": "Nao. E um unico site: abra no navegador do celular ou do PC e use." } },
+      { "@type": "Question", "name": "Meus dados vao para algum servidor?", "acceptedAnswer": { "@type": "Answer", "text": "Nao. Tudo fica no seu navegador e no link da pagina (#s=...&p=...&e=...)." } },
+      { "@type": "Question", "name": "Marca e condicao (novo ou usado) entram no preco?", "acceptedAnswer": { "@type": "Answer", "text": "Nao. A conta olha especificacao e preco - a diferenca fica por sua conta na hora de escolher o anuncio." } },
+      { "@type": "Question", "name": "O Monta Setup funciona sem internet?", "acceptedAnswer": { "@type": "Answer", "text": "A ferramenta sim; so os links de loja e as fontes precisam de conexao." } }
+    ]
   }
   </script>
 </head>
@@ -147,7 +140,7 @@
       <h3>Índice e custo-benefício</h3>
       <p>O desempenho relativo é uma <em>estimativa</em> a partir de benchmarks públicos - não é medido por este site. Specs numéricas têm direção: ↑ quanto mais melhor, ↓ quanto menos melhor. O ranking de valor divide desempenho por preço, sem marca.</p>
       <h3>Preços</h3>
-      <p>Os preços de referência são um retrato de busca pública em 12/12/2026 e mudam todo dia. Cada card tem links diretos para as lojas, e o campo aceita o preço que você encontrar - novo ou usado. Peça sem referência confiável fica <em>sem preço</em> até você informar.</p>
+      <p>Os preços de referência são um retrato de busca pública em 12/12/2026 e mudam todo dia. Cada card tem links para as lojas, e o campo aceita o preço que você encontrar - novo ou usado. Oferta verificada (link direto do produto, preço lido na loja, data e estoque) aparece no lugar da busca. Peça sem referência confiável fica <em>sem preço</em> até você informar.</p>
       <h3>Compatibilidade</h3>
       <p>O site checa socket, tipo de memória, formato da placa no gabinete, comprimento da GPU, altura do cooler, consumo x fonte, ECC REG, vídeo integrado e avisos de BIOS. O que não é público fica como <code>n/d</code>, nunca inventado.</p>
       <h3>Atalhos</h3>
@@ -158,6 +151,18 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="max-width:760px;margin:24px auto;padding:0 16px;font-family:system-ui,sans-serif;color:#e6e8ee">
+      <h1>Monta Setup - monte seu PC por especificação e preço</h1>
+      <p>O Monta Setup monta o seu PC peça por peça olhando só especificação e preço: socket, tipo de memória (DDR3/DDR4/DDR5), formato da placa no gabinete, comprimento da GPU, altura do cooler e consumo x fonte. A base tem mais de mil peças, de plataformas atuais a antigas, e aceita o preço que você encontrar no anúncio - novo ou usado.</p>
+      <h2>Perguntas frequentes</h2>
+      <p><strong>Preciso instalar algo?</strong> Não. É um único site: abra no navegador do celular ou do PC e use.</p>
+      <p><strong>Meus dados vão para algum servidor?</strong> Não. Tudo fica no seu navegador e no link da página (#s=...&amp;p=...&amp;e=...).</p>
+      <p><strong>Marca e condição (novo/usado) entram no preço?</strong> Não. A conta olha especificação e preço - a diferença fica por sua conta na hora de escolher o anúncio.</p>
+      <p><strong>Funciona sem internet?</strong> A ferramenta sim; só os links de loja e as fontes precisam de conexão.</p>
+    </div>
+  </noscript>
 
   <script src="data.js"></script>
   <script src="engine.js"></script>
