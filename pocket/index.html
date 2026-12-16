@@ -102,7 +102,8 @@
 
   <h2>Como começar</h2>
   <pre>npm install
-cp .env.example .env
+docker compose up -d      # sobe o PostgreSQL local (porta 5432)
+# crie o .env com POSTGRES_PRISMA_URL, POSTGRES_URL_NON_POOLING, AUTH_SECRET
 npm run db:push
 npm run db:seed
 npm run dev</pre>
