@@ -52,6 +52,18 @@
 <meta name="twitter:title" content="SLIT.IO - Template de Portal de Ferramentas | Astro + React + PWA">
 <meta name="twitter:description" content="Template completo de portal de ferramentas online: 12 utilitários no navegador, 6 idiomas, PWA e i18n prontos. R$ 67.">
 <meta name="twitter:image" content="https://p3dr-dev.github.io/slitio/slitio-home.jpeg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Preciso saber Astro para usar o SLIT.IO?", "acceptedAnswer": { "@type": "Answer", "text": "Nao para rodar - o projeto ja vem funcionando. Para personalizar a marca e as traducoes, o basico de Astro e React ajuda; o README de setup acompanha o pacote." } },
+    { "@type": "Question", "name": "Onde consigo hospedar o SLIT.IO?", "acceptedAnswer": { "@type": "Answer", "text": "Em qualquer host estatico: GitHub Pages, Vercel, Netlify ou VPS. O build gera a pasta dist/ pronta para publicar." } },
+    { "@type": "Question", "name": "As ferramentas rodam no servidor?", "acceptedAnswer": { "@type": "Answer", "text": "Nao - 100 por cento no navegador do usuario. Nenhum arquivo e enviado para servidor, o que tambem dispensa banco de dados." } },
+    { "@type": "Question", "name": "Posso usar num projeto comercial?", "acceptedAnswer": { "@type": "Answer", "text": "Sim - licenca MIT: voce compra o codigo-fonte completo e pode adapta-lo para o seu negocio ou dos seus clientes." } }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -79,6 +91,12 @@
     <img src="slitio-home.jpeg" alt="Página inicial do portal SLIT.IO" style="width:100%;border-radius:12px;border:1px solid #232838">
     <img src="slitio-ferramenta.jpeg" alt="Ferramenta de compressão de mídia do SLIT.IO" style="width:100%;border-radius:12px;border:1px solid #232838">
   </div>
+
+  <h2>Perguntas frequentes</h2>
+  <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">Preciso saber Astro para usar?</summary><p class="muted">Não para rodar - o projeto já vem funcionando. Para personalizar a marca e as traduções, o básico de Astro e React ajuda; o README de setup acompanha o pacote.</p></details>
+  <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">Onde consigo hospedar o SLIT.IO?</summary><p class="muted">Em qualquer host estático: GitHub Pages, Vercel, Netlify ou VPS. O build gera a pasta dist/ pronta para publicar.</p></details>
+  <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">As ferramentas rodam no servidor?</summary><p class="muted">Não - 100% no navegador do usuário. Nenhum arquivo é enviado para servidor, o que também dispensa banco de dados.</p></details>
+  <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">Posso usar num projeto comercial?</summary><p class="muted">Sim - licença MIT: você compra o código-fonte completo e pode adaptá-lo para o seu negócio ou dos seus clientes.</p></details>
 
   <h2>Como rodar</h2>
   <pre>npm install
