@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monta Setup - monte seu PC por especificação e preço real</title>
+  <meta name="description" content="Monte seu PC com especificações técnicas reais, checagem de compatibilidade e preços reais. Marca e condição (novo ou usado) não entram na conta.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#08090c">
+  <meta property="og:title" content="Monta Setup - monte seu PC por especificação e preço real">
+  <meta property="og:description" content="Monte o PC e o setup com especificações reais, checagem de compatibilidade e preços reais. Marca e condição não entram na conta.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://p3dr-dev.github.io/monta-setup/">
+  <meta property="og:url" content="https://p3dr-dev.github.io/monta-setup/">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Monta Setup - monte seu PC por especificação e preço real">
+  <meta name="twitter:description" content="Monte o PC e o setup com especificações reais, checagem de compatibilidade e preços reais. Grátis, no navegador.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Monta Setup",
+    "description": "Montador de PC por especificação e preço: base de 1055 peças, checagem de compatibilidade (socket, memória, gabinete, consumo x fonte).",
+    "url": "https://p3dr-dev.github.io/monta-setup/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" id="logoMark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <strong>Monta Setup</strong>
+        <span>especificação real · preço real · marca irrelevante</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="openRequests" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8 10h8M8 14h5"/></svg>
+        Pedidos
+      </button>
+      <button class="btn" id="openHelp" type="button" aria-label="Ajuda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.5 2.3c-.7.35-1.1.8-1.1 1.65"/><path d="M12 16.8h.01"/></svg>
+        Ajuda
+      </button>
+      <button class="btn" id="openCatalog" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Catálogo
+      </button>
+      <button class="btn btn-primary" id="openOptimizer" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>
+        Otimizar por orçamento
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="rail" id="rail" aria-label="Categorias de peças"></nav>
+    <section class="board" id="board" aria-live="polite">
+      <div id="boardHead"></div>
+      <div id="boardToolbar"></div>
+      <div class="cards" id="cardGrid"></div>
+    </section>
+    <aside class="summary" id="summary" aria-label="Seu setup"></aside>
+  </main>
+
+  <div class="comparebar" id="compareBar" hidden></div>
+
+  <dialog id="optimizerDialog" class="dialog">
+    <div class="dialog-head">
+      <h2>Otimizar por orçamento</h2>
+      <button class="icon-btn" id="closeOptimizer" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="dialog-body" id="optimizerBody"></div>
+  </dialog>
+
+  <dialog id="compareDialog" class="dialog">
+    <div class="dialog-head">
+      <h2>Comparar peças</h2>
+      <button class="icon-btn" id="closeCompare" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="dialog-body" id="compareBody"></div>
+  </dialog>
+
+  <dialog id="buildsDialog" class="dialog">
+    <div class="dialog-head">
+      <h2>Comparar builds</h2>
+      <button class="icon-btn" id="closeBuilds" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="dialog-body" id="buildsBody"></div>
+  </dialog>
+
+  <dialog id="requestDialog" class="dialog">
+    <div class="dialog-head">
+      <h2>Pedidos ao assistente</h2>
+      <button class="icon-btn" id="closeRequests" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="dialog-body" id="requestBody"></div>
+  </dialog>
+
+  <dialog id="jsonDialog" class="dialog">
+    <div class="dialog-head">
+      <h2>Build em JSON</h2>
+      <button class="icon-btn" id="closeJson" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label for="jsonText">Copie para guardar, cole para carregar</label>
+        <textarea id="jsonText" class="input code-area" spellcheck="false"></textarea>
+      </div>
+      <div class="json-actions">
+        <button type="button" class="btn btn-small" id="jsonCopy">copiar</button>
+        <button type="button" class="btn btn-small" id="jsonDownload">baixar .json</button>
+        <button type="button" class="btn btn-small btn-primary" id="jsonApply">aplicar JSON</button>
+      </div>
+      <p class="opt-hint">Inclui peças escolhidas, discos extras e os preços que você informou.</p>
+    </div>
+  </dialog>
+
+  <dialog id="catalogDialog" class="dialog dialog-wide">
+    <div class="dialog-head">
+      <h2>Catálogo</h2>
+      <button class="icon-btn" id="closeCatalog" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="dialog-body" id="catalogBody"></div>
+  </dialog>
+
+  <dialog id="helpDialog" class="dialog">
+    <div class="dialog-head">
+      <h2>Como o Monta Setup funciona</h2>
+      <button class="icon-btn" id="closeHelp" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="dialog-body help-body">
+      <p class="help-stats" id="helpStats"></p>
+      <p><strong>Monte o PC e o setup inteiro</strong> olhando só especificação e preço. Marca, condição (novo ou usado), ano ou loja não entram em nenhuma conta de valor.</p>
+      <h3>Catálogo</h3>
+      <p>Cada peça mostra specs reais e uma <em>ficha técnica</em> completa. Os chips de filtro vêm dos próprios dados (plataforma, tipo de memória, tipo de disco...) e a busca atravessa todas as categorias: digite uma spec como <code>ddr3</code> ou <code>am4</code>.</p>
+      <h3>Índice e custo-benefício</h3>
+      <p>O desempenho relativo é uma <em>estimativa</em> a partir de benchmarks públicos - não é medido por este site. Specs numéricas têm direção: ↑ quanto mais melhor, ↓ quanto menos melhor. O ranking de valor divide desempenho por preço, sem marca.</p>
+      <h3>Preços</h3>
+      <p>Os preços de referência são um retrato de busca pública em 12/12/2026 e mudam todo dia. Cada card tem links diretos para as lojas, e o campo aceita o preço que você encontrar - novo ou usado. Peça sem referência confiável fica <em>sem preço</em> até você informar.</p>
+      <h3>Compatibilidade</h3>
+      <p>O site checa socket, tipo de memória, formato da placa no gabinete, comprimento da GPU, altura do cooler, consumo x fonte, ECC REG, vídeo integrado e avisos de BIOS. O que não é público fica como <code>n/d</code>, nunca inventado.</p>
+      <h3>Atalhos</h3>
+      <p><code>/</code> busca · <code>Ctrl+Z</code> desfaz · <code>Ctrl+Shift+Z</code> ou <code>Ctrl+Y</code> refaz</p>
+      <h3>Salvamento</h3>
+      <p>Tudo fica no endereço da página (<code>#s=...&amp;p=...&amp;e=...</code>) e no armazenamento do navegador: recarregar mantém o build, e "copiar link do build" compartilha tudo.</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

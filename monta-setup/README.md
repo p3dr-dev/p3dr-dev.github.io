@@ -1,0 +1,48 @@
+# Monta Setup
+
+Montador de PC que olha só especificação e preço: marca, condição (novo/usado), ano e origem não entram em nenhuma conta. A base cobre peças atuais, de gerações antigas e de plataformas usadas.
+
+## Como usar
+
+Abra o arquivo `index.html` no navegador (duplo clique). Não precisa instalar nada, servidor nem internet - só os links de loja e as fontes do Google precisam de conexão. Atalho: `/` foca a busca.
+
+## O que ele faz
+
+- **Base de 1055 peças com especificações reais** - CPU, placa-mãe, RAM, GPU, armazenamento, fonte, gabinete, cooler, monitor, mouse, teclado, headset, webcam, mousepad, microfone e caixa de som, de AM4/DDR4 a AM3+/DDR3, com marcas nacionais (Pichau, Mancer, SuperFrame, Husky, TGT, Duex, Rise Mode, Fortrek, Redragon) e itens genéricos, além de limites marcados como n/d quando não são públicos.
+- **Preço de novo ou usado** - o campo aceita o valor do anúncio que você encontrar; peças antigas e genéricas também entram no build.
+- **Checagem de compatibilidade ao vivo** - socket, tipo de memória (DDR3/DDR4/DDR5), formato da placa no gabinete, comprimento da GPU, altura do cooler, consumo x fonte, avisos de BIOS.
+- **Preço real** - cada peça mostra links diretos para Mercado Livre, KaBuM!, Pichau, Terabyte e Amazon; o campo de preço aceita o valor real que você encontrar. Preço de referência é um retrato datado, nunca um número inventado.
+- **Custo-benefício** - ranking por desempenho relativo dividido pelo preço, sem marca.
+- **Filtros por plataforma** - chips de socket (AM4, LGA1151...), tipo de memória (DDR3/DDR4/DDR5), tipo de disco, VRAM e resolução, direto no catálogo.
+- **Otimizador por orçamento** - um índice geral, sem recorte de uso: informe quanto quer gastar, escolha quais categorias entram no orçamento (todas, só as do build, ou uma a uma) e ele monta o conjunto compatível de melhor índice. Aplicar um build parcial mantém o resto do seu setup.
+- **Comparador** - até 4 peças da mesma categoria lado a lado.
+- **Próximo upgrade** - o resumo sugere a troca de maior ganho por categoria (GPU, CPU, disco...), com o custo extra de cada uma.
+- **Vários discos no mesmo build** - um disco principal + até 3 extras (SSD, HDD), com preço e consumo somados no resumo.
+- **Marcas à vista** - todas as marcas aparecem; o ranking de custo-benefício continua ignorando marca.
+- **Build em JSON** - exporte/importe o build completo (peças, extras e preços) para guardar em arquivo.
+- **Salva sozinho** - o build fica no endereço da página (#s=...&p=...) e no armazenamento do navegador; "copiar link do build" compartilha tudo.
+
+## Arquivos
+
+```
+index.html   estrutura da página
+styles.css   tema e layout
+data.js      base de peças: especificações, preços de referência e links
+engine.js    compatibilidade, pontuação e otimizador (sem DOM)
+app.js       interface e interação
+fonts.css    @font-face das fontes locais
+fonts/       woff2 (Inter, Space Grotesk - SIL OFL)
+```
+
+Para adicionar ou corrigir uma peça, edite `data.js`. O preço de referência é opcional (`price: null` pede o preço real ao usuário).
+
+## Testes
+
+`node tests/engine.test.js` - valida integridade da base, regras de compatibilidade, direção das specs e o otimizador (sem dependências).
+
+## Sobre os dados
+
+- Especificações vêm de folhas de dados públicas de fabricantes. Comprimento de GPU e limites de gabinete variam por modelo - confirme no anúncio.
+- Índices de desempenho são estimativas relativas a partir de benchmarks públicos, não medidas deste site.
+- Preços de referência foram capturados por busca pública em 12/12/2026 e mudam todo dia. O site nunca inventa preço: quando não há referência confiável, mostra "sem preço" e pede o valor do anúncio.
+- Peça antiga tem preço de usado volátil: informe o seu para ela entrar no otimizador.
