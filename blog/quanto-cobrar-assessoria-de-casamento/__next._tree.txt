@@ -2,4 +2,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"quanto-cobrar-assessoria-de-casamento","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
-0:{"b":"xJtXWmfMo1lungiFXD3Hw","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"05MDabNvruy8PWzBgeTm_","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
