@@ -363,6 +363,7 @@
   }
   /* afiliado: com o código configurado em affiliates.js o link monetiza; sem código, é o link normal */
   var AFF = window.AFFILIATES || {};
+  var STORE_KEYS = { "KaBuM!": "kabum", "Pichau": "pichau", "Terabyte": "terabyte", "Mercado Livre": "mercadolivre", "Amazon": "amazon" };
   function affiliateUrl(url, store) {
     var a = AFF[store];
     if (!a || !url) return url;
@@ -512,7 +513,7 @@
     var extraQty = state.extras.filter(function (x) { return x === p.id; }).length;
     var links = (p.offers && p.offers.length
       ? p.offers.map(function (o) {
-          return '<a class="store-link" href="' + esc(affiliateUrl(o.url, "kabum")) + '" target="_blank" rel="noopener" title="' + esc(o.store + ' - R$ ' + nf.format(o.price) + ' - ' + (o.stock === false ? 'esgotado' : 'em estoque') + ' - verificado em ' + o.checked) + '">' + esc(o.store) + '</a>';
+          return '<a class="store-link" href="' + esc(affiliateUrl(o.url, STORE_KEYS[o.store] || "")) + '" target="_blank" rel="noopener" title="' + esc(o.store + ' - R$ ' + nf.format(o.price) + ' - ' + (o.stock === false ? 'esgotado' : 'em estoque') + ' - verificado em ' + o.checked) + '">' + esc(o.store) + '</a>';
         }).join("")
       : STORES.map(function (s) {
           return '<a class="store-link" href="' + s.url(p.search) + '" target="_blank" rel="noopener" title="Buscar no ' + esc(s.name) + ' - ainda sem link direto verificado do produto">' + s.key + '·busca</a>';

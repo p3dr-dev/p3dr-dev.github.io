@@ -907,6 +907,9 @@ test("links de loja usam o código de afiliado quando configurado", function () 
   if (kab) {
     assert.match(kab.href, /awin1\.com\/cread\.php\?awinmid=12345&awinaffid=678&ued=/);
   }
+  click($('.rail-item[data-cat="keyboard"]'));
+  const pic = $$('#cardGrid .store-links a').find(function (a) { return a.href.indexOf("pichau.com.br") >= 0; });
+  if (pic) assert.ok(pic.href.indexOf("awin1.com") < 0, "Pichau não herda o código do KaBuM");
   click($('.rail-item[data-cat="chair"]'));
   const am = $$('#cardGrid .store-links a').find(function (a) { return a.href.indexOf("amazon.com.br") >= 0; });
   if (am) assert.match(am.href, /tag=teste-20/);
