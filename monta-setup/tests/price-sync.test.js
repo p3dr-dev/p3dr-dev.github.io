@@ -50,6 +50,9 @@ test("casamento: marca, modelo e variantes", function () {
   const mid = ps.matchPart(pad, { title: "Mousepad Corsair MM350 Pro XL Estendido" });
   assert.strictEqual(mid.ok, false);
   assert.match(mid.reason, /variante/);
+  const wired = { brand: "HyperX", name: "Pulsefire Haste", specs: {} };
+  assert.ok(ps.matchPart(wired, { title: "Mouse Gamer HyperX Pulsefire Haste, RGB, Preto" }).ok);
+  assert.strictEqual(ps.matchPart(wired, { title: "Mouse Gamer HyperX Pulsefire Haste, Wireless, Branco" }).ok, false);
 });
 
 test("casamento: acessorio antes do modelo e rejeitado", function () {
@@ -58,6 +61,16 @@ test("casamento: acessorio antes do modelo e rejeitado", function () {
   assert.strictEqual(acc.ok, false);
   assert.match(acc.reason, /acessorio/);
   assert.ok(ps.matchPart({ brand: "Fifine", name: "A6T", specs: {} }, { title: "Microfone Gamer Fifine Ampligame A6t, RGB, USB, Com Braco Articulado" }).ok);
+});
+
+test("casamento: conjunto (PC, kit) antes do modelo e rejeitado", function () {
+  const cpu = { brand: "AMD", name: "Ryzen 5 5600G", specs: {} };
+  const pc = ps.matchPart(cpu, { title: "PC Gamer Skill AMD Ryzen 5 5600G 8GB RAM DDR4 SSD 256GB Fonte 500W" });
+  assert.strictEqual(pc.ok, false);
+  assert.match(pc.reason, /conjunto/);
+  assert.ok(ps.matchPart(cpu, { title: "Processador AMD Ryzen 5 5600G AM4" }).ok);
+  const kit = ps.matchPart({ brand: "Razer", name: "Kraken X Lite", specs: {} }, { title: "Kit Gamer Razer Game on Mouse Deathadder Essential, Headset Kraken X Lite" });
+  assert.strictEqual(kit.ok, false);
 });
 
 test("casamento: dimensoes, DDR e capacidade", function () {
@@ -115,6 +128,17 @@ test("liveFor: escolhe o modelo exato e confirma a pagina", async function () {
     ps.STORES.kabum.search = orig.search;
     ps.STORES.kabum.product = orig.product;
   }
+});
+
+test("pruneMisses: miss de peca com oferta sai do arquivo", function () {
+  const parts = [
+    { id: "a", offers: [{ store: "KaBuM!" }] },
+    { id: "b" },
+    { id: "c", offers: [] }
+  ];
+  const r = ps.pruneMisses(parts, { a: "2026-12-20", b: "2026-12-20", c: "2026-01-01", z: "2026-01-01" });
+  assert.strictEqual(r.removed, 1);
+  assert.deepStrictEqual(Object.keys(r.misses).sort(), ["b", "c", "z"]);
 });
 
 test("slug da busca", function () {
