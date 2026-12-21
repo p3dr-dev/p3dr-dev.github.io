@@ -411,5 +411,22 @@ t("otimizador explica quando extras impedem o build", function () {
   ok(r.error && /extras/.test(r.error), "esperava erro mencionando extras: " + (r.error || "build"));
 });
 
+t("guia: presets abrem builds compatíveis", function () {
+  const html = fs.readFileSync(path.join(dir, "guia-montagem.html"), "utf8");
+  const hashes = [];
+  const re = /href="index\.html#([^"]+)"/g;
+  let m;
+  while ((m = re.exec(html))) hashes.push(m[1].replace(/&amp;/g, "&"));
+  ok(hashes.length >= 3, "esperava presets no guia, achei " + hashes.length);
+  hashes.forEach(function (h) {
+    const st = E.decodeState("#" + h, byId);
+    ok(st, "hash inválido: " + h.slice(0, 40));
+    const b = {};
+    Object.keys(st.sel).forEach(function (c) { b[c] = byId[st.sel[c]]; });
+    ok(b.cpu && b.mb && b.ram, "preset sem peça básica: " + h.slice(0, 40));
+    ok(E.compatible(b), "preset incompatível: " + h.slice(0, 40));
+  });
+});
+
 console.log("\n" + pass + " passaram, " + fail + " falharam");
 process.exit(fail ? 1 : 0);
