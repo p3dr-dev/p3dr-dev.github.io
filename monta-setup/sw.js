@@ -1,8 +1,8 @@
 /* Monta Setup - service worker: funciona offline quando aberto pelo link online.
    Navegacao: rede primeiro (conteudo novo), cache como reserva.
    Demais arquivos: cache primeiro, atualizando em segundo plano. */
-const VERSION = "monta-setup-v10";
-const SHELL = ["./", "index.html", "guia-montagem.html", "pc-gamer-barato.html", "upgrade-pc-antigo.html", "pc-para-estudo-e-trabalho.html", "pc-pronto-ou-montado.html", "melhores-pecas.html", "pc-para-programar.html", "quanto-custa-montar-pc.html", "memoria-ram-quanto-preciso.html", "fonte-para-pc-quantos-watts.html", "placa-de-video-vram-para-1080p-1440p.html", "pc-usado.html", "guia-de-compra-pc.html", "styles.css", "fonts.css", "app.js", "engine.js", "data.js", "affiliates.js", "ads.js", "checkout.js", "manifest.webmanifest", "favicon.svg", "icon-192.png"];
+const VERSION = "monta-setup-v11";
+const SHELL = ["./", "index.html", "guia-montagem.html", "pc-gamer-barato.html", "upgrade-pc-antigo.html", "pc-para-estudo-e-trabalho.html", "pc-pronto-ou-montado.html", "melhores-pecas.html", "pc-para-programar.html", "quanto-custa-montar-pc.html", "memoria-ram-quanto-preciso.html", "fonte-para-pc-quantos-watts.html", "placa-de-video-vram-para-1080p-1440p.html", "placa-mae-como-escolher.html", "pc-usado.html", "guia-de-compra-pc.html", "styles.css", "fonts.css", "app.js", "engine.js", "data.js", "affiliates.js", "ads.js", "checkout.js", "manifest.webmanifest", "favicon.svg", "icon-192.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
