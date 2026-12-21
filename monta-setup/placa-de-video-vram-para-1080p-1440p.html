@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VRAM da placa de vídeo: quanto para 1080p e 1440p? - Monta Setup</title>
+  <meta name="description" content="Quanto de VRAM para jogar em 1080p e 1440p: o que a VRAM faz, preço real de entrada em 8, 12 e 16 GB no catálogo, GPUs de cada faixa e quando a memória falta.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#08090c">
+  <meta property="og:title" content="VRAM da placa de vídeo: quanto para 1080p e 1440p? - Monta Setup">
+  <meta property="og:description" content="Quanto de VRAM para jogar em 1080p e 1440p: o que a VRAM faz, preço real de entrada em 8, 12 e 16 GB no catálogo, GPUs de cada faixa e quando a memória falta.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://p3dr-dev.github.io/monta-setup/placa-de-video-vram-para-1080p-1440p.html">
+  <meta property="og:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Monta Setup">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VRAM da placa de vídeo: quanto para 1080p e 1440p? - Monta Setup">
+  <meta name="twitter:description" content="Quanto de VRAM para jogar em 1080p e 1440p: o que a VRAM faz, preço real de entrada em 8, 12 e 16 GB no catálogo, GPUs de cada faixa e quando a memória falta.">
+  <meta name="twitter:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <link rel="canonical" href="https://p3dr-dev.github.io/monta-setup/placa-de-video-vram-para-1080p-1440p.html">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 40px 20px 20px; line-height: 1.7; }
+    .guide h1 { font-size: 32px; margin-bottom: 8px; }
+    .guide h2 { font-size: 20px; margin-top: 34px; }
+    .guide h3 { font-size: 16px; margin-top: 22px; }
+    .guide p, .guide li { color: var(--muted); }
+    .guide a { color: var(--accent); }
+    .guide .lead { color: var(--text); font-size: 17px; }
+    .guide .note { border-left: 3px solid var(--accent-line); padding: 8px 14px; background: var(--panel); border-radius: 0 10px 10px 0; }
+    .guide table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+    .guide th, .guide td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    .guide th { color: var(--text); }
+    .guide td { color: var(--muted); }
+    .preset-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; }
+    .preset { border: 1px solid var(--accent-line); border-radius: 12px; padding: 14px 16px; background: var(--panel, rgba(255,255,255,0.03)); }
+    .preset h3 { margin: 0 0 6px; font-size: 15px; }
+    .preset-parts { margin: 0; color: var(--text); font-size: 13px; }
+    .preset-rest { margin: 2px 0 0; color: var(--dim); font-size: 12px; }
+    .preset-total { margin: 8px 0 0; font-size: 13px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "VRAM: quanto preciso para 1080p e 1440p?",
+  "description": "Quanto de VRAM para jogar em 1080p e 1440p: o que a VRAM faz, preço real de entrada em 8, 12 e 16 GB no catálogo, GPUs de cada faixa e quando a memória falta.",
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": "https://p3dr-dev.github.io/monta-setup/placa-de-video-vram-para-1080p-1440p.html",
+  "author": {
+    "@type": "Person",
+    "name": "Pedro Simões"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Monta Setup",
+    "url": "https://p3dr-dev.github.io/monta-setup/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "8 GB de VRAM dá para 1440p?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dá para jogar, com ajuste: 1440p com texturas no alto estoura 8 GB em jogos pesados, causando stutter. Para 1440p confortável, 12 GB é o alvo; 8 GB funciona bem em 1080p."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "VRAM importa mais que o chip da GPU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. A VRAM guarda texturas e buffers - ela evita engasgo quando acaba, mas quem calcula os quadros é o chip. Existe GPU de 8 GB mais rápida que muita 12 GB; o índice do site mede o conjunto, não só a memória."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto custa uma GPU com 12 GB ou 16 GB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A base do Monta Setup tem entrada em 8 GB a partir de R$ 642, em 12 GB a partir de R$ 1.549 e em 16 GB a partir de R$ 1.899 (preços de referência de 21/12/2026). O salto de 8 para 12 GB é o maior; de 12 para 16 GB custa menos que a diferença de desempenho sugere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "4 GB ainda serve para jogar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para e-sports e jogos leves em 1080p, sim. Para jogos AAA recentes, 4 GB limita texturas e resolução - o jogo roda, mas com stutter e visual reduzido."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como testar VRAM de GPU usada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GPU-Z para conferir o modelo exato e a VRAM, um benchmark ou jogo pesado por 20-30 minutos olhando temperatura e artefatos, e memtest de GPU (OCCT ou similar) se puder. Artefato ou tela piscando reprova."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Monta Setup",
+      "item": "https://p3dr-dev.github.io/monta-setup/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "VRAM: quanto preciso para 1080p e 1440p?",
+      "item": "https://p3dr-dev.github.io/monta-setup/placa-de-video-vram-para-1080p-1440p.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <main class="guide">
+    <h1>VRAM: quanto preciso para 1080p e 1440p?</h1>
+    <p class="lead">VRAM é a memória da placa de vídeo - ela guarda texturas, modelos e buffers. Quando falta, o jogo não fica só feio: engasga, carrega textura atrasada e às vezes fecha. Quanto custa cada faixa? Abaixo, os números reais do catálogo do <a href="./">Monta Setup</a>.</p>
+
+    <h2>1. O que a VRAM faz (e não faz)</h2>
+    <ul>
+      <li><strong>Faz:</strong> segura texturas, sombras, buffers em resolução maior. Mais VRAM evita engasgo em 1440p e com texturas no alto.</li>
+      <li><strong>Não faz:</strong> não calcula quadros. O chip é quem renderiza - uma GPU de 8 GB forte perde para poucas 12 GB fracas, mas ganha de muitas.</li>
+      <li><strong>Quando falta:</strong> stutter, textura pop-in, quedas ao virar a câmera, travamentos em jogos novos com ray tracing.
+    </ul>
+    <p class="note">Não confunda VRAM com desempenho: a placa de 8 GB mais forte da base (GeForce RTX 3070 Ti 8 GB) tem índice maior que a de 12 GB mais fraca (GeForce RTX 2060 12 GB). A memória evita engasgo; o chip calcula os quadros.</p>
+
+    <h2>2. Quanto custa entrar em cada faixa</h2>
+    <p>A GPU mais barata da base em cada faixa de VRAM:</p>
+<table><thead><tr><th>Faixa de VRAM</th><th>GPU mais barata</th><th>Preço</th></tr></thead><tbody><tr><td>8 GB ou mais</td><td>AMD Radeon RX 480 8 GB</td><td>R$ 642,84</td></tr><tr><td>12 GB ou mais</td><td>NVIDIA GeForce RTX 2060 12 GB</td><td>R$ 1.549,00</td></tr><tr><td>16 GB ou mais</td><td>Intel Arc A770 16 GB</td><td>R$ 1.899,00</td></tr></tbody></table>
+    <p class="cap">Preços de referência do catálogo em 21/12/2026 - mudam todo dia.</p>
+    <p>O salto de 8 para 12 GB é o mais caro; de 12 para 16 GB a diferença de entrada é menor. Mas preste atenção: dentro da mesma faixa de VRAM convivem placas de gerações muito diferentes, como a tabela abaixo mostra.</p>
+
+    <h2>3. O que existe na base por VRAM</h2>
+<table><thead><tr><th>VRAM</th><th>GPUs</th><th>Mais barata</th><th>Mais forte</th></tr></thead><tbody><tr><td><strong>4 GB</strong></td><td>12</td><td>Radeon RX 570 4 GB <span class="dim">R$ 399,00</span></td><td>GeForce GTX 980 4 GB</td></tr><tr><td><strong>6 GB</strong></td><td>8</td><td>Radeon RX 5600 XT 6 GB <span class="dim">R$ 899,00</span></td><td>GeForce GTX 980 Ti 6 GB</td></tr><tr><td><strong>8 GB</strong></td><td>29</td><td>Radeon RX 480 8 GB <span class="dim">R$ 642,84</span></td><td>GeForce RTX 3070 Ti 8 GB <span class="dim">R$ 2.899,00</span></td></tr><tr><td><strong>10 GB</strong></td><td>3</td><td>Arc B570 10 GB <span class="dim">R$ 1.899,00</span></td><td>GeForce RTX 3080 10 GB <span class="dim">R$ 6.999,99</span></td></tr><tr><td><strong>12 GB</strong></td><td>13</td><td>GeForce RTX 2060 12 GB <span class="dim">R$ 1.549,00</span></td><td>GeForce RTX 4070 Super 12 GB <span class="dim">R$ 5.799,00</span></td></tr><tr><td><strong>16 GB</strong></td><td>18</td><td>Arc A770 16 GB <span class="dim">R$ 1.899,00</span></td><td>GeForce RTX 5080 16 GB <span class="dim">R$ 13.449,00</span></td></tr><tr><td><strong>24 GB</strong></td><td>3</td><td>Radeon RX 7900 XTX 24 GB <span class="dim">R$ 6.599,00</span></td><td>GeForce RTX 4090 24 GB <span class="dim">R$ 12.999,00</span></td></tr></tbody></table>
+    <p class="cap">Cada linha agrupa todas as GPUs do catálogo com aquela VRAM. A "mais barata" e a "mais forte" quase nunca são a mesma placa - compare o modelo, não só o número de GB.</p>
+
+    <h2>4. Para cada resolução</h2>
+    <table>
+      <thead><tr><th>Resolução</th><th>VRAM confortável</th><th>O que mais importa</th></tr></thead>
+      <tbody>
+        <tr><td>1080p (e-sports)</td><td>4-8 GB</td><td>Taxa de quadros do chip; VRAM raramente é o limite.</td></tr>
+        <tr><td>1080p (AAA alto)</td><td>8-12 GB</td><td>8 GB já engasga em jogos novos com textura no máximo.</td></tr>
+        <tr><td>1440p</td><td>12 GB</td><td>Texturas maiores + resolução maior = mais VRAM e mais chip.</td></tr>
+        <tr><td>4K / criação</td><td>16 GB+</td><td>Chip topo de linha; VRAM só acompanha.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Quando a VRAM falta - e o que fazer</h2>
+    <ul>
+      <li>Baixe a qualidade de textura (é o que mais economiza VRAM).</li>
+      <li>Use upscaling (FSR/DLSS/XeSS) em vez de aumentar a resolução nativa.</li>
+      <li>Feche outros programas que usam a GPU (navegador com vídeo, OBS).</li>
+      <li>Se o problema é em todo jogo, a GPU está velha para a resolução - veja o guia de <a href="upgrade-pc-antigo.html">upgrade</a>.</li>
+    </ul>
+
+    <h2>6. Comprando GPU usada</h2>
+    <p>Confira no GPU-Z o modelo exato e a VRAM (existem placas remarcadas), rode um jogo pesado por 20-30 minutos olhando temperatura e artefatos, e teste os conectores de vídeo. O passo a passo está no <a href="pc-usado.html">guia de peças usadas</a>.</p>
+
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Páginas do Monta Setup">
+      <a href="./">Montador</a>
+      <a href="guia-montagem.html">Guia por orçamento</a>
+      <a href="pc-gamer-barato.html">PC gamer barato</a>
+      <a href="upgrade-pc-antigo.html">Upgrade de PC antigo</a>
+      <a href="pc-para-estudo-e-trabalho.html">Estudo e trabalho</a>
+      <a href="pc-pronto-ou-montado.html">PC pronto ou montado</a>
+      <a href="melhores-pecas.html">Custo-benefício</a>
+      <a href="pc-para-programar.html">PC para programar</a>
+      <a href="quanto-custa-montar-pc.html">Quanto custa um PC</a>
+      <a href="memoria-ram-quanto-preciso.html">Quanta RAM</a>
+      <a href="fonte-para-pc-quantos-watts.html">Fonte (watts)</a>
+      <a href="placa-de-video-vram-para-1080p-1440p.html">VRAM da GPU</a>
+      <a href="pc-usado.html">Comprar usado</a>
+      <a href="guia-de-compra-pc.html">E-book</a>
+      <a href="privacidade.html">Privacidade</a>
+    </nav>
+    <p>Monta Setup - especificação real, preço real. Feito por Pedro Simões.</p>
+  </footer>
+</body>
+</html>
