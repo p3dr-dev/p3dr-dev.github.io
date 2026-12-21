@@ -38,6 +38,7 @@ upgrade-pc-antigo.html  o que trocar primeiro em PC antigo (gerado por tools/gen
 pc-para-estudo-e-trabalho.html  PC para estudo e trabalho (gerado por tools/gen-pages.js)
 pc-pronto-ou-montado.html  PC pronto x montar peça a peça (gerado por tools/gen-pages.js)
 melhores-pecas.html  ranking de custo-benefício por categoria (gerado por tools/gen-pages.js)
+pc-para-programar.html  PC para desenvolvimento (gerado por tools/gen-pages.js)
 guia-de-compra-pc.html  página de venda do e-book (PIX hoje; Hotmart via checkout.js)
 pc-usado.html  guia para comprar peças usadas sem prejuízo
 checkout.js  links de checkout dos produtos (vazio = só PIX na página de venda)
