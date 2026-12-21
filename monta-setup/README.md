@@ -62,6 +62,7 @@ mousepad-como-escolher.html  tamanho, espessura e material dos mousepads (gerado
 caixa-de-som-como-escolher.html  tipo, conexão e potência das caixas de som (gerado por tools/gen-pages.js)
 montagem-de-pc-passo-a-passo.html  ordem de montagem, primeiro boot e checklist (gerado por tools/gen-pages.js)
 pc-para-ia.html  VRAM por tamanho de modelo e presets para IA local (gerado por tools/gen-pages.js)
+pc-para-design-3d.html  builds e prioridades para modelagem e render 3D (gerado por tools/gen-pages.js)
 pc-lento-o-que-trocar.html  diagnóstico de PC lento e ordem de troca de peças (gerado por tools/gen-pages.js)
 compatibilidade-de-pecas.html  hub das regras do motor com exemplos reais (gerado por tools/gen-pages.js)
 notebook-ou-desktop.html  decisão notebook x desktop com a conta do desktop (gerado por tools/gen-pages.js)
