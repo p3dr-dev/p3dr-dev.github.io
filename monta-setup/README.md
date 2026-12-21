@@ -44,6 +44,7 @@ memoria-ram-quanto-preciso.html  quanto de RAM por uso e preço por GB (gerado p
 fonte-para-pc-quantos-watts.html  consumo estimado x potência da fonte (gerado por tools/gen-pages.js)
 placa-de-video-vram-para-1080p-1440p.html  VRAM x resolução com GPUs do catálogo (gerado por tools/gen-pages.js)
 placa-mae-como-escolher.html  socket, chipset, formato e VRM das placas do catálogo (gerado por tools/gen-pages.js)
+ssd-como-escolher.html  NVMe x SATA x HDD, capacidade e preço por GB (gerado por tools/gen-pages.js)
 guia-de-compra-pc.html  página de venda do e-book (PIX hoje; Hotmart via checkout.js)
 pc-usado.html  guia para comprar peças usadas sem prejuízo
 checkout.js  links de checkout dos produtos (vazio = só PIX na página de venda)

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSD e disco: como escolher (NVMe x SATA x HDD, capacidade e preço por GB) - Monta Setup</title>
+  <meta name="description" content="NVMe, SATA ou HDD? Capacidade x preço por GB com os discos reais do catálogo do Monta Setup, saúde de disco usado e checklist antes de comprar.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#08090c">
+  <meta property="og:title" content="SSD e disco: como escolher (NVMe x SATA x HDD, capacidade e preço por GB) - Monta Setup">
+  <meta property="og:description" content="NVMe, SATA ou HDD? Capacidade x preço por GB com os discos reais do catálogo do Monta Setup, saúde de disco usado e checklist antes de comprar.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://p3dr-dev.github.io/monta-setup/ssd-como-escolher.html">
+  <meta property="og:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Monta Setup">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SSD e disco: como escolher (NVMe x SATA x HDD, capacidade e preço por GB) - Monta Setup">
+  <meta name="twitter:description" content="NVMe, SATA ou HDD? Capacidade x preço por GB com os discos reais do catálogo do Monta Setup, saúde de disco usado e checklist antes de comprar.">
+  <meta name="twitter:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <link rel="canonical" href="https://p3dr-dev.github.io/monta-setup/ssd-como-escolher.html">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 40px 20px 20px; line-height: 1.7; }
+    .guide h1 { font-size: 32px; margin-bottom: 8px; }
+    .guide h2 { font-size: 20px; margin-top: 34px; }
+    .guide h3 { font-size: 16px; margin-top: 22px; }
+    .guide p, .guide li { color: var(--muted); }
+    .guide a { color: var(--accent); }
+    .guide .lead { color: var(--text); font-size: 17px; }
+    .guide .note { border-left: 3px solid var(--accent-line); padding: 8px 14px; background: var(--panel); border-radius: 0 10px 10px 0; }
+    .guide table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+    .guide th, .guide td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    .guide th { color: var(--text); }
+    .guide td { color: var(--muted); }
+    .preset-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; }
+    .preset { border: 1px solid var(--accent-line); border-radius: 12px; padding: 14px 16px; background: var(--panel, rgba(255,255,255,0.03)); }
+    .preset h3 { margin: 0 0 6px; font-size: 15px; }
+    .preset-parts { margin: 0; color: var(--text); font-size: 13px; }
+    .preset-rest { margin: 2px 0 0; color: var(--dim); font-size: 12px; }
+    .preset-total { margin: 8px 0 0; font-size: 13px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SSD e disco: como escolher",
+  "description": "NVMe, SATA ou HDD? Capacidade x preço por GB com os discos reais do catálogo do Monta Setup, saúde de disco usado e checklist antes de comprar.",
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": "https://p3dr-dev.github.io/monta-setup/ssd-como-escolher.html",
+  "author": {
+    "@type": "Person",
+    "name": "Pedro Simões"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Monta Setup",
+    "url": "https://p3dr-dev.github.io/monta-setup/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "NVMe ou SATA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NVMe é mais rápido (milhares de MB/s contra ~500 do SATA) e hoje custa parecido nas capacidades comuns - para o sistema, é a escolha óbvia. SATA continua servindo para jogos, segundo disco e arquivo, e é útil em placa antiga sem slot M.2. HDD só para backup/arquivo grande."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto espaço preciso?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "500 GB é o mínimo apertado; 1 TB é o confortável para sistema + jogos; 2 TB se você instala muitos jogos grandes ou edita vídeo. O preço por GB cai muito de 1 para 2 TB - veja a tabela desta página."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SSD usado vale a pena?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pode valer se a saúde estiver alta: confira horas ligadas, TBW gravados e setores realocados no CrystalDiskInfo. SSD com poucos TBW e saúde acima de 90% é boa compra; qualquer setor pendente é motivo para desistir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "HDD ainda serve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para backup, arquivo e mídia grande, sim - é o menor preço por GB. Para sistema e jogos, não: HDD é o maior gargalo percebido do PC. O ideal é SSD + HDD de arquivo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "NVMe Gen5 vale a pena?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para uso comum (jogos, sistema, escritório), Gen4 já satura o que você percebe. Gen5 faz diferença em cópia de arquivos enormes e cargas muito específicas - e esquenta mais. Para a maioria, pague por capacidade em vez de velocidade extra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como testar disco usado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CrystalDiskInfo para SMART (saúde, horas, setores realocados), CrystalDiskMark para velocidade de leitura/escrita e uma cópia grande de arquivo para ver se mantém o ritmo sem cair para zero (disco morrendo)."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Monta Setup",
+      "item": "https://p3dr-dev.github.io/monta-setup/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SSD e disco: como escolher",
+      "item": "https://p3dr-dev.github.io/monta-setup/ssd-como-escolher.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <main class="guide">
+    <h1>SSD e disco: como escolher</h1>
+    <p class="lead">Disco não dá FPS, mas é a peça que mais muda a sensação de velocidade no dia a dia: sistema, jogos e programas abrem do disco. A decisão é simples - tipo certo, capacidade certa e saúde conferida se for usado. Abaixo, os números reais do catálogo do <a href="./">Monta Setup</a>.</p>
+
+    <h2>1. A regra rápida</h2>
+    <ul>
+      <li><strong>Sistema e programas:</strong> SSD NVMe.</li>
+      <li><strong>Jogos e segundo disco:</strong> SSD (NVMe ou SATA).</li>
+      <li><strong>Backup, arquivo e mídia:</strong> HDD - nunca como único disco.</li>
+    </ul>
+
+    <h2>2. Tipos e velocidades na base</h2>
+<table><thead><tr><th>Tipo</th><th>Discos</th><th>Mais barato</th><th>Melhor leitura</th></tr></thead><tbody><tr><td><strong>NVMe</strong></td><td>47</td><td>MP510 480 GB NVMe <span class="dim">R$ 299,00</span></td><td>9100 Pro 2 TB NVMe <span class="dim">14800 MB/s</span></td></tr><tr><td><strong>SATA</strong></td><td>12</td><td>860 EVO 500 GB SATA <span class="dim">R$ 363,00</span></td><td>870 EVO 4 TB SATA <span class="dim">560 MB/s</span></td></tr><tr><td><strong>HDD</strong></td><td>27</td><td>P300 1 TB HDD <span class="dim">R$ 329,00</span></td><td>Exos 4 TB HDD <span class="dim">200 MB/s</span></td></tr></tbody></table>
+    <p class="cap">Velocidade de leitura é a da ficha do fabricante (sequencial). O ganho real no dia a dia aparece em carregamentos e cópias, não em número puro.</p>
+    <p>NVMe e SATA servem para a mesma coisa (jogar, abrir sistema); o NVMe faz tudo mais rápido e hoje custa parecido. HDD tem leitura ~200 MB/s e latência alta - ótimo por GB, péssimo como disco do sistema.</p>
+
+    <h2>3. Capacidade x preço por GB</h2>
+    <p>O mesmo disco fica muito mais barato por GB conforme a capacidade sobe:</p>
+<table><thead><tr><th>Capacidade</th><th>SSD mais barato</th><th>R$/GB</th><th>HDD mais barato</th><th>R$/GB</th></tr></thead><tbody><tr><td><strong>240 GB</strong></td><td>A400 240 GB SATA <span class="dim">R$ 457,88</span></td><td>R$ 1,91</td><td>-</td><td>-</td></tr><tr><td><strong>480 GB</strong></td><td>MP510 480 GB NVMe <span class="dim">R$ 299,00</span></td><td>R$ 0,62</td><td>-</td><td>-</td></tr><tr><td><strong>500 GB</strong></td><td>Black SN770 500 GB NVMe <span class="dim">R$ 319,00</span></td><td>R$ 0,64</td><td>-</td><td>-</td></tr><tr><td><strong>512 GB</strong></td><td>Reaper RF 512 GB SATA <span class="dim">R$ 381,60</span></td><td>R$ 0,75</td><td>-</td><td>-</td></tr><tr><td><strong>960 GB</strong></td><td>A400 960 GB SATA <span class="dim">R$ 1.320,42</span></td><td>R$ 1,38</td><td>-</td><td>-</td></tr><tr><td><strong>1 TB</strong></td><td>NV1 1 TB NVMe <span class="dim">R$ 349,00</span></td><td>R$ 0,35</td><td>P300 1 TB HDD <span class="dim">R$ 329,00</span></td><td>R$ 0,33</td></tr><tr><td><strong>2 TB</strong></td><td>P3 2 TB NVMe <span class="dim">R$ 799,00</span></td><td>R$ 0,40</td><td>Green 2 TB HDD <span class="dim">R$ 449,00</span></td><td>R$ 0,22</td></tr><tr><td><strong>4 TB</strong></td><td>870 EVO 4 TB SATA <span class="dim">R$ 1.799,00</span></td><td>R$ 0,45</td><td>P300 4 TB HDD <span class="dim">R$ 699,00</span></td><td>R$ 0,17</td></tr><tr><td><strong>6 TB</strong></td><td>-</td><td>-</td><td>Barracuda 6 TB HDD <span class="dim">R$ 999,00</span></td><td>R$ 0,17</td></tr><tr><td><strong>8 TB</strong></td><td>-</td><td>-</td><td>MG08 8 TB HDD <span class="dim">R$ 1.399,00</span></td><td>R$ 0,17</td></tr></tbody></table>
+    <p class="cap">A peça mais barata da base em cada capacidade. O preço por GB de SSD cai muito de 500 GB para 1 TB e de 1 TB para 2 TB.</p>
+
+    <h2>4. NVMe: o ponto doce</h2>
+<table><thead><tr><th>Capacidade</th><th>Opções</th><th>Mais barato</th><th>R$/GB</th><th>Maior leitura</th></tr></thead><tbody><tr><td><strong>500 GB</strong></td><td>5</td><td>Black SN770 500 GB NVMe <span class="dim">R$ 319,00</span></td><td>R$ 0,64</td><td>5000 MB/s</td></tr><tr><td><strong>1 TB</strong></td><td>26</td><td>NV1 1 TB NVMe <span class="dim">R$ 349,00</span></td><td>R$ 0,35</td><td>14800 MB/s</td></tr><tr><td><strong>2 TB</strong></td><td>12</td><td>P3 2 TB NVMe <span class="dim">R$ 799,00</span></td><td>R$ 0,40</td><td>14800 MB/s</td></tr><tr><td><strong>4 TB</strong></td><td>2</td><td>NV3 4 TB NVMe <span class="dim">R$ 5.225,00</span></td><td>R$ 1,31</td><td>7450 MB/s</td></tr></tbody></table>
+    <p>Para o sistema, 1 TB é o equilíbrio; 2 TB fica mais barato por GB se você guarda muitos jogos. Comprar 4 TB só pelo número de GB costuma custar caro por TB.</p>
+
+    <h2>5. Disco usado: como conferir a saúde</h2>
+    <ul>
+      <li><strong>CrystalDiskInfo</strong>: saúde %, horas ligadas, TBW gravados e setores realocados/pendentes.</li>
+      <li><strong>CrystalDiskMark</strong>: leitura e escrita perto do anunciado.</li>
+      <li><strong>Teste de cópia grande</strong>: se a velocidade cai para zero, o disco está morrendo.</li>
+      <li>Desconfie de SSD "sem marca" e de capacidade acima do modelo real (falso).</li>
+    </ul>
+    <p>Mais detalhes no <a href="pc-usado.html">guia de peças usadas</a>.</p>
+
+    <h2>6. Vários discos no mesmo PC</h2>
+    <p>O Monta Setup aceita um disco principal e extras (até 4 unidades de cada peça), somando preço e consumo no resumo - sistema no NVMe, jogos no SSD e arquivo no HDD é a combinação clássica.</p>
+
+    <h2>7. Checklist antes de comprar</h2>
+    <ul>
+      <li>NVMe para o sistema (confira se a placa tem slot M.2 e a geração).</li>
+      <li>Capacidade pelo preço por GB, não pelo número absoluto.</li>
+      <li>Se usado: SMART limpo, saúde alta e teste de cópia.</li>
+      <li>HDD só para arquivo/backup.</li>
+      <li>Leve o preço real do anúncio no montador.</li>
+    </ul>
+
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Páginas do Monta Setup">
+      <a href="./">Montador</a>
+      <a href="guia-montagem.html">Guia por orçamento</a>
+      <a href="pc-gamer-barato.html">PC gamer barato</a>
+      <a href="upgrade-pc-antigo.html">Upgrade de PC antigo</a>
+      <a href="pc-para-estudo-e-trabalho.html">Estudo e trabalho</a>
+      <a href="pc-pronto-ou-montado.html">PC pronto ou montado</a>
+      <a href="melhores-pecas.html">Custo-benefício</a>
+      <a href="pc-para-programar.html">PC para programar</a>
+      <a href="quanto-custa-montar-pc.html">Quanto custa um PC</a>
+      <a href="memoria-ram-quanto-preciso.html">Quanta RAM</a>
+      <a href="fonte-para-pc-quantos-watts.html">Fonte (watts)</a>
+      <a href="placa-de-video-vram-para-1080p-1440p.html">VRAM da GPU</a>
+      <a href="placa-mae-como-escolher.html">Escolher placa-mãe</a>
+      <a href="ssd-como-escolher.html">SSD e disco</a>
+      <a href="pc-usado.html">Comprar usado</a>
+      <a href="guia-de-compra-pc.html">E-book</a>
+      <a href="privacidade.html">Privacidade</a>
+    </nav>
+    <p>Monta Setup - especificação real, preço real. Feito por Pedro Simões.</p>
+  </footer>
+</body>
+</html>
