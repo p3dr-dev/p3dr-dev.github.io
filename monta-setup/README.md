@@ -63,6 +63,7 @@ caixa-de-som-como-escolher.html  tipo, conexão e potência das caixas de som (g
 montagem-de-pc-passo-a-passo.html  ordem de montagem, primeiro boot e checklist (gerado por tools/gen-pages.js)
 pc-para-ia.html  VRAM por tamanho de modelo e presets para IA local (gerado por tools/gen-pages.js)
 pc-lento-o-que-trocar.html  diagnóstico de PC lento e ordem de troca de peças (gerado por tools/gen-pages.js)
+compatibilidade-de-pecas.html  hub das regras do motor com exemplos reais (gerado por tools/gen-pages.js)
 guia-de-compra-pc.html  página de venda do e-book (PIX hoje; Hotmart via checkout.js)
 pc-usado.html  guia para comprar peças usadas sem prejuízo
 checkout.js  links de checkout dos produtos (vazio = só PIX na página de venda)

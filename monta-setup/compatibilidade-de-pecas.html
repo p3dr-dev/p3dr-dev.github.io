@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compatibilidade de peças de PC: as regras que o montador checa - Monta Setup</title>
+  <meta name="description" content="Socket, tipo de memória, ECC, formato do gabinete, comprimento da GPU, altura do cooler, fonte, vídeo integrado, BIOS e slots - cada regra com exemplo real do motor e o guia que explica.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#08090c">
+  <meta property="og:title" content="Compatibilidade de peças de PC: as regras que o montador checa - Monta Setup">
+  <meta property="og:description" content="Socket, tipo de memória, ECC, formato do gabinete, comprimento da GPU, altura do cooler, fonte, vídeo integrado, BIOS e slots - cada regra com exemplo real do motor e o guia que explica.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://p3dr-dev.github.io/monta-setup/compatibilidade-de-pecas.html">
+  <meta property="og:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Monta Setup">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compatibilidade de peças de PC: as regras que o montador checa - Monta Setup">
+  <meta name="twitter:description" content="Socket, tipo de memória, ECC, formato do gabinete, comprimento da GPU, altura do cooler, fonte, vídeo integrado, BIOS e slots - cada regra com exemplo real do motor e o guia que explica.">
+  <meta name="twitter:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <link rel="canonical" href="https://p3dr-dev.github.io/monta-setup/compatibilidade-de-pecas.html">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 40px 20px 20px; line-height: 1.7; }
+    .guide h1 { font-size: 32px; margin-bottom: 8px; }
+    .guide h2 { font-size: 20px; margin-top: 34px; }
+    .guide h3 { font-size: 16px; margin-top: 22px; }
+    .guide p, .guide li { color: var(--muted); }
+    .guide a { color: var(--accent); }
+    .guide .lead { color: var(--text); font-size: 17px; }
+    .guide .note { border-left: 3px solid var(--accent-line); padding: 8px 14px; background: var(--panel); border-radius: 0 10px 10px 0; }
+    .guide table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+    .guide th, .guide td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    .guide th { color: var(--text); }
+    .guide td { color: var(--muted); }
+    .guide .bad { color: #e08a7d; }
+    .guide .warn { color: #e8d18f; }
+    .preset-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; }
+    .preset { border: 1px solid var(--accent-line); border-radius: 12px; padding: 14px 16px; background: var(--panel, rgba(255,255,255,0.03)); }
+    .preset h3 { margin: 0 0 6px; font-size: 15px; }
+    .preset-parts { margin: 0; color: var(--text); font-size: 13px; }
+    .preset-rest { margin: 2px 0 0; color: var(--dim); font-size: 12px; }
+    .preset-total { margin: 8px 0 0; font-size: 13px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Compatibilidade de peças",
+  "description": "Socket, tipo de memória, ECC, formato do gabinete, comprimento da GPU, altura do cooler, fonte, vídeo integrado, BIOS e slots - cada regra com exemplo real do motor e o guia que explica.",
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": "https://p3dr-dev.github.io/monta-setup/compatibilidade-de-pecas.html",
+  "author": {
+    "@type": "Person",
+    "name": "Pedro Simões"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Monta Setup",
+    "url": "https://p3dr-dev.github.io/monta-setup/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que significa erro x aviso no montador?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Erro bloqueia: o build não fecha (socket errado, memória de tipo errado, placa que não cabe). Aviso deixa montar, mas você deve conferir (BIOS pode precisar de atualização, fonte no limite, ECC REG em placa comum). A cor da mensagem no resumo separa os dois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O site checa todas as combinações possíveis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Checa as regras que estão no motor: socket, tipo de memória, ECC REG, formato da placa no gabinete, comprimento da GPU, altura do cooler, consumo da fonte, vídeo integrado, BIOS em casos conhecidos e número de módulos de RAM. O que não é público fica como n/d e o site avisa - nunca inventa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que aparece aviso de BIOS se o socket é o mesmo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Socket igual não garante que a placa reconheça o CPU: uma B450 de fábrica pode não ter a BIOS que suporta Ryzen 5000. O aviso lembra de confirmar com a loja/vendedor ou atualizar a BIOS antes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Minha fonte é suficiente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O motor soma o consumo estimado (TDP de CPU e GPU + base) e compara com a potência da fonte: abaixo do consumo é erro; sem folga é aviso. A recomendação com ~35% de folga aparece no resumo e no guia de watts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que a RAM extra avisa de módulos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A maioria das placas tem 4 slots. Somando os módulos do pente principal com os extras, se passar de 4 o site avisa - pode ser placa com mais slots ou pentes de capacidade diferente."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Monta Setup",
+      "item": "https://p3dr-dev.github.io/monta-setup/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Compatibilidade de peças",
+      "item": "https://p3dr-dev.github.io/monta-setup/compatibilidade-de-pecas.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <main class="guide">
+    <h1>Compatibilidade de peças: as regras que o montador checa</h1>
+    <p class="lead">Build incompatível não é azar: é uma peça certa no lugar errado. Esta é a lista das regras que o motor do <a href="./">Monta Setup</a> verifica, cada uma com um exemplo real calculado agora e o guia que explica o porquê.</p>
+
+    <h2>Erro x aviso</h2>
+    <p><strong>Erro</strong> bloqueia o build: a combinação não funciona. <strong>Aviso</strong> deixa montar, mas pede conferência (BIOS, folga de fonte, ECC em placa comum). Tudo o que não é público fica como <code>n/d</code> - o site nunca inventa especificação.</p>
+
+    <h2>Regra a regra</h2>
+<table><thead><tr><th>Regra</th><th>Exemplo real (saída do motor)</th><th>Saiba mais</th></tr></thead><tbody><tr><td><strong>Socket do CPU x placa-mãe</strong><br><span class="dim">CPU e placa precisam do mesmo socket.</span></td><td><span class="bad">erro: CPU é AM4 e a placa-mãe é LGA1700.</span></td><td><a href="processador-como-escolher.html">guia</a><br><a href="index.html#s=cpu-5500,mb-h610m-k">montador</a></td></tr><tr><td><strong>Tipo de memória</strong><br><span class="dim">DDR3, DDR4 e DDR5 não se misturam.</span></td><td><span class="bad">erro: A placa usa DDR4 e a memória é DDR5.</span></td><td><a href="memoria-ram-quanto-preciso.html">guia</a><br><a href="index.html#s=mb-b450m-mortar,ram-ddr5-16-5600">montador</a></td></tr><tr><td><strong>Memória ECC REG</strong><br><span class="dim">ECC REG é de servidor (X99).</span></td><td><span class="warn">aviso: Memória ECC REG é para placa de servidor (X99) - em placa comum costuma não dar boot.</span></td><td><a href="memoria-ram-quanto-preciso.html">guia</a><br><a href="index.html#s=mb-b450m-mortar,ram-ecc-32-3200">montador</a></td></tr><tr><td><strong>Formato da placa x gabinete</strong><br><span class="dim">ATX não entra em gabinete ITX.</span></td><td><span class="bad">erro: Placa ATX não cabe no gabinete (ITX).</span></td><td><a href="gabinete-e-cooler-como-escolher.html">guia</a><br><a href="index.html#s=mb-z170a,case-itx-gen">montador</a></td></tr><tr><td><strong>Comprimento da GPU</strong><br><span class="dim">GPU maior que o espaço do gabinete.</span></td><td><span class="bad">erro: GPU de 336 mm não cabe no gabinete (limite 330 mm).</span></td><td><a href="placa-de-video-como-escolher.html">guia</a><br><a href="index.html#s=gpu-rtx4090,case-air100">montador</a></td></tr><tr><td><strong>Altura do cooler</strong><br><span class="dim">Cooler mais alto que o gabinete permite.</span></td><td><span class="bad">erro: Cooler de 170 mm não cabe no gabinete (limite 161 mm).</span></td><td><a href="gabinete-e-cooler-como-escolher.html">guia</a><br><a href="index.html#s=case-air100,cooler-true-spirit-140">montador</a></td></tr><tr><td><strong>Consumo x fonte</strong><br><span class="dim">Potência da fonte contra o consumo estimado.</span></td><td><span class="bad">erro: Fonte de 500 W abaixo do consumo estimado (~660 W).</span></td><td><a href="fonte-para-pc-quantos-watts.html">guia</a><br><a href="index.html#s=cpu-14900k,gpu-rtx3080ti,psu-vinik-dash500">montador</a></td></tr><tr><td><strong>Vídeo integrado</strong><br><span class="dim">CPU sem iGPU precisa de GPU.</span></td><td><span class="warn">aviso: CPU e placa sem vídeo integrado, e ainda não há GPU: o PC não dá imagem.</span></td><td><a href="processador-como-escolher.html">guia</a><br><a href="index.html#s=cpu-9100f">montador</a></td></tr><tr><td><strong>BIOS da placa</strong><br><span class="dim">Placa antiga com CPU novo.</span></td><td><span class="warn">aviso: B450 + Ryzen 5000: confira se a BIOS da placa já suporta o CPU.</span></td><td><a href="placa-mae-como-escolher.html">guia</a><br><a href="index.html#s=cpu-5600,mb-b450m-mortar">montador</a></td></tr><tr><td><strong>Slots de memória</strong><br><span class="dim">Mais de 4 módulos de RAM.</span></td><td><span class="warn">aviso: São 6 módulos de RAM - a maioria das placas tem só 4 slots.</span></td><td><a href="memoria-ram-quanto-preciso.html">guia</a><br><a href="index.html#s=ram-ddr4-64-3200&e=ram-ddr4-64-3200,ram-ddr4-64-3200">montador</a></td></tr></tbody></table>
+    <p class="cap">Mensagens geradas pelo motor de compatibilidade com peças do catálogo em 21/12/2026. "montador" abre o par no site para ver o aviso completo.</p>
+
+    <h2>O que fazer quando dá conflito</h2>
+    <ol>
+      <li>Veja qual peça tem o menor leque de opções (normalmente placa-mãe ou memória) e troque-a.</li>
+      <li>Use o filtro por plataforma no catálogo para só ver peças compatíveis.</li>
+      <li>Trave a peça que você não quer trocar e deixe o otimizador escolher o resto.</li>
+      <li>Confira a BIOS se o socket é igual mas a placa é antiga.</li>
+    </ol>
+
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Páginas do Monta Setup">
+      <a href="./">Montador</a>
+      <a href="guia-montagem.html">Guia por orçamento</a>
+      <a href="pc-gamer-barato.html">PC gamer barato</a>
+      <a href="upgrade-pc-antigo.html">Upgrade de PC antigo</a>
+      <a href="pc-para-estudo-e-trabalho.html">Estudo e trabalho</a>
+      <a href="pc-pronto-ou-montado.html">PC pronto ou montado</a>
+      <a href="melhores-pecas.html">Custo-benefício</a>
+      <a href="pc-para-programar.html">PC para programar</a>
+      <a href="quanto-custa-montar-pc.html">Quanto custa um PC</a>
+      <a href="memoria-ram-quanto-preciso.html">Quanta RAM</a>
+      <a href="fonte-para-pc-quantos-watts.html">Fonte (watts)</a>
+      <a href="placa-de-video-vram-para-1080p-1440p.html">VRAM da GPU</a>
+      <a href="placa-mae-como-escolher.html">Escolher placa-mãe</a>
+      <a href="ssd-como-escolher.html">SSD e disco</a>
+      <a href="processador-como-escolher.html">Escolher processador</a>
+      <a href="gabinete-e-cooler-como-escolher.html">Gabinete e cooler</a>
+      <a href="monitor-como-escolher.html">Monitor</a>
+      <a href="perifericos-como-escolher.html">Periféricos</a>
+      <a href="placa-de-video-como-escolher.html">Escolher placa de vídeo</a>
+      <a href="pc-para-edicao-de-video.html">PC para editar vídeo</a>
+      <a href="headset-como-escolher.html">Headset</a>
+      <a href="teclado-como-escolher.html">Teclado</a>
+      <a href="mouse-como-escolher.html">Mouse</a>
+      <a href="pc-para-streaming.html">PC para streaming</a>
+      <a href="cadeira-como-escolher.html">Cadeira</a>
+      <a href="webcam-como-escolher.html">Webcam</a>
+      <a href="microfone-como-escolher.html">Microfone</a>
+      <a href="mousepad-como-escolher.html">Mousepad</a>
+      <a href="caixa-de-som-como-escolher.html">Caixa de som</a>
+      <a href="montagem-de-pc-passo-a-passo.html">Montagem passo a passo</a>
+      <a href="pc-para-ia.html">PC para IA local</a>
+      <a href="pc-lento-o-que-trocar.html">PC lento</a>
+      <a href="compatibilidade-de-pecas.html">Compatibilidade</a>
+      <a href="pc-usado.html">Comprar usado</a>
+      <a href="guia-de-compra-pc.html">E-book</a>
+      <a href="privacidade.html">Privacidade</a>
+    </nav>
+    <p>Monta Setup - especificação real, preço real. Feito por Pedro Simões.</p>
+  </footer>
+</body>
+</html>
