@@ -37,6 +37,12 @@
 <priority>0.3</priority>
 </url>
 <url>
+<url>
+<loc>https://p3dr-dev.github.io/blog/template-app-financas/</loc>
+<lastmod>2026-12-21T02:27:44.343Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
 <loc>https://p3dr-dev.github.io/blog/</loc>
 <lastmod>2026-12-21T00:42:21.189Z</lastmod>
 <changefreq>monthly</changefreq>
