@@ -81,7 +81,8 @@
     { "@type": "Question", "name": "Posso testar o POCKET antes de comprar?", "acceptedAnswer": { "@type": "Answer", "text": "Sim - a versão online está disponível em https://p0ck3t.vercel.app para explorar o dashboard, contas, transações, metas e investimentos." } },
     { "@type": "Question", "name": "Onde consigo hospedar o POCKET?", "acceptedAnswer": { "@type": "Answer", "text": "Em qualquer serviço que rode Next.js (Vercel, Netlify, VPS) ou localmente. O pacote usa PostgreSQL, com docker-compose incluso para rodar local; em produção, qualquer Postgres gerenciado serve." } },
     { "@type": "Question", "name": "Posso usar num projeto comercial?", "acceptedAnswer": { "@type": "Answer", "text": "Sim - você compra o código-fonte completo e pode adaptá-lo para o seu negócio ou dos seus clientes." } },
-    { "@type": "Question", "name": "Recebo atualizações?", "acceptedAnswer": { "@type": "Answer", "text": "O pacote é entregue pelo arquivo da Hotmart, com o código completo no momento da compra - sem dependência de serviços externos meus." } }
+    { "@type": "Question", "name": "Recebo atualizações?", "acceptedAnswer": { "@type": "Answer", "text": "O pacote é entregue pelo arquivo da Hotmart, com o código completo no momento da compra - sem dependência de serviços externos meus." } },
+    { "@type": "Question", "name": "Funciona no celular?", "acceptedAnswer": { "@type": "Answer", "text": "Sim - o POCKET é um PWA: instale no Android/iOS ou use direto no navegador, com suporte offline." } }
   ]
 }
 </script>
@@ -124,8 +125,18 @@
     <span>Acesso imediato ao arquivo</span>
   </div>
 
-  <a id="demo" href="https://p0ck3t.vercel.app" target="_blank" rel="noopener"><img class="shot" src="pocket-dashboard.jpeg" width="1120" height="630" alt="Dashboard do POCKET rodando - abra a demo online" loading="eager"></a>
+  <a id="demo" href="https://p0ck3t.vercel.app" target="_blank" rel="noopener"><img class="shot" src="pocket-dashboard.jpeg" width="1440" height="900" alt="Dashboard do POCKET: Safe Spend, saldo das contas e previsão de 30 dias - abra a demo online" loading="eager"></a>
   <p class="muted" style="text-align:center;margin-top:-10px">Clique na imagem ou no botão acima para explorar a versão online.</p>
+
+  <h2>O que o app faz de diferente</h2>
+  <div class="grid">
+    <div class="card"><h3>Quanto posso gastar hoje?</h3><p>O Safe Spend cruza o saldo das contas com as obrigações dos próximos 30 dias e mostra o limite diário seguro.</p></div>
+    <div class="card"><h3>Meta diária de renda</h3><p>Se o saldo não cobre custos fixos e metas, o app calcula quanto você precisa faturar por dia para fechar o mês no azul.</p></div>
+    <div class="card"><h3>Saldo remunerado (CDI)</h3><p>Contas com rendimento automático de CDI, imposto já descontado e lançamento diário sem duplicidade.</p></div>
+    <div class="card"><h3>Importação de extrato</h3><p>OFX, CSV e PDF dos principais bancos, com deduplicação automática e categorização por IA.</p></div>
+    <div class="card"><h3>Privacidade de verdade</h3><p>IA local via Ollama, dados no seu PostgreSQL e backup completo em JSON nas configurações.</p></div>
+    <div class="card"><h3>Funciona no celular</h3><p>PWA instalável com suporte offline - abre como app no Android e no iOS.</p></div>
+  </div>
 
   <h2 id="incluido">O que está incluído</h2>
   <div class="grid">
@@ -133,7 +144,7 @@
     <div class="card"><h3>Banco incluído</h3><p>Schema Prisma, migrações, seeds de exemplo e docker-compose com PostgreSQL 15 - pronto para trocar de provider.</p></div>
     <div class="card"><h3>Autenticação</h3><p>NextAuth integrado com sessão JWT, cadastro, papéis (admin/usuário) e rotas protegidas.</p></div>
     <div class="card"><h3>PWA instalável</h3><p>O app pode ser instalado no celular e no desktop, com manifest e service worker configurados.</p></div>
-    <div class="card"><h3>Importação e IA</h3><p>Importação de extratos (PDF/OFX), categorização inteligente e insights via Ollama.</p></div>
+    <div class="card"><h3>Importação e IA</h3><p>Extratos em OFX, CSV e PDF, categorização inteligente e insights via Ollama local.</p></div>
     <div class="card"><h3>Seu, personalizável</h3><p>Troque marca, cores e módulos. O código é entregue completo, sem ofuscação.</p></div>
     <div class="card"><h3>Documentação de setup</h3><p>README em português, .env.example e passos para rodar local ou em produção.</p></div>
     <div class="card"><h3>Testes incluídos</h3><p>Suíte Vitest configurada para evoluir o projeto com segurança.</p></div>
@@ -161,10 +172,14 @@
     <tr><td>Investimento inicial</td><td>Semanas de trabalho</td><td>R$ 97</td></tr>
   </table>
 
-  <h2>Telas</h2>
+  <h2>Telas do POCKET</h2>
+  <p class="muted">Capturas reais da demo online.</p>
   <div class="shots">
-    <img src="pocket-transacoes.jpeg" width="560" height="315" alt="Tela de transações do POCKET" loading="lazy">
-    <img src="pocket-objetivos.jpeg" width="560" height="315" alt="Tela de metas e objetivos do POCKET" loading="lazy">
+    <img src="pocket-dashboard.jpeg" width="1440" height="900" alt="Dashboard com Safe Spend, contas e previsão de 30 dias" loading="lazy">
+    <img src="pocket-transacoes.jpeg" width="1440" height="900" alt="Central de transações com filtros por categoria, conta e tipo" loading="lazy">
+    <img src="pocket-objetivos.jpeg" width="1440" height="900" alt="Metas com progresso e aporte mensal sugerido" loading="lazy">
+    <img src="pocket-investimentos.jpeg" width="1440" height="900" alt="Investimentos com valor atual, resultado e saldo remunerado no CDI" loading="lazy">
+    <img src="pocket-contas.jpeg" width="1440" height="900" alt="Contas com saldo por banco, cartão e reserva com rendimento CDI" loading="lazy">
   </div>
 
   <h2 id="faq">Perguntas frequentes</h2>
@@ -173,6 +188,7 @@
   <details><summary>Onde consigo hospedar o POCKET?</summary><p class="muted">Em qualquer serviço que rode Next.js (Vercel, Netlify, VPS) ou localmente. O pacote usa PostgreSQL (docker-compose incluso para rodar local); em produção, qualquer Postgres gerenciado serve.</p></details>
   <details><summary>Posso usar num projeto comercial?</summary><p class="muted">Sim - você compra o código-fonte completo e pode adaptá-lo para o seu negócio ou dos seus clientes.</p></details>
   <details><summary>Recebo atualizações?</summary><p class="muted">O pacote é entregue pelo arquivo da Hotmart, com o código completo no momento da compra - sem dependência de serviços meus.</p></details>
+  <details><summary>Funciona no celular?</summary><p class="muted">Sim - o POCKET é um PWA: instale no Android/iOS ou use direto no navegador, com suporte offline.</p></details>
 
   <h2>Como começar</h2>
   <pre>npm install
