@@ -7,7 +7,7 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://p3dr-dev.github.io/monta-setup/";
-const PAGES = ["index.html", "guia-montagem.html", "pc-gamer-barato.html", "pc-usado.html"];
+const PAGES = ["index.html", "guia-montagem.html", "pc-gamer-barato.html", "upgrade-pc-antigo.html", "guia-de-compra-pc.html", "pc-usado.html"];
 const read = function (f) { return fs.readFileSync(path.join(ROOT, f), "utf8"); };
 const pageUrl = function (f) { return f === "index.html" ? SITE : SITE + f; };
 function locs() {

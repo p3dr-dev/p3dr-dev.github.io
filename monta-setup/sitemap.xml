@@ -19,6 +19,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://p3dr-dev.github.io/monta-setup/upgrade-pc-antigo.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://p3dr-dev.github.io/monta-setup/guia-de-compra-pc.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://p3dr-dev.github.io/monta-setup/pc-usado.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>

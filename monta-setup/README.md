@@ -34,7 +34,10 @@ affiliates.js códigos de afiliado das lojas (vazio = links normais)
 ads.js       configuração do AdSense (blocos manuais opcionais)
 guia-montagem.html  guia de montagem por orçamento (presets gerados)
 pc-gamer-barato.html  PC gamer barato por faixa de preço (gerado por tools/gen-pages.js)
+upgrade-pc-antigo.html  o que trocar primeiro em PC antigo (gerado por tools/gen-pages.js)
+guia-de-compra-pc.html  página de venda do e-book (PIX hoje; Hotmart via checkout.js)
 pc-usado.html  guia para comprar peças usadas sem prejuízo
+checkout.js  links de checkout dos produtos (vazio = só PIX na página de venda)
 privacidade.html  política de privacidade (AdSense, localStorage, afiliados)
 fonts.css    @font-face das fontes locais
 fonts/       woff2 (Inter, Space Grotesk - SIL OFL)
@@ -44,7 +47,7 @@ Para adicionar ou corrigir uma peça, edite `data.js`. O preço de referência �
 
 ## Produto digital (livro)
 
-`livro/` guarda o e-book **"Guia de Compra de PC 2026"**: `guia-de-compra.html`, o PDF `guia-de-compra.pdf` (`npm run ebook` regera com Playwright), `capa.png` e `LISTAGEM.md` (descrição de venda + checklist de publicação). O conteúdo sai do próprio catálogo (presets do otimizador + melhores custo-benefício em `node tools/gen-guide.js`). Para vender na Hotmart: criar o produto no painel, subir o PDF e a capa, e colar o link de compra no bloco "do mesmo autor" da Ajuda do site (sugestão de preço: R$ 9,90 a R$ 19,90).
+`livro/` guarda o e-book **"Guia de Compra de PC 2026"**: `guia-de-compra.html`, o PDF `guia-de-compra.pdf` (`npm run ebook` regera com Playwright), `capa.png` e `LISTAGEM.md` (descrição de venda + checklist de publicação). O conteúdo sai do próprio catálogo (presets do otimizador + melhores custo-benefício em `node tools/gen-guide.js`). Para vender na Hotmart: criar o produto no painel, subir o PDF e a capa, e colar o link de compra em `checkout.js` (`guiaDeCompra`) - a página `guia-de-compra-pc.html` passa a mostrar o botão da Hotmart. Enquanto isso a mesma página vende por PIX (chave + QR, envio manual do PDF por e-mail). Sugestão de preço: R$ 9,90 a R$ 19,90.
 
 ## Sincronizar ofertas com as lojas (ferramenta)
 
@@ -63,7 +66,7 @@ O casamento é o mesmo da rotina manual: marca no título, todos os tokens do mo
 As páginas estáticas fora do montador são geradas a partir do catálogo e commitadas junto:
 
 ```
-node tools/gen-pages.js     gera pc-gamer-barato.html (presets, tabela e FAQ)
+node tools/gen-pages.js     gera pc-gamer-barato.html e upgrade-pc-antigo.html (presets, tabelas e FAQ)
 ```
 
 Toda página nova precisa entrar em `sitemap.xml`, no array `PAGES` de `tests/seo.test.js` e no rodapé (`.site-footer`) das outras páginas. Os presets gerados são validados pelo teste "guia: presets abrem builds compatíveis".
