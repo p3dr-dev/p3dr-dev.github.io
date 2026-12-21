@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/0-zlfzo56jrf9.css","style"]
+:HL["/_next/static/chunks/0eca71h1zibuk.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"nicho","t":"d","k":"sabao-artesanal","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"calculadora-de-precificacao","h":131136,"c":"$Q2"}]]
-0:{"b":"vNArDxkwiv-XMMJkDFXQz","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"iY73cXE2Jybs06tFDBCYn","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
