@@ -412,21 +412,28 @@ t("otimizador explica quando extras impedem o build", function () {
 });
 
 t("guia: presets abrem builds compatíveis", function () {
-  ["guia-montagem.html", "pc-gamer-barato.html", "upgrade-pc-antigo.html", "pc-para-estudo-e-trabalho.html", "pc-pronto-ou-montado.html"].forEach(function (file) {
+  ["guia-montagem.html", "pc-gamer-barato.html", "upgrade-pc-antigo.html", "pc-para-estudo-e-trabalho.html", "pc-pronto-ou-montado.html", "melhores-pecas.html"].forEach(function (file) {
     const html = fs.readFileSync(path.join(dir, file), "utf8");
     const hashes = [];
     const re = /href="index\.html#([^"]+)"/g;
     let m;
     while ((m = re.exec(html))) hashes.push(m[1].replace(/&amp;/g, "&"));
-    ok(hashes.length >= 3, "esperava presets em " + file + ", achei " + hashes.length);
+    let presets = 0;
     hashes.forEach(function (h) {
       const st = E.decodeState("#" + h, byId);
       ok(st, "hash inválido: " + h.slice(0, 40));
       const b = {};
       Object.keys(st.sel).forEach(function (c) { b[c] = byId[st.sel[c]]; });
+      if (Object.keys(b).length < 3) {
+        /* link de peça única (ranking de custo-benefício): basta existir */
+        ok(Object.keys(b).length === 1, "link parcial: " + h.slice(0, 40));
+        return;
+      }
+      presets++;
       ok(b.cpu && b.mb && b.ram, "preset sem peça básica: " + h.slice(0, 40));
       ok(E.compatible(b), "preset incompatível: " + h.slice(0, 40));
     });
+    ok(presets >= 3, "esperava presets em " + file + ", achei " + presets);
   });
 });
 
