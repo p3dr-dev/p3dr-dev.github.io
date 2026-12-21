@@ -62,6 +62,10 @@ test("selecionar peça e somar extras com quantidade", function () {
   const remover = $$('#summary [data-act="remove-extra"]');
   click(remover[remover.length - 1]);
   assert.match($("#summary").textContent, /extras 1/);
+  /* a RAM selecionada também pode entrar como extra (2º módulo do mesmo modelo) */
+  click($('.card[data-id="ram-ddr4-16-3200"] [data-act="extra"]'));
+  assert.match($("#summary").textContent, /extras 2/);
+  assert.match($('.card[data-id="ram-ddr4-16-3200"] .chip-extra').textContent, /RAM extra/);
   click($("#copyLinks"));
 });
 

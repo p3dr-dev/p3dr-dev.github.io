@@ -78,7 +78,7 @@
   }
   Object.keys(state.sel).forEach(function (k) { if (!PART[state.sel[k]]) delete state.sel[k]; });
   if (state.optCats) state.optCats = state.optCats.filter(function (id) { return !!CAT[id]; });
-  state.extras = capExtras((state.extras || []).filter(function (id) { var p = PART[id]; return p && (p.cat === "storage" || p.cat === "ram" || p.cat === "monitor") && state.sel[p.cat] !== id; }));
+  state.extras = capExtras((state.extras || []).filter(function (id) { var p = PART[id]; return p && (p.cat === "storage" || p.cat === "ram" || p.cat === "monitor") && (p.cat !== "storage" || state.sel[p.cat] !== id); }));
   state.owned = (state.owned || []).filter(function (id) { return !!PART[id]; });
 
   /* O build também vive no endereço (#s=...&p=...): recarregar ou compartilhar a URL mantém tudo. */
@@ -88,7 +88,7 @@
   if (fromHash) {
     state.sel = fromHash.sel;
     Object.keys(fromHash.prices).forEach(function (id) { state.prices[id] = fromHash.prices[id]; });
-    state.extras = capExtras(fromHash.extras.filter(function (id) { var p = PART[id]; return p && (p.cat === "storage" || p.cat === "ram" || p.cat === "monitor") && state.sel[p.cat] !== id; }));
+    state.extras = capExtras(fromHash.extras.filter(function (id) { var p = PART[id]; return p && (p.cat === "storage" || p.cat === "ram" || p.cat === "monitor") && (p.cat !== "storage" || state.sel[p.cat] !== id); }));
     state.owned = fromHash.owned.filter(function (id) { return !!PART[id]; });
   }
   var undoStack = [], redoStack = [];
@@ -539,7 +539,7 @@
       '</div>' +
       '<div class="card-actions">' +
         '<button type="button" class="btn btn-small' + (selected ? " btn-primary" : "") + '" data-act="select" data-id="' + p.id + '">' + (selected ? icon("check") + " Selecionado" : "Selecionar") + '</button>' +
-        ((p.cat === "storage" || p.cat === "ram" || p.cat === "monitor") && !selected ? '<button type="button" class="compare-btn' + (extraQty ? " on" : "") + '" data-act="extra" data-id="' + p.id + '" title="Somar outra unidade ao build (até 4 de cada peça)">' + (extraQty ? icon("check") + ' +1' : '+ extra') + '</button>' : "") +
+        ((p.cat === "ram" || p.cat === "monitor" || (p.cat === "storage" && !selected)) ? '<button type="button" class="compare-btn' + (extraQty ? " on" : "") + '" data-act="extra" data-id="' + p.id + '" title="Somar outra unidade ao build (até 4 de cada peça)">' + (extraQty ? icon("check") + ' +1' : '+ extra') + '</button>' : "") +
         '<button type="button" class="compare-btn' + (inCompare ? " on" : "") + '" data-act="compare" data-id="' + p.id + '">' + icon("scale") + ' comparar</button>' +
       '</div>' +
     '</article>';
@@ -625,7 +625,7 @@
           return '<div class="upgrades"><div class="upgrades-head">próximo upgrade · nenhum viável</div>' +
             '<div class="opt-hint">Nenhum upgrade viável agora: adicione peças com preço ao build para ver sugestões.</div></div>';
         }
-        var top = ups.slice(0, 6);
+        var top = ups;
         return '<div class="upgrades"><div class="upgrades-head">próximo upgrade · ' + ups.length + ' opç' + (ups.length === 1 ? "ão" : "ões") + '</div>' + top.map(function (u, i) {
           return '<button type="button" class="upgrade-row' + (i === 0 ? " is-next" : "") + '" data-act="upgrade" data-id="' + u.cand.id + '">' +
             '<span class="u-cat">' + esc(CAT[u.cat].short) + '</span>' +
