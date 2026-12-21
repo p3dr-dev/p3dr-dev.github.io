@@ -7,7 +7,7 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://p3dr-dev.github.io/monta-setup/";
-const PAGES = ["index.html", "guia-montagem.html", "pc-gamer-barato.html", "upgrade-pc-antigo.html", "pc-para-estudo-e-trabalho.html", "pc-pronto-ou-montado.html", "melhores-pecas.html", "pc-para-programar.html", "quanto-custa-montar-pc.html", "memoria-ram-quanto-preciso.html", "fonte-para-pc-quantos-watts.html", "placa-de-video-vram-para-1080p-1440p.html", "placa-mae-como-escolher.html", "ssd-como-escolher.html", "processador-como-escolher.html", "gabinete-e-cooler-como-escolher.html", "guia-de-compra-pc.html", "pc-usado.html"];
+const PAGES = ["index.html", "guia-montagem.html", "pc-gamer-barato.html", "upgrade-pc-antigo.html", "pc-para-estudo-e-trabalho.html", "pc-pronto-ou-montado.html", "melhores-pecas.html", "pc-para-programar.html", "quanto-custa-montar-pc.html", "memoria-ram-quanto-preciso.html", "fonte-para-pc-quantos-watts.html", "placa-de-video-vram-para-1080p-1440p.html", "placa-mae-como-escolher.html", "ssd-como-escolher.html", "processador-como-escolher.html", "gabinete-e-cooler-como-escolher.html", "monitor-como-escolher.html", "guia-de-compra-pc.html", "pc-usado.html"];
 const read = function (f) { return fs.readFileSync(path.join(ROOT, f), "utf8"); };
 const pageUrl = function (f) { return f === "index.html" ? SITE : SITE + f; };
 function locs() {

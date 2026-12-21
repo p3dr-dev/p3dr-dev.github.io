@@ -47,6 +47,7 @@ placa-mae-como-escolher.html  socket, chipset, formato e VRM das placas do catá
 ssd-como-escolher.html  NVMe x SATA x HDD, capacidade e preço por GB (gerado por tools/gen-pages.js)
 processador-como-escolher.html  socket, núcleos e custo-benefício dos CPUs (gerado por tools/gen-pages.js)
 gabinete-e-cooler-como-escolher.html  formato, dimensões e TDP de gabinetes e coolers (gerado por tools/gen-pages.js)
+monitor-como-escolher.html  resolução, Hz, painel e tamanho dos monitores (gerado por tools/gen-pages.js)
 guia-de-compra-pc.html  página de venda do e-book (PIX hoje; Hotmart via checkout.js)
 pc-usado.html  guia para comprar peças usadas sem prejuízo
 checkout.js  links de checkout dos produtos (vazio = só PIX na página de venda)
