@@ -109,6 +109,26 @@ test("applyOffers: troca preco, cria e substitui a linha de oferta", function ()
   assert.match(r.source, /Y ----------------/);
 });
 
+test("applyChecks: atualiza so a oferta do URL e mantem as outras", function () {
+  const src = [
+    '    { id: "a-1", cat: "x", brand: "A", name: "Um", search: "A Um", price: 10,',
+    '      offers: [{ store: "KaBuM!", url: "https://u1", price: 10, checked: "2026-01-01", stock: true }, { store: "Pichau", url: "https://u2", price: 12, checked: "2026-01-02", stock: true }],',
+    '      specs: { k: 1 } },',
+    '    { id: "a-2", cat: "x", brand: "A", name: "Dois", search: "A Dois", price: 20,',
+    '      specs: { k: 2 } },',
+    ''
+  ].join("\\n");
+  const r = ps.applyChecks(src, [
+    { id: "a-1", url: "https://u2", price: 13.5, checked: "2026-12-21", stock: false },
+    { id: "a-2", url: "https://nao-existe", price: 1, checked: "2026-12-21", stock: true }
+  ]);
+  assert.deepStrictEqual(r.applied, ["a-1"]);
+  assert.match(r.source, /url: "https:\/\/u1", price: 10, checked: "2026-01-01", stock: true/);
+  assert.match(r.source, /url: "https:\/\/u2", price: 13\.5, checked: "2026-12-21", stock: false/);
+  assert.match(r.source, /id: "a-1".*price: 10,/);
+  const r2 = ps.applyChecks(src, [{ id: "a-1", url: "https://u1", price: 11, checked: "2026-12-21", stock: true }]);
+  assert.match(r2.source, /id: "a-1".*price: 11,/);
+});
 test("liveFor: escolhe o modelo exato e confirma a pagina", async function () {
   const orig = { search: ps.STORES.kabum.search, product: ps.STORES.kabum.product };
   try {

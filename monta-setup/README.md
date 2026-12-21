@@ -83,5 +83,5 @@ Toda página nova precisa entrar em `sitemap.xml`, no array `PAGES` de `tests/se
 
 - Especificações vêm de folhas de dados públicas de fabricantes. Comprimento de GPU e limites de gabinete variam por modelo - confirme no anúncio.
 - Índices de desempenho são estimativas relativas a partir de benchmarks públicos, não medidas deste site.
-- Preços de referência foram capturados por busca pública em 12/12/2026 e mudam todo dia. O site nunca inventa preço: quando não há referência confiável, mostra "sem preço" e pede o valor do anúncio.
+- Preços de referência foram capturados por busca pública em 12/12/2026 (ofertas de loja re-verificadas em 21/12/2026 com `price-sync check --write`) e mudam todo dia. O site nunca inventa preço: quando não há referência confiável, mostra "sem preço" e pede o valor do anúncio.
 - Peça antiga tem preço de usado volátil: informe o seu para ela entrar no otimizador.
