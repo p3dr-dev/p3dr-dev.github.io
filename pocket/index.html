@@ -4,15 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>POCKET - Template de Gestão Financeira | Next.js + Prisma + NextAuth</title>
-<meta name="description" content="Template completo de app de finanças pessoais em Next.js 16, React 19, Prisma e NextAuth, com PWA, 12 módulos prontos, migrações e seeds.">
+<meta name="description" content="Template completo de app de finanças pessoais em Next.js 16, React 19, Prisma e NextAuth, com PWA, 12 módulos prontos, migrações e seeds. Demo online e código-fonte por R$ 97.">
+<meta name="author" content="Pedro Simões">
+<meta name="robots" content="index,follow">
 <style>
+  :root { color-scheme: dark; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#0b0d12; color:#e6e8ee; line-height:1.6; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 48px 16px 72px; }
-  h1 { font-size: clamp(28px, 4.5vw, 40px); line-height:1.15; margin: 0 0 12px; }
+  a { color:#9d8cff; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 40px 16px 72px; }
+  .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:40px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:-.02em; }
+  .brand .mark { width:34px; height:34px; border-radius:10px; background:#fff; color:#000; display:flex; align-items:center; justify-content:center; font-weight:900; transform:rotate(3deg); }
+  .nav-links { display:flex; gap:18px; font-size:14px; }
+  .nav-links a { color:#c9cfdb; text-decoration:none; }
+  .nav-links a:hover { color:#fff; }
+  .badge { display:inline-flex; align-items:center; gap:8px; border:1px solid #232838; background:#141824; color:#c9cfdb; border-radius:999px; padding:6px 14px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .dot { width:8px; height:8px; border-radius:999px; background:#22c55e; box-shadow:0 0 12px #22c55e; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height:1.1; margin: 18px 0 12px; letter-spacing:-.03em; }
   h1 span { color:#7c5cff; }
-  .sub { color:#9aa3b2; font-size: 18px; margin: 0 0 26px; }
-  .btn { display:inline-block; background:#7c5cff; color:#fff; text-decoration:none; padding: 14px 26px; border-radius: 12px; font-weight: 700; }
-  .price { font-size: 24px; font-weight: 800; margin-right: 12px; }
+  .sub { color:#9aa3b2; font-size: 18px; margin: 0 0 26px; max-width: 680px; }
+  .cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+  .btn { display:inline-block; background:#7c5cff; color:#fff; text-decoration:none; padding: 14px 26px; border-radius: 12px; font-weight: 800; }
+  .btn:hover { background:#6d4df2; }
+  .btn-ghost { background:transparent; border:1px solid #2c3345; color:#e6e8ee; }
+  .btn-ghost:hover { background:#141824; }
+  .price { font-size: 26px; font-weight: 900; margin-right: 4px; }
+  .trust { display:flex; flex-wrap:wrap; gap:16px; color:#9aa3b2; font-size:13px; margin-top:14px; }
+  .trust span::before { content:"✓ "; color:#22c55e; font-weight:900; }
   .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 34px 0; }
   .card { background:#141824; border:1px solid #232838; border-radius: 14px; padding: 16px 18px; }
   .card h3 { margin:0 0 6px; font-size: 15px; }
@@ -22,18 +40,31 @@
   code { background:#141824; border:1px solid #232838; border-radius: 6px; padding: 2px 6px; font-size: 13px; }
   pre { background:#141824; border:1px solid #232838; border-radius: 10px; padding: 14px 16px; overflow:auto; font-size: 13px; }
   .muted { color:#9aa3b2; font-size: 14px; }
+  h2 { margin-top: 44px; letter-spacing:-.02em; }
+  .shot { width:100%; border-radius:12px; border:1px solid #232838; margin:22px 0; display:block; }
+  .shots { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0; }
+  .shots img { width:100%; border-radius:12px; border:1px solid #232838; }
+  table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #232838; }
+  th { color:#c9cfdb; }
+  td:first-child { color:#9aa3b2; }
+  details { margin:8px 0; background:#141824; border:1px solid #232838; border-radius:12px; padding:12px 16px; }
+  summary { cursor:pointer; font-weight:600; }
+  .final { margin-top:40px; background:linear-gradient(135deg,#171b2a,#10131c); border:1px solid #2c3345; border-radius:20px; padding:28px; text-align:center; }
+  footer { margin-top:40px; padding-top:20px; border-top:1px solid #232838; color:#6b7385; font-size:13px; }
+  @media (max-width: 640px) { .shots { grid-template-columns:1fr; } .nav-links { display:none; } }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": "POCKET - Template de Gestao Financeira Premium",
-  "description": "Template completo de gestao financeira em Next.js, React, TypeScript e Prisma, com autenticacao, dashboard, PWA e banco incluido.",
+  "name": "POCKET - Template de Gestão Financeira Premium",
+  "description": "Template completo de gestão financeira em Next.js 16, React 19, TypeScript e Prisma, com autenticação, dashboard, PWA e banco incluído.",
   "image": "https://p3dr-dev.github.io/pocket/pocket-dashboard.jpeg",
-  "brand": { "@type": "Brand", "name": "Pedro Simoes" },
+  "brand": { "@type": "Brand", "name": "Pedro Simões" },
   "offers": {
     "@type": "Offer",
-    "url": "https://p3dr-dev.github.io/pocket/",
+    "url": "https://pay.hotmart.com/L108983137M",
     "priceCurrency": "BRL",
     "price": "97.00",
     "availability": "https://schema.org/InStock",
@@ -46,59 +77,102 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Preciso saber programar para usar o POCKET?", "acceptedAnswer": { "@type": "Answer", "text": "Nao para usar o app - ele ja vem funcionando. Para personalizar e publicar, e util saber o basico de Next.js; o guia de setup acompanha o pacote." } },
-    { "@type": "Question", "name": "Onde consigo hospedar o POCKET?", "acceptedAnswer": { "@type": "Answer", "text": "Em qualquer servico que rode Next.js (Vercel, Netlify, VPS) ou localmente. O banco padrao do pacote e SQLite; o schema tambem aceita PostgreSQL." } },
-    { "@type": "Question", "name": "Posso usar num projeto comercial?", "acceptedAnswer": { "@type": "Answer", "text": "Sim - voce compra o codigo-fonte completo e pode adapta-lo para o seu negocio ou dos seus clientes." } },
-    { "@type": "Question", "name": "Recebo atualizacoes?", "acceptedAnswer": { "@type": "Answer", "text": "O pacote e entregue pelo arquivo da Hotmart, com o codigo completo no momento da compra - sem dependencia de servicos externos." } }
+    { "@type": "Question", "name": "Preciso saber programar para usar o POCKET?", "acceptedAnswer": { "@type": "Answer", "text": "Não para usar o app - ele já vem funcionando. Para personalizar e publicar, é útil saber o básico de Next.js; o guia de setup acompanha o pacote." } },
+    { "@type": "Question", "name": "Posso testar o POCKET antes de comprar?", "acceptedAnswer": { "@type": "Answer", "text": "Sim - a versão online está disponível em https://p0ck3t.vercel.app para explorar o dashboard, contas, transações, metas e investimentos." } },
+    { "@type": "Question", "name": "Onde consigo hospedar o POCKET?", "acceptedAnswer": { "@type": "Answer", "text": "Em qualquer serviço que rode Next.js (Vercel, Netlify, VPS) ou localmente. O pacote usa PostgreSQL, com docker-compose incluso para rodar local; em produção, qualquer Postgres gerenciado serve." } },
+    { "@type": "Question", "name": "Posso usar num projeto comercial?", "acceptedAnswer": { "@type": "Answer", "text": "Sim - você compra o código-fonte completo e pode adaptá-lo para o seu negócio ou dos seus clientes." } },
+    { "@type": "Question", "name": "Recebo atualizações?", "acceptedAnswer": { "@type": "Answer", "text": "O pacote é entregue pelo arquivo da Hotmart, com o código completo no momento da compra - sem dependência de serviços externos meus." } }
   ]
 }
 </script>
 <link rel="canonical" href="https://p3dr-dev.github.io/pocket/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pedro Simoes - produtos digitais">
+<meta property="og:site_name" content="Pedro Simões - produtos digitais">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="POCKET - Template de Gestão Financeira | Next.js + Prisma + NextAuth">
-<meta property="og:description" content="Template completo de app de finanças pessoais em Next.js 16, React 19, Prisma e NextAuth - dashboard, PWA e banco incluído. R$ 97.">
+<meta property="og:description" content="Template completo de app de finanças pessoais em Next.js 16, React 19, Prisma e NextAuth - dashboard, PWA e banco incluído. Demo online e R$ 97.">
 <meta property="og:url" content="https://p3dr-dev.github.io/pocket/">
 <meta property="og:image" content="https://p3dr-dev.github.io/pocket/pocket-dashboard.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="POCKET - Template de Gestão Financeira | Next.js + Prisma + NextAuth">
-<meta name="twitter:description" content="Template completo de app de finanças pessoais em Next.js 16, React 19, Prisma e NextAuth - dashboard, PWA e banco incluído. R$ 97.">
+<meta name="twitter:description" content="Template completo de app de finanças pessoais em Next.js 16, React 19, Prisma e NextAuth - dashboard, PWA e banco incluído. Demo online e R$ 97.">
 <meta name="twitter:image" content="https://p3dr-dev.github.io/pocket/pocket-dashboard.jpeg">
 </head>
 <body>
 <div class="wrap">
-  <h1><span>POCKET</span> - Template de Gestão Financeira</h1>
-  <p class="sub">Lance seu app de finanças pessoais com sua marca, sem começar do zero: 12 módulos prontos em Next.js 16 + Prisma + NextAuth + PWA.</p>
-  <div><span class="price">R$ 97,00</span><a class="btn" href="https://pay.hotmart.com/L108983137M">Comprar agora</a></div>
-  <p class="muted" style="margin-top:10px">Compra segura pela Hotmart - acesso imediato ao arquivo após o pagamento.</p>
+  <nav class="nav">
+    <div class="brand"><span class="mark">P</span> POCKET</div>
+    <div class="nav-links">
+      <a href="#demo">Demo online</a>
+      <a href="#incluido">O que vem</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://pay.hotmart.com/L108983137M">Comprar</a>
+    </div>
+  </nav>
 
-  <div class="grid">
-    <div class="card"><h3>12 módulos prontos</h3><p>Dashboard, contas, transações, categorias, dívidas, metas, investimentos, assinaturas, configurações, admin, login e registro.</p></div>
-    <div class="card"><h3>Banco incluído</h3><p>Schema Prisma, seeds de exemplo e docker-compose com PostgreSQL 15 - pronto para trocar de provider.</p></div>
-    <div class="card"><h3>Autenticação</h3><p>NextAuth já integrado com sessão, cadastro e rotas protegidas.</p></div>
-    <div class="card"><h3>PWA instalável</h3><p>O app pode ser instalado no celular e no desktop.</p></div>
-    <div class="card"><h3>Extras</h3><p>Importação de extratos em PDF, command bar, tema e layout responsivo.</p></div>
-    <div class="card"><h3>Seu, personalizável</h3><p>Troque marca, cores e módulos. O código é entregue completo, sem ofuscação.</p></div>
+  <span class="badge"><span class="dot"></span> Template Next.js 16 · pronto para publicar</span>
+  <h1><span>POCKET</span> - Template de Gestão Financeira</h1>
+  <p class="sub">Lance seu app de finanças pessoais com a sua marca, sem começar do zero: 12 módulos prontos em Next.js 16 + Prisma + NextAuth + PWA.</p>
+
+  <div class="cta-row">
+    <a class="btn" href="https://pay.hotmart.com/L108983137M">Comprar por R$ 97</a>
+    <a class="btn btn-ghost" href="https://p0ck3t.vercel.app" target="_blank" rel="noopener">Ver demo online</a>
+  </div>
+  <div class="trust">
+    <span>Pagamento seguro pela Hotmart</span>
+    <span>Garantia de 7 dias</span>
+    <span>Acesso imediato ao arquivo</span>
   </div>
 
-  <img src="pocket-dashboard.jpeg" alt="Dashboard do POCKET rodando" style="width:100%;border-radius:12px;border:1px solid #232838;margin:22px 0">
+  <a id="demo" href="https://p0ck3t.vercel.app" target="_blank" rel="noopener"><img class="shot" src="pocket-dashboard.jpeg" width="1120" height="630" alt="Dashboard do POCKET rodando - abra a demo online" loading="eager"></a>
+  <p class="muted" style="text-align:center;margin-top:-10px">Clique na imagem ou no botão acima para explorar a versão online.</p>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0">
-    <img src="pocket-transacoes.jpeg" alt="Tela de transações do POCKET" style="width:100%;border-radius:12px;border:1px solid #232838">
-    <img src="pocket-objetivos.jpeg" alt="Tela de metas e objetivos do POCKET" style="width:100%;border-radius:12px;border:1px solid #232838">
+  <h2 id="incluido">O que está incluído</h2>
+  <div class="grid">
+    <div class="card"><h3>12 módulos prontos</h3><p>Dashboard, contas, transações, categorias, dívidas, metas, investimentos, assinaturas, configurações, admin, login e registro.</p></div>
+    <div class="card"><h3>Banco incluído</h3><p>Schema Prisma, migrações, seeds de exemplo e docker-compose com PostgreSQL 15 - pronto para trocar de provider.</p></div>
+    <div class="card"><h3>Autenticação</h3><p>NextAuth integrado com sessão JWT, cadastro, papéis (admin/usuário) e rotas protegidas.</p></div>
+    <div class="card"><h3>PWA instalável</h3><p>O app pode ser instalado no celular e no desktop, com manifest e service worker configurados.</p></div>
+    <div class="card"><h3>Importação e IA</h3><p>Importação de extratos (PDF/OFX), categorização inteligente e insights via Ollama.</p></div>
+    <div class="card"><h3>Seu, personalizável</h3><p>Troque marca, cores e módulos. O código é entregue completo, sem ofuscação.</p></div>
+    <div class="card"><h3>Documentação de setup</h3><p>README em português, .env.example e passos para rodar local ou em produção.</p></div>
+    <div class="card"><h3>Testes incluídos</h3><p>Suíte Vitest configurada para evoluir o projeto com segurança.</p></div>
+  </div>
+
+  <h2>Para quem é</h2>
+  <div class="grid">
+    <div class="card"><h3>Devs e freelancers</h3><p>Comece um SaaS financeiro com base sólida e economize semanas de boilerplate.</p></div>
+    <div class="card"><h3>Agências</h3><p>Entregue apps de finanças com a marca do cliente sem reescrever autenticação e relatórios.</p></div>
+    <div class="card"><h3>Empreendedores</h3><p>Valide sua ideia de produto financeiro com um app completo em vez de um protótipo.</p></div>
   </div>
 
   <div class="stack">
     <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span>
-    <span class="tag">Prisma</span><span class="tag">NextAuth</span><span class="tag">PWA</span>
+    <span class="tag">Prisma</span><span class="tag">NextAuth</span><span class="tag">PWA</span><span class="tag">Tailwind CSS</span>
   </div>
 
-  <h2>Perguntas frequentes</h2>
-  <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">Preciso saber programar para usar?</summary><p class="muted">Não para usar o app - ele já vem funcionando. Para personalizar e publicar, é útil saber o básico de Next.js; o guia de setup acompanha o pacote.</p></details>
-  <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">Onde consigo hospedar o POCKET?</summary><p class="muted">Em qualquer serviço que rode Next.js (Vercel, Netlify, VPS) ou localmente. O pacote usa PostgreSQL (docker-compose incluso para rodar local); em produção, qualquer Postgres gerenciado serve.</p></details>
-  <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">Posso usar num projeto comercial?</summary><p class="muted">Sim - você compra o código-fonte completo e pode adaptá-lo para o seu negócio ou dos seus clientes.</p></details>
-  <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">Recebo atualizações?</summary><p class="muted">O pacote é entregue pelo arquivo da Hotmart, com o código completo no momento da compra - sem dependência de serviços meus.</p></details>
+  <h2>Construir do zero vs. POCKET</h2>
+  <table>
+    <tr><th></th><th>Do zero</th><th>POCKET</th></tr>
+    <tr><td>Autenticação + papéis</td><td>Semanas</td><td>Pronto</td></tr>
+    <tr><td>CRUDs e dashboard</td><td>Semanas</td><td>Pronto</td></tr>
+    <tr><td>Banco + migrações + seed</td><td>Dias</td><td>Pronto</td></tr>
+    <tr><td>PWA + importação + IA</td><td>Semanas</td><td>Pronto</td></tr>
+    <tr><td>Investimento inicial</td><td>Semanas de trabalho</td><td>R$ 97</td></tr>
+  </table>
+
+  <h2>Telas</h2>
+  <div class="shots">
+    <img src="pocket-transacoes.jpeg" width="560" height="315" alt="Tela de transações do POCKET" loading="lazy">
+    <img src="pocket-objetivos.jpeg" width="560" height="315" alt="Tela de metas e objetivos do POCKET" loading="lazy">
+  </div>
+
+  <h2 id="faq">Perguntas frequentes</h2>
+  <details><summary>Preciso saber programar para usar?</summary><p class="muted">Não para usar o app - ele já vem funcionando. Para personalizar e publicar, é útil saber o básico de Next.js; o guia de setup acompanha o pacote.</p></details>
+  <details><summary>Posso testar antes de comprar?</summary><p class="muted">Sim - a versão online está em <a href="https://p0ck3t.vercel.app" target="_blank" rel="noopener">p0ck3t.vercel.app</a>. Explore o dashboard, contas, transações, metas e investimentos.</p></details>
+  <details><summary>Onde consigo hospedar o POCKET?</summary><p class="muted">Em qualquer serviço que rode Next.js (Vercel, Netlify, VPS) ou localmente. O pacote usa PostgreSQL (docker-compose incluso para rodar local); em produção, qualquer Postgres gerenciado serve.</p></details>
+  <details><summary>Posso usar num projeto comercial?</summary><p class="muted">Sim - você compra o código-fonte completo e pode adaptá-lo para o seu negócio ou dos seus clientes.</p></details>
+  <details><summary>Recebo atualizações?</summary><p class="muted">O pacote é entregue pelo arquivo da Hotmart, com o código completo no momento da compra - sem dependência de serviços meus.</p></details>
 
   <h2>Como começar</h2>
   <pre>npm install
@@ -107,8 +181,17 @@ docker compose up -d      # sobe o PostgreSQL local (porta 5432)
 npm run db:push
 npm run db:seed
 npm run dev</pre>
-  <p class="muted">Entrega: ZIP com o código-fonte completo, schema Prisma, migrações, seeds e guia de setup. Para desenvolvedores e empreendedores.</p>
-  <p class="muted">É afiliado ou criador de conteúdo? Divulgue o POCKET e ganhe <strong>40% de comissão</strong>: <a href="https://affiliate.hotmart.com/affiliate-recruiting/view/4712P108983158" style="color:#7c5cff">quero ser afiliado</a>.</p>
+
+  <div class="final">
+    <h2 style="margin-top:0">Pronto para lançar seu app financeiro?</h2>
+    <p class="muted">Código-fonte completo, documentação e demo online. Garantia de 7 dias pela Hotmart.</p>
+    <a class="btn" href="https://pay.hotmart.com/L108983137M">Comprar o POCKET por R$ 97</a>
+  </div>
+
+  <footer>
+    <p>É afiliado ou criador de conteúdo? Divulgue o POCKET e ganhe <strong>40% de comissão</strong>: <a href="https://affiliate.hotmart.com/affiliate-recruiting/view/4712P108983158">quero ser afiliado</a>.</p>
+    <p>© 2026 Pedro Simões · POCKET · Todos os direitos reservados.</p>
+  </footer>
 </div>
 </body>
 </html>
