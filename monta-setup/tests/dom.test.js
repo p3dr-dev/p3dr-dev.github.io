@@ -884,6 +884,11 @@ test("ajuda: copiar a chave PIX", function () {
   win.__clipboard.length = 0;
   click(pix);
   assert.strictEqual(win.__clipboard[win.__clipboard.length - 1], "fe17002f-fd15-4a76-be58-b1bf811f799f");
+  const btc = $$('#helpDialog [data-copy]').find(function (b) { return /^15orMP/.test(b.getAttribute("data-copy")); });
+  assert.ok(btc, "botão de copiar BTC");
+  click(btc);
+  assert.strictEqual(win.__clipboard[win.__clipboard.length - 1], "15orMP86UUUNZQhGYbb3r6a4aZ2txHfFCw");
+  assert.ok($('#helpDialog img.pix-qr'), "QR do PIX na ajuda");
   const hot = $$('#helpDialog a[href*="go.hotmart.com"]');
   assert.strictEqual(hot.length, 3, "3 produtos do autor");
   hot.forEach(function (a) { assert.match(a.rel, /sponsored/); });

@@ -1191,8 +1191,8 @@
     if (ev.target.closest("#undoBuild")) undo();
     if (ev.target.closest("#redoBuild")) redo();
     if (ev.target.closest("#livePrices")) refreshLivePrices();
-    var pix = ev.target.closest("#copyPix");
-    if (pix) copyText(pix.getAttribute("data-pix"), "Chave PIX copiada.");
+    var cp = ev.target.closest("[data-copy]");
+    if (cp) copyText(cp.getAttribute("data-copy"), cp.getAttribute("data-copy-msg") || "Copiado.");
     var copy = ev.target.closest("#copySummary");
     if (copy) copySummary();
     var link = ev.target.closest("#copyLink");
