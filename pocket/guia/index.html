@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POCKET - Guia de instalação, personalização e deploy</title>
+<meta name="description" content="Passo a passo para rodar o template POCKET: banco PostgreSQL com docker-compose, seed, conta demo, personalização da marca, deploy na Vercel e backup.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Pedro Simões">
+<link rel="canonical" href="https://p3dr-dev.github.io/pocket/guia/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="POCKET - produtos digitais">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="POCKET - Guia de instalação, personalização e deploy">
+<meta property="og:description" content="Do docker-compose ao deploy na Vercel: o mapa completo do template POCKET.">
+<meta property="og:url" content="https://p3dr-dev.github.io/pocket/guia/">
+<meta property="og:image" content="https://p3dr-dev.github.io/pocket/pocket-dashboard.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+
+  :root { color-scheme: dark; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#0b0d12; color:#e6e8ee; line-height:1.6; }
+  a { color:#9d8cff; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 40px 16px 72px; }
+  .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:40px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:-.02em; }
+  .brand .mark { width:34px; height:34px; border-radius:10px; background:#fff; color:#000; display:flex; align-items:center; justify-content:center; font-weight:900; transform:rotate(3deg); }
+  .nav-links { display:flex; gap:18px; font-size:14px; }
+  .nav-links a { color:#c9cfdb; text-decoration:none; }
+  .nav-links a:hover { color:#fff; }
+  .badge { display:inline-flex; align-items:center; gap:8px; border:1px solid #232838; background:#141824; color:#c9cfdb; border-radius:999px; padding:6px 14px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .dot { width:8px; height:8px; border-radius:999px; background:#22c55e; box-shadow:0 0 12px #22c55e; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height:1.1; margin: 18px 0 12px; letter-spacing:-.03em; }
+  h1 span { color:#7c5cff; }
+  .sub { color:#9aa3b2; font-size: 18px; margin: 0 0 26px; max-width: 680px; }
+  .cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+  .btn { display:inline-block; background:#7c5cff; color:#fff; text-decoration:none; padding: 14px 26px; border-radius: 12px; font-weight: 800; }
+  .btn:hover { background:#6d4df2; }
+  .btn-ghost { background:transparent; border:1px solid #2c3345; color:#e6e8ee; }
+  .btn-ghost:hover { background:#141824; }
+  .price { font-size: 26px; font-weight: 900; margin-right: 4px; }
+  .trust { display:flex; flex-wrap:wrap; gap:16px; color:#9aa3b2; font-size:13px; margin-top:14px; }
+  .trust span::before { content:"✓ "; color:#22c55e; font-weight:900; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 34px 0; }
+  .card { background:#141824; border:1px solid #232838; border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin:0 0 6px; font-size: 15px; }
+  .card p { margin:0; color:#9aa3b2; font-size: 14px; }
+  .stack { display:flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0; }
+  .tag { background:#141824; border:1px solid #232838; border-radius: 999px; padding: 4px 12px; font-size: 13px; color:#c9cfdb; }
+  code { background:#141824; border:1px solid #232838; border-radius: 6px; padding: 2px 6px; font-size: 13px; }
+  pre { background:#141824; border:1px solid #232838; border-radius: 10px; padding: 14px 16px; overflow:auto; font-size: 13px; }
+  .muted { color:#9aa3b2; font-size: 14px; }
+  h2 { margin-top: 44px; letter-spacing:-.02em; }
+  .shot { width:100%; border-radius:12px; border:1px solid #232838; margin:22px 0; display:block; }
+  .shots { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0; }
+  .shots img { width:100%; border-radius:12px; border:1px solid #232838; }
+  table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #232838; }
+  th { color:#c9cfdb; }
+  td:first-child { color:#9aa3b2; }
+  details { margin:8px 0; background:#141824; border:1px solid #232838; border-radius:12px; padding:12px 16px; }
+  summary { cursor:pointer; font-weight:600; }
+  .final { margin-top:40px; background:linear-gradient(135deg,#171b2a,#10131c); border:1px solid #2c3345; border-radius:20px; padding:28px; text-align:center; }
+  footer { margin-top:40px; padding-top:20px; border-top:1px solid #232838; color:#6b7385; font-size:13px; }
+  @media (max-width: 640px) { .shots { grid-template-columns:1fr; } .nav-links { display:none; } }
+
+  h3 { margin: 26px 0 8px; font-size: 16px; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .note { background:#141824; border:1px solid #232838; border-radius:12px; padding:14px 16px; margin:14px 0; font-size:14px; color:#c9cfdb; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Como instalar e personalizar o template POCKET",
+  "description": "Instalação, banco, conta demo, personalização e deploy do template de finanças POCKET.",
+  "author": { "@type": "Person", "name": "Pedro Simões" },
+  "step": [
+    { "@type": "HowToStep", "name": "Subir o banco", "text": "docker compose up -d e copie o .env.example para .env." },
+    { "@type": "HowToStep", "name": "Criar as tabelas e o seed", "text": "npm run db:push e npm run db:seed." },
+    { "@type": "HowToStep", "name": "Rodar o app", "text": "npm run dev abre o POCKET em http://localhost:3000." },
+    { "@type": "HowToStep", "name": "Deploy", "text": "Configure as variáveis na Vercel e rode npm run db:vercel-deploy." }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="/pocket/" class="brand" style="text-decoration:none;color:inherit"><span class="mark">P</span> POCKET</a>
+    <div class="nav-links">
+      <a href="/pocket/">Início</a>
+      <a href="https://p0ck3t.vercel.app" target="_blank" rel="noopener">Demo online</a>
+      <a href="https://pay.hotmart.com/L108983137M">Comprar</a>
+    </div>
+  </nav>
+
+  <span class="badge"><span class="dot"></span> Documentação do template</span>
+  <h1>Guia de instalação, personalização e deploy</h1>
+  <p class="sub">Do primeiro <code>docker compose up</code> até o app no ar com a sua marca - tudo o que o template POCKET já entrega pronto.</p>
+
+  <h2>1. Requisitos</h2>
+  <ul>
+    <li>Node.js 20 ou superior</li>
+    <li>Docker (para o PostgreSQL local) - ou um Postgres próprio</li>
+  </ul>
+
+  <h2>2. Rodando localmente</h2>
+  <pre>git clone &lt;seu-repo&gt; pocket &amp;&amp; cd pocket   # ou descompacte o ZIP
+docker compose up -d                         # PostgreSQL na porta 5432
+npm install
+cp .env.example .env                         # já aponta para o banco do compose
+npm run db:push                              # cria as tabelas
+npm run db:seed                              # dados de exemplo
+npm run dev                                  # http://localhost:3000</pre>
+  <div class="note">O <code>.env.example</code> já traz as variáveis necessárias: <code>POSTGRES_PRISMA_URL</code>, <code>POSTGRES_URL_NON_POOLING</code>, <code>AUTH_SECRET</code> e opcionais como <code>OLLAMA_URL</code>, <code>CRON_SECRET</code> e <code>NEXT_PUBLIC_DEMO_MODE</code>.</div>
+
+  <h2>3. Conta demo pública (opcional)</h2>
+  <p>Com <code>NEXT_PUBLIC_DEMO_MODE=true</code>, o login ganha o botão <strong>Explorar conta demo</strong> e a rota <code>/demo</code> entra em 1 clique. O <code>vercel.json</code> já agenda:</p>
+  <ul>
+    <li><code>/api/cron/process-recurring</code> - lança assinaturas vencidas todo dia às 9h</li>
+    <li><code>/api/cron/reset-demo</code> - recria a demo com dados fictícios todo dia às 6h</li>
+  </ul>
+  <div class="note">As rotas de cron falham fechadas: configure <code>CRON_SECRET</code> na Vercel para que elas rodem.</div>
+
+  <h2>4. Banco em produção</h2>
+  <p>Use qualquer PostgreSQL gerenciado (Supabase, Neon, Vercel Postgres):</p>
+  <ul>
+    <li><code>POSTGRES_PRISMA_URL</code> - conexão com pool (usada pelo app)</li>
+    <li><code>POSTGRES_URL_NON_POOLING</code> - conexão direta (usada por migrações)</li>
+  </ul>
+  <pre>npm run db:vercel-deploy   # migrate deploy + seed</pre>
+
+  <h2>5. Deploy na Vercel</h2>
+  <ol>
+    <li>Importe o repositório na Vercel.</li>
+    <li>Configure as variáveis de ambiente da seção anterior + <code>AUTH_SECRET</code> (gere com <code>npx auth secret</code>).</li>
+    <li>Deploy. O build é o <code>next build</code> padrão.</li>
+  </ol>
+
+  <h2>6. Personalizando a marca</h2>
+  <ul>
+    <li><strong>Nome:</strong> procure por <code>POCKET</code> em <code>src/app</code> e <code>src/components</code> (Sidebar, login, landing).</li>
+    <li><strong>Cores e estilo:</strong> <code>src/app/globals.css</code> e as classes Tailwind dos componentes.</li>
+    <li><strong>Módulos:</strong> cada área é uma pasta em <code>src/app</code> - remova o que não for usar e ajuste o <code>Sidebar</code>.</li>
+    <li><strong>Ícones/PWA:</strong> substitua <code>public/icon-*.png</code> e <code>public/manifest.json</code>.</li>
+  </ul>
+
+  <h2>7. Backup e restauração</h2>
+  <p>Em <strong>Configurações</strong>, exporte um backup completo em JSON ou restaure um arquivo em qualquer instalação. É a forma mais simples de migrar seus dados entre ambientes.</p>
+
+  <h2>8. Qualidade do código</h2>
+  <pre>npm run lint    # ESLint
+npm test        # Vitest (48 testes)
+npm run build   # build de produção</pre>
+
+  <h2>9. Problemas comuns</h2>
+  <details><summary>Prisma não conecta no banco</summary><p class="muted">Confira se o container está de pé (<code>docker compose ps</code>) e se as duas URLs do .env apontam para a porta certa (5432).</p></details>
+  <details><summary>Login não funciona depois do deploy</summary><p class="muted">Falta <code>AUTH_SECRET</code> nas variáveis de ambiente (ou ele mudou depois do deploy, invalidando as sessões).</p></details>
+  <details><summary>A demo não aparece no login</summary><p class="muted"><code>NEXT_PUBLIC_DEMO_MODE</code> precisa estar definida no build - variáveis <code>NEXT_PUBLIC_*</code> são embutidas no momento do build.</p></details>
+
+  <div class="final">
+    <h2 style="margin-top:0">Tem o código, tem o guia - falta só a sua marca.</h2>
+    <p class="muted">Template completo por R$ 97, com garantia de 7 dias pela Hotmart.</p>
+    <a class="btn" href="https://pay.hotmart.com/L108983137M">Comprar o POCKET</a>
+    <a class="btn btn-ghost" href="https://p0ck3t.vercel.app" target="_blank" rel="noopener" style="margin-left:10px">Ver demo online</a>
+  </div>
+
+  <footer>
+    <p>© 2026 Pedro Simões · POCKET · <a href="/pocket/">Página do produto</a></p>
+  </footer>
+</div>
+</body>
+</html>
