@@ -58,6 +58,7 @@ pc-para-streaming.html  builds e prioridades para jogar e transmitir (gerado por
 cadeira-como-escolher.html  ergonomia, tipo e peso máximo das cadeiras (gerado por tools/gen-pages.js)
 webcam-como-escolher.html  resolução, fps e conexão das webcams (gerado por tools/gen-pages.js)
 microfone-como-escolher.html  tipo, conexão e padrão polar dos microfones (gerado por tools/gen-pages.js)
+mousepad-como-escolher.html  tamanho, espessura e material dos mousepads (gerado por tools/gen-pages.js)
 guia-de-compra-pc.html  página de venda do e-book (PIX hoje; Hotmart via checkout.js)
 pc-usado.html  guia para comprar peças usadas sem prejuízo
 checkout.js  links de checkout dos produtos (vazio = só PIX na página de venda)
