@@ -41,6 +41,7 @@ melhores-pecas.html  ranking de custo-benefício por categoria (gerado por tools
 pc-para-programar.html  PC para desenvolvimento (gerado por tools/gen-pages.js)
 quanto-custa-montar-pc.html  quanto custa um PC por faixa (gerado por tools/gen-pages.js)
 memoria-ram-quanto-preciso.html  quanto de RAM por uso e preço por GB (gerado por tools/gen-pages.js)
+fonte-para-pc-quantos-watts.html  consumo estimado x potência da fonte (gerado por tools/gen-pages.js)
 guia-de-compra-pc.html  página de venda do e-book (PIX hoje; Hotmart via checkout.js)
 pc-usado.html  guia para comprar peças usadas sem prejuízo
 checkout.js  links de checkout dos produtos (vazio = só PIX na página de venda)

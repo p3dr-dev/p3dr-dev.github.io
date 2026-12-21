@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fonte para PC: quantos watts preciso? - Monta Setup</title>
+  <meta name="description" content="Quantos watts de fonte para o seu PC: como o consumo é estimado (CPU + GPU + folga), a recomendação para cada faixa de build, 80 Plus, conectores e quando a fonte é o problema.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#08090c">
+  <meta property="og:title" content="Fonte para PC: quantos watts preciso? - Monta Setup">
+  <meta property="og:description" content="Quantos watts de fonte para o seu PC: como o consumo é estimado (CPU + GPU + folga), a recomendação para cada faixa de build, 80 Plus, conectores e quando a fonte é o problema.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://p3dr-dev.github.io/monta-setup/fonte-para-pc-quantos-watts.html">
+  <meta property="og:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Monta Setup">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fonte para PC: quantos watts preciso? - Monta Setup">
+  <meta name="twitter:description" content="Quantos watts de fonte para o seu PC: como o consumo é estimado (CPU + GPU + folga), a recomendação para cada faixa de build, 80 Plus, conectores e quando a fonte é o problema.">
+  <meta name="twitter:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <link rel="canonical" href="https://p3dr-dev.github.io/monta-setup/fonte-para-pc-quantos-watts.html">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 40px 20px 20px; line-height: 1.7; }
+    .guide h1 { font-size: 32px; margin-bottom: 8px; }
+    .guide h2 { font-size: 20px; margin-top: 34px; }
+    .guide h3 { font-size: 16px; margin-top: 22px; }
+    .guide p, .guide li { color: var(--muted); }
+    .guide a { color: var(--accent); }
+    .guide .lead { color: var(--text); font-size: 17px; }
+    .guide .note { border-left: 3px solid var(--accent-line); padding: 8px 14px; background: var(--panel); border-radius: 0 10px 10px 0; }
+    .guide table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+    .guide th, .guide td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    .guide th { color: var(--text); }
+    .guide td { color: var(--muted); }
+    .preset-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; }
+    .preset { border: 1px solid var(--accent-line); border-radius: 12px; padding: 14px 16px; background: var(--panel, rgba(255,255,255,0.03)); }
+    .preset h3 { margin: 0 0 6px; font-size: 15px; }
+    .preset-parts { margin: 0; color: var(--text); font-size: 13px; }
+    .preset-rest { margin: 2px 0 0; color: var(--dim); font-size: 12px; }
+    .preset-total { margin: 8px 0 0; font-size: 13px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Fonte para PC: quantos watts preciso?",
+  "description": "Quantos watts de fonte para o seu PC: como o consumo é estimado (CPU + GPU + folga), a recomendação para cada faixa de build, 80 Plus, conectores e quando a fonte é o problema.",
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": "https://p3dr-dev.github.io/monta-setup/fonte-para-pc-quantos-watts.html",
+  "author": {
+    "@type": "Person",
+    "name": "Pedro Simões"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Monta Setup",
+    "url": "https://p3dr-dev.github.io/monta-setup/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quantos watts de fonte preciso?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende do CPU e da GPU. A regra do site: soma o consumo estimado das peças, adiciona ~35% de folga e arredonda para 50 W. A tabela desta página mostra o consumo e a recomendação para cada build de referência - para o seu caso, monte as peças no Monta Setup e veja o aviso de fonte fraca."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso usar fonte de 500 W com uma GPU forte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende da GPU e do resto. O Monta Setup avisa quando a fonte escolhida é fraca para o consumo do build - 500 W seguram uma GPU de entrada, mas não uma topo de linha. Potência insuficiente causa desligamento sob carga e pode danificar as peças."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "80 Plus garante que a fonte é boa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. O selo 80 Plus certifica eficiência energética, não qualidade de componentes ou proteção. Para qualidade, olhe garantia longa, conectores certos, teste de terceiros (teardown) e marca com histórico - o preço para você não muda por isso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Fonte mais potente gasta mais energia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. A fonte entrega o que as peças puxam; a potência extra é só folga. A eficiência (80 Plus) é o que influencia o consumo, e uma fonte trabalhando longe do limite costuma ser mais segura e silenciosa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso reaproveitar a fonte do PC antigo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se for genérica ou antiga, não: ela pode levar placa-mãe, GPU e disco juntos quando falha, e pode não ter os conectores da GPU nova. Fonte de marca com 5+ anos também pede troca - capacitores envelhecem."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Monta Setup",
+      "item": "https://p3dr-dev.github.io/monta-setup/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Fonte para PC: quantos watts preciso?",
+      "item": "https://p3dr-dev.github.io/monta-setup/fonte-para-pc-quantos-watts.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <main class="guide">
+    <h1>Fonte para PC: quantos watts preciso?</h1>
+    <p class="lead">A fonte não dá FPS, mas é a peça que derruba o PC inteiro quando falha. A conta certa não é "quanto watts tem", é "quantos watts o meu build puxa + uma folga de qualidade". O <a href="./">Monta Setup</a> faz essa conta no motor de compatibilidade - abaixo, os números para builds reais do catálogo.</p>
+
+    <h2>1. Como o consumo é estimado</h2>
+    <p>O motor soma o TDP do processador e da placa de vídeo, mais uma base para placa-mãe, memória, disco, cooler e ventoinhas. Em cima do total, recomenda ~35% de folga, arredondado para 50 W. É uma <em>estimativa</em> de projeto - não uma medição da tomada - e serve para não passar aperto com pico de carga.</p>
+    <p>Do lado da fonte, o que importa de verdade:</p>
+    <ul>
+      <li><strong>Potência real e sustentada</strong>, não o pico do selo.</li>
+      <li><strong>Eficiência 80 Plus</strong> (Bronze já basta; Gold ajuda no calor e na conta).</li>
+      <li><strong>Conectores</strong> certos para a GPU (8 pinos, 12V-2x6 nas RTX 50).</li>
+      <li><strong>Qualidade e garantia</strong>: marca com histórico, proteção (OVP/OCP), 5+ anos.</li>
+    </ul>
+
+    <h2>2. Consumo estimado x fonte por faixa</h2>
+    <p>Cada linha é um build que o otimizador monta hoje, com o consumo estimado, a fonte recomendada pela regra e a fonte que ele escolheu:</p>
+<table><thead><tr><th>Build de referência</th><th>Consumo estimado</th><th>Fonte recomendada</th><th>Fonte do build</th><th>Folga</th><th></th></tr></thead><tbody><tr><td>R$ 2.000</td><td>343 W</td><td>500 W</td><td>Dash 500 W (500 W)</td><td>157 W</td><td><a href="index.html#s=cpu-xeon2640v3,mb-x99-mr9ah,ram-ecc-8-2133,gpu-rx570,ssd-mp510-480,psu-vinik-dash500,case-ch510,cooler-mancer-hazel">abrir</a></td></tr><tr><td>R$ 3.000</td><td>408 W</td><td>600 W</td><td>Dash 500 W (500 W)</td><td>92 W</td><td><a href="index.html#s=cpu-xeon2690v3,mb-x99-mr9ah,ram-ecc-32-3200,gpu-gtx970,ssd-p5-plus-1tb,psu-vinik-dash500,case-ch510,cooler-phantom-spirit-evo">abrir</a></td></tr><tr><td>R$ 5.000</td><td>468 W</td><td>650 W</td><td>Nidus 1000L 1000 W (1000 W)</td><td>532 W</td><td><a href="index.html#s=cpu-xeon2690v3,mb-x99-mr9ah,ram-ddr4-64-3200,gpu-a750,ssd-p5-plus-1tb,psu-nidus1000,case-fractal-pop,cooler-phantom-spirit-evo">abrir</a></td></tr><tr><td>R$ 8.000</td><td>593 W</td><td>850 W</td><td>Nidus 1000L 1000 W (1000 W)</td><td>407 W</td><td><a href="index.html#s=cpu-xeon2690v3,mb-x99-mr9ah,ram-ddr4-64-3200,gpu-rtx3080ti,ssd-p5-plus-1tb,psu-nidus1000,case-fractal-pop,cooler-phantom-spirit-evo">abrir</a></td></tr></tbody></table>
+    <p class="cap">Consumo estimado a partir das especificações (TDP de CPU/GPU + base). Fonte recomendada = consumo com ~35% de folga. Clique em "abrir" para ver o build no montador e trocar a fonte.</p>
+    <p class="note">Repare que a fonte escolhida muda conforme o orçamento: nos builds de entrada ela fica no limite da regra de folga (é ali que vale subir para uma fonte melhor); nos mais caros sobra folga - o que ajuda no silêncio e na vida útil, mas não é motivo para pagar caro se o consumo não pede.</p>
+
+    <h2>3. Quando a fonte é o problema</h2>
+    <ul>
+      <li>Desliga ou reinicia sob carga (jogo, render, benchmark).</li>
+      <li>Cheiro de queimado ou ventoinha travada.</li>
+      <li>PC antigo que não liga com a GPU nova (conector ou potência).</li>
+      <li>Tela preta aleatória em pico de consumo.</li>
+    </ul>
+    <p>Se for isso, troque a fonte antes de gastar em outra peça - o site avisa quando a fonte é fraca para o build.</p>
+
+    <h2>4. Não reaproveite fonte genérica</h2>
+    <p>Fonte genérica de PC antigo é a economia mais perigosa: sem proteção, ela pode queimar placa-mãe, GPU e disco juntos. Se o orçamento está apertado, corte em gabinete ou periférico - nunca na fonte.</p>
+
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Páginas do Monta Setup">
+      <a href="./">Montador</a>
+      <a href="guia-montagem.html">Guia por orçamento</a>
+      <a href="pc-gamer-barato.html">PC gamer barato</a>
+      <a href="upgrade-pc-antigo.html">Upgrade de PC antigo</a>
+      <a href="pc-para-estudo-e-trabalho.html">Estudo e trabalho</a>
+      <a href="pc-pronto-ou-montado.html">PC pronto ou montado</a>
+      <a href="melhores-pecas.html">Custo-benefício</a>
+      <a href="pc-para-programar.html">PC para programar</a>
+      <a href="quanto-custa-montar-pc.html">Quanto custa um PC</a>
+      <a href="memoria-ram-quanto-preciso.html">Quanta RAM</a>
+      <a href="fonte-para-pc-quantos-watts.html">Fonte (watts)</a>
+      <a href="pc-usado.html">Comprar usado</a>
+      <a href="guia-de-compra-pc.html">E-book</a>
+      <a href="privacidade.html">Privacidade</a>
+    </nav>
+    <p>Monta Setup - especificação real, preço real. Feito por Pedro Simões.</p>
+  </footer>
+</body>
+</html>
