@@ -1294,6 +1294,14 @@
     /* node:coverage enable */
   })();
 
+  /* ---------- PWA: offline pelo link online (file:// não tem service worker) ---------- */
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) { /* node:coverage disable */
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+  /* node:coverage enable */
+
   /* ---------- init ---------- */
   $("#logoMark").innerHTML = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="6" y="6" width="20" height="20" rx="5"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/><path d="M12 6V3M16 6V3M20 6V3M12 29v-3M16 29v-3M20 29v-3M6 12H3M6 16H3M6 20H3M29 12h-3M29 16h-3M29 20h-3"/></svg>';
   renderAll();

@@ -899,3 +899,11 @@ button, input, select { font: inherit; color: inherit; }
   .spend-bar span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .total-value { font-size: 24px; }
 }
+
+
+/* rodapé das páginas estáticas */
+.site-footer { max-width: 1080px; margin: 0 auto; padding: 28px 20px 40px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 8px; }
+.site-footer a { color: var(--muted); text-decoration: none; }
+.site-footer a:hover { color: var(--accent); }
+.site-footer p { margin: 0; }

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://p3dr-dev.github.io/monta-setup/sitemap.xml

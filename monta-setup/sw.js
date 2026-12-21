@@ -1,0 +1,35 @@
+/* Monta Setup - service worker: funciona offline quando aberto pelo link online.
+   Navegacao: rede primeiro (conteudo novo), cache como reserva.
+   Demais arquivos: cache primeiro, atualizando em segundo plano. */
+const VERSION = "monta-setup-v1";
+const SHELL = ["./", "index.html", "styles.css", "fonts.css", "app.js", "engine.js", "data.js", "affiliates.js", "ads.js", "manifest.webmanifest", "favicon.svg", "icon-192.png"];
+
+self.addEventListener("install", function (e) {
+  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener("fetch", function (e) {
+  const req = e.request;
+  if (req.method !== "GET" || !/^https?:/.test(req.url)) return;
+  if (req.mode === "navigate") {
+    e.respondWith(fetch(req).then(function (r) {
+      const copy = r.clone();
+      caches.open(VERSION).then(function (c) { c.put(req, copy); });
+      return r;
+    }).catch(function () {
+      return caches.match(req).then(function (r) { return r || caches.match("index.html"); });
+    }));
+    return;
+  }
+  e.respondWith(caches.match(req).then(function (hit) {
+    const live = fetch(req).then(function (res) {
+      if (res.ok) caches.open(VERSION).then(function (c) { c.put(req, res.clone()); });
+      return res;
+    }).catch(function () { return null; });
+    return hit || live;
+  }));
+});

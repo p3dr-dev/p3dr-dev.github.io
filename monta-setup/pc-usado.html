@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC usado: como comprar peças usadas sem prejuízo - Monta Setup</title>
+  <meta name="description" content="Checklist para comprar peças de PC usadas: o que testar em placa de vídeo, processador, placa-mãe, memória, SSD e fonte, sinais de golpe e como usar o preço usado no Monta Setup.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#08090c">
+  <meta property="og:title" content="PC usado: como comprar peças usadas sem prejuízo - Monta Setup">
+  <meta property="og:description" content="O que testar antes de pagar por GPU, CPU, placa-mãe, memória, SSD e fonte usados - e como o preço usado entra no seu build.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://p3dr-dev.github.io/monta-setup/pc-usado.html">
+  <meta property="og:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Monta Setup">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PC usado: como comprar peças usadas sem prejuízo">
+  <meta name="twitter:description" content="Checklist de teste por peça, sinais de golpe e como comparar com o preço novo.">
+  <meta name="twitter:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <link rel="canonical" href="https://p3dr-dev.github.io/monta-setup/pc-usado.html">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 40px 20px 70px; line-height: 1.7; }
+    .guide h1 { font-size: 32px; margin-bottom: 8px; }
+    .guide h2 { font-size: 20px; margin-top: 34px; }
+    .guide h3 { font-size: 16px; margin-top: 22px; }
+    .guide p, .guide li { color: var(--muted); }
+    .guide a { color: var(--accent); }
+    .guide .lead { color: var(--text); font-size: 17px; }
+    .guide .cta { display: inline-block; margin-top: 12px; }
+    .guide .checklist { padding-left: 20px; }
+    .guide .checklist li { margin: 5px 0; }
+    .guide .note { border-left: 3px solid var(--accent-line); padding: 8px 14px; background: var(--panel); border-radius: 0 10px 10px 0; }
+    .guide table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+    .guide th, .guide td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    .guide th { color: var(--text); }
+    .guide td { color: var(--muted); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Como comprar peças de PC usadas sem prejuízo",
+    "description": "Checklist de teste por peça, sinais de golpe e como comparar o preço usado com o novo.",
+    "inLanguage": "pt-BR",
+    "mainEntityOfPage": "https://p3dr-dev.github.io/monta-setup/pc-usado.html",
+    "author": { "@type": "Person", "name": "Pedro Simões" },
+    "publisher": { "@type": "Organization", "name": "Monta Setup", "url": "https://p3dr-dev.github.io/monta-setup/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Placa de vídeo usada de mineração vale a pena?", "acceptedAnswer": { "@type": "Answer", "text": "Pode valer, desde que testada sob carga e com temperatura estável. Mineração desgasta mais as ventoinhas e os thermal pads do que o chip; o que reprova é artefato na imagem, hotspot muito alto ou histórico de conserto." } },
+      { "@type": "Question", "name": "Como testar uma peça usada sem ter um PC montado?", "acceptedAnswer": { "@type": "Answer", "text": "Combine o teste na máquina do vendedor ou leve a sua placa-mãe, memória e fonte. Para GPU, roda um jogo ou benchmark por 20 a 30 minutos; para CPU, um teste de estresse curto; para memória, Memtest86; para disco, CrystalDiskInfo." } },
+      { "@type": "Question", "name": "Usado ou novo com o mesmo orçamento?", "acceptedAnswer": { "@type": "Answer", "text": "O usado costuma entregar mais desempenho por real, mas vem sem garantia. Compre usado quando a diferença de preço compensar o risco e você puder testar; prefira novo em fonte, placa-mãe e SSD quando o orçamento permitir." } },
+      { "@type": "Question", "name": "Preciso de nota fiscal de peça usada?", "acceptedAnswer": { "@type": "Answer", "text": "Não é obrigatória entre pessoas físicas, mas ajuda em garantia e em caso de problema. Guarde a conversa do anúncio, o comprovante do pagamento e as fotos do produto." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <main class="guide">
+    <h1>Como comprar peças de PC usadas sem prejuízo</h1>
+    <p class="lead">Peça usada é o jeito mais barato de montar um PC melhor: uma GPU de uma geração atrás pode custar metade do preço e entregar o dobro do desempenho por real. O risco existe, mas dá para reduzir quase todo ele com teste e comparação.</p>
+    <p>No <a href="./">Monta Setup</a> você informa o preço do anúncio usado normalmente: a conta olha especificação e preço, nunca marca, ano ou condição. Este guia é o que fazer antes de pagar.</p>
+
+    <h2>1. Regra de ouro: teste antes de pagar</h2>
+    <p>Anúncio usado sem teste é aposta, não compra. Combine o teste na máquina do vendedor ou leve a sua placa-mãe, memória e fonte. Se o vendedor não deixar testar, trate como peça com defeito até prova contrária - por melhor que seja o preço.</p>
+    <p class="note">Pagamento: prefira as plataformas com proteção ao comprador e pague só depois de ver o produto funcionando. PIX direto para desconhecido não tem volta.</p>
+
+    <h2>2. O que testar em cada peça</h2>
+
+    <h3>Placa de vídeo (GPU)</h3>
+    <p>É a peça com mais oferta usada e o maior risco. Rode um jogo pesado ou um benchmark por 20 a 30 minutos e olhe a temperatura pelo GPU-Z ou HWiNFO: núcleo estável e hotspot sem disparar. Artefato na imagem, tela piscando, ventoinha que não gira ou cheiro de queimado reprovam na hora.</p>
+    <ul class="checklist">
+      <li>Modelo e VRAM no GPU-Z batem com o anúncio (existem placas "remarcadas").</li>
+      <li>Sem artefato: a imagem não pisca nem mostra linhas coloridas sob carga.</li>
+      <li>Ventoinhas giram e a temperatura fica estável nos 20 minutos de teste.</li>
+      <li>PCB reto, sem parafusos faltando ou solda refeita visível.</li>
+      <li>Conectores de energia e HDMI/DisplayPort funcionando.</li>
+    </ul>
+
+    <h3>Processador (CPU)</h3>
+    <p>Intel LGA quase não entorta, mas o soquete da placa-mãe sim. AMD AM4 tem pinos no próprio CPU: confira se nenhum está torto ou faltando antes de encaixar. Depois do boot, veja no CPU-Z se núcleos e threads batem com o modelo e rode um teste de estresse curto olhando a temperatura.</p>
+    <ul class="checklist">
+      <li>Modelo, núcleos e threads conferem no CPU-Z.</li>
+      <li>Não é amostra de engenharia (ES/QS): o nome aparece marcado no CPU-Z.</li>
+      <li>Temperatura estável sob carga com o cooler que você for usar.</li>
+      <li>Pinos (AMD) e contatos (Intel) intactos.</li>
+    </ul>
+
+    <h3>Placa-mãe</h3>
+    <p>É a peça usada que mais dá defeito. Olhe capacitores estufados, socket com pino torto, slots quebrados e oxidação. Teste o boot com CPU, memória e fonte conhecidos: POST, BIOS, todas as portas de memória, PCIe, USB, rede e áudio, um de cada vez.</p>
+    <ul class="checklist">
+      <li>Liga, dá POST e entra na BIOS.</li>
+      <li>Todos os slots de memória e o slot da GPU funcionam.</li>
+      <li>USB, rede, áudio e SATA/NVMe respondem.</li>
+      <li>Sem capacitor estufado, pino torto ou marca de queimado.</li>
+      <li>Se for antiga, confirme no site do fabricante se a BIOS suporta o seu CPU.</li>
+    </ul>
+
+    <h3>Memória RAM</h3>
+    <p>Rode o Memtest86 por pelo menos 4 passes (ou uma noite inteira). Confira no CPU-Z se o part number, a capacidade e os timings batem com o anúncio, e ative o XMP para ver se a velocidade anunciada é real.</p>
+    <ul class="checklist">
+      <li>Memtest86 sem erro em 4 passes.</li>
+      <li>Capacidade, módulos e velocidade conferem no CPU-Z.</li>
+      <li>XMP (ou EXPO) liga e o PC continua estável.</li>
+    </ul>
+
+    <h3>SSD, HDD e NVMe</h3>
+    <p>Use o CrystalDiskInfo: saúde em %, horas ligadas, TBW gravados e setores realocados dizem mais que o anúncio. SSD com poucas horas e saúde acima de 90% é boa compra; qualquer setor pendente é motivo para desistir.</p>
+    <ul class="checklist">
+      <li>Saúde alta e nenhum setor realocado ou pendente.</li>
+      <li>Horas ligadas e TBW compatíveis com o uso declarado.</li>
+      <li>Velocidade de leitura e escrita perto do esperado para o modelo.</li>
+      <li>HDD sem barulho de clique e sem bad blocks no scan.</li>
+    </ul>
+
+    <h3>Fonte</h3>
+    <p>É a peça que estraga o resto do PC. Fonte usada de marca conhecida, com garantia e selo de eficiência, pode valer a pena; fonte genérica usada, nunca. Não abra a fonte: capacitor carregado mata. Se possível, teste sob carga com a peça exigente que você vai usar.</p>
+    <ul class="checklist">
+      <li>Marca e modelo conhecidos, com selo de eficiência (80 Plus ou equivalente).</li>
+      <li>Potência real (não "pico") suficiente para o seu build.</li>
+      <li>Cabos intactos, sem emenda ou adaptador improvisado.</li>
+      <li>Sem cheiro de queimado e ventoinha girando.</li>
+    </ul>
+
+    <h3>Gabinete e cooler</h3>
+    <p>As peças de menor risco: gabinete é chapa e vidro, cooler é ventoinha e radiador. Confira medidas (comprimento da GPU, altura do cooler) no Monta Setup antes de comprar - é aí que o barato deixa de valer.</p>
+
+    <h2>3. Sinais de golpe</h2>
+    <ul class="checklist">
+      <li>Preço muito abaixo do mercado e pressa para fechar.</li>
+      <li>Fotos genéricas, de outro anúncio ou sem o produto ligado.</li>
+      <li>Vendedor que não deixa testar nem mostra o PC funcionando.</li>
+      <li>Pedido de PIX antecipado para desconhecido, ou "frete" fora da plataforma.</li>
+      <li>Anúncio de "PC completo" em que a peça que interessa nem aparece na descrição.</li>
+    </ul>
+    <p>Encontre em local público, teste na hora, documente a conversa e pague pela plataforma quando ela oferecer proteção ao comprador.</p>
+
+    <h2>4. Usado vale a pena? Compare o preço real</h2>
+    <p>Uma referência comum no mercado: peça de 1 a 3 anos costuma sair por 50% a 70% do preço novo; gerações mais antigas, por 30% a 50%. Vale quando a diferença paga o risco e quando você consegue testar. Em fonte, placa-mãe e SSD, prefira novo se o orçamento permitir - são as peças mais difíceis de testar e as que mais estragam o resto.</p>
+
+    <h2>5. Como usar o preço usado no Monta Setup</h2>
+    <p>Cada card do Monta Setup tem um campo de preço: digite o valor do anúncio usado e o total, o índice de custo-benefício e o otimizador passam a usar esse valor. Marque <strong>"já tenho"</strong> nas peças que você já possui para ver quanto falta para completar o setup, e guarde o build no link para compartilhar ou continuar depois.</p>
+    <p><a class="cta" href="./">Abrir o Monta Setup</a> · <a href="guia-montagem.html">Guia de montagem por orçamento</a></p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Placa de vídeo usada de mineração vale a pena?</h3>
+    <p>Pode valer, desde que testada sob carga e com temperatura estável. Mineração desgasta mais as ventoinhas e os thermal pads do que o chip; o que reprova é artefato na imagem, hotspot muito alto ou histórico de conserto.</p>
+    <h3>Como testar uma peça usada sem ter um PC montado?</h3>
+    <p>Combine o teste na máquina do vendedor ou leve a sua placa-mãe, memória e fonte. Para GPU, rode um jogo ou benchmark por 20 a 30 minutos; para CPU, um teste de estresse curto; para memória, Memtest86; para disco, CrystalDiskInfo.</p>
+    <h3>Usado ou novo com o mesmo orçamento?</h3>
+    <p>O usado costuma entregar mais desempenho por real, mas vem sem garantia. Compre usado quando a diferença de preço compensar o risco e você puder testar; prefira novo em fonte, placa-mãe e SSD quando o orçamento permitir.</p>
+    <h3>Preciso de nota fiscal de peça usada?</h3>
+    <p>Não é obrigatória entre pessoas físicas, mas ajuda em garantia e em caso de problema. Guarde a conversa do anúncio, o comprovante do pagamento e as fotos do produto.</p>
+
+    <p><a href="./">Voltar ao Monta Setup</a> · <a href="guia-montagem.html">Como montar um PC por orçamento</a></p>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Páginas do Monta Setup">
+      <a href="./">Montador</a>
+      <a href="guia-montagem.html">Guia por orçamento</a>
+      <a href="pc-gamer-barato.html">PC gamer barato</a>
+      <a href="pc-usado.html">Comprar usado</a>
+      <a href="privacidade.html">Privacidade</a>
+    </nav>
+    <p>Monta Setup - especificação real, preço real. Feito por Pedro Simões.</p>
+  </footer>
+</body>
+</html>

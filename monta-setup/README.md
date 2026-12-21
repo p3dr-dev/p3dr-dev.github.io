@@ -32,12 +32,19 @@ engine.js    compatibilidade, pontuação e otimizador (sem DOM)
 app.js       interface e interação
 affiliates.js códigos de afiliado das lojas (vazio = links normais)
 ads.js       configuração do AdSense (blocos manuais opcionais)
+guia-montagem.html  guia de montagem por orçamento (presets gerados)
+pc-gamer-barato.html  PC gamer barato por faixa de preço (gerado por tools/gen-pages.js)
+pc-usado.html  guia para comprar peças usadas sem prejuízo
 privacidade.html  política de privacidade (AdSense, localStorage, afiliados)
 fonts.css    @font-face das fontes locais
 fonts/       woff2 (Inter, Space Grotesk - SIL OFL)
 ```
 
 Para adicionar ou corrigir uma peça, edite `data.js`. O preço de referência é opcional (`price: null` pede o preço real ao usuário).
+
+## Produto digital (livro)
+
+`livro/` guarda o e-book **"Guia de Compra de PC 2026"**: `guia-de-compra.html`, o PDF `guia-de-compra.pdf` (`npm run ebook` regera com Playwright), `capa.png` e `LISTAGEM.md` (descrição de venda + checklist de publicação). O conteúdo sai do próprio catálogo (presets do otimizador + melhores custo-benefício em `node tools/gen-guide.js`). Para vender na Hotmart: criar o produto no painel, subir o PDF e a capa, e colar o link de compra no bloco "do mesmo autor" da Ajuda do site (sugestão de preço: R$ 9,90 a R$ 19,90).
 
 ## Sincronizar ofertas com as lojas (ferramenta)
 
@@ -50,6 +57,16 @@ node tools/price-sync.js check --ids hs-cloud3-wireless          confere preço/
 ```
 
 O casamento é o mesmo da rotina manual: marca no título, todos os tokens do modelo, variante colada ao modelo (Pro/Plus/Mini/Core/S/X/2...) rejeitada quando o catálogo não a menciona, e dimensões/DDR/capacidade conferidas contra a ficha. A KaBuM é lida do JSON do Next.js (busca e página do produto); Pichau, Terabyte, Amazon e Mercado Livre hoje respondem com bloqueio anti-bot no acesso simples e o relatório diz isso em vez de inventar preço.
+
+## Páginas de conteúdo (SEO)
+
+As páginas estáticas fora do montador são geradas a partir do catálogo e commitadas junto:
+
+```
+node tools/gen-pages.js     gera pc-gamer-barato.html (presets, tabela e FAQ)
+```
+
+Toda página nova precisa entrar em `sitemap.xml`, no array `PAGES` de `tests/seo.test.js` e no rodapé (`.site-footer`) das outras páginas. Os presets gerados são validados pelo teste "guia: presets abrem builds compatíveis".
 
 ## Testes
 
