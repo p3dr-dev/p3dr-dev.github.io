@@ -98,7 +98,7 @@ guias.html é o hub com todos os guias (o rodapé do site aponta para ele). O ge
 As páginas estáticas fora do montador são geradas a partir do catálogo e commitadas junto:
 
 ```
-node tools/gen-pages.js     gera pc-gamer-barato.html, upgrade-pc-antigo.html, pc-para-estudo-e-trabalho.html, pc-pronto-ou-montado.html e melhores-pecas.html (presets, tabelas e FAQ)
+node tools/gen-pages.js     gera todas as páginas de conteúdo e o hub guias.html (presets, tabelas e FAQ)
 ```
 
 Toda página nova precisa entrar em `sitemap.xml`, no array `PAGES` de `tests/seo.test.js` e no rodapé (`.site-footer`) das outras páginas. Os presets gerados são validados pelo teste "guia: presets abrem builds compatíveis".
