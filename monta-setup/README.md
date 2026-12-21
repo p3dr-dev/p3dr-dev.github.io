@@ -35,6 +35,7 @@ ads.js       configuração do AdSense (blocos manuais opcionais)
 guia-montagem.html  guia de montagem por orçamento (presets gerados)
 pc-gamer-barato.html  PC gamer barato por faixa de preço (gerado por tools/gen-pages.js)
 upgrade-pc-antigo.html  o que trocar primeiro em PC antigo (gerado por tools/gen-pages.js)
+pc-para-estudo-e-trabalho.html  PC para estudo e trabalho (gerado por tools/gen-pages.js)
 guia-de-compra-pc.html  página de venda do e-book (PIX hoje; Hotmart via checkout.js)
 pc-usado.html  guia para comprar peças usadas sem prejuízo
 checkout.js  links de checkout dos produtos (vazio = só PIX na página de venda)
@@ -66,7 +67,7 @@ O casamento é o mesmo da rotina manual: marca no título, todos os tokens do mo
 As páginas estáticas fora do montador são geradas a partir do catálogo e commitadas junto:
 
 ```
-node tools/gen-pages.js     gera pc-gamer-barato.html e upgrade-pc-antigo.html (presets, tabelas e FAQ)
+node tools/gen-pages.js     gera pc-gamer-barato.html, upgrade-pc-antigo.html e pc-para-estudo-e-trabalho.html (presets, tabelas e FAQ)
 ```
 
 Toda página nova precisa entrar em `sitemap.xml`, no array `PAGES` de `tests/seo.test.js` e no rodapé (`.site-footer`) das outras páginas. Os presets gerados são validados pelo teste "guia: presets abrem builds compatíveis".
