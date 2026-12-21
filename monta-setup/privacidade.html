@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de Privacidade - Monta Setup</title>
+  <meta name="description" content="O que o Monta Setup guarda no seu navegador, anúncios do Google AdSense, links de afiliado e doações.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#08090c">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .privacy { max-width: 760px; margin: 0 auto; padding: 40px 20px 70px; line-height: 1.7; }
+    .privacy h1 { font-size: 30px; margin-bottom: 6px; }
+    .privacy h2 { font-size: 17px; margin-top: 26px; }
+    .privacy p, .privacy li { color: var(--muted); }
+    .privacy a { color: var(--accent); }
+    .privacy .back { display: inline-block; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <main class="privacy">
+    <h1>Política de Privacidade</h1>
+    <p>O Monta Setup é um montador de PC que roda inteiro no seu navegador. A regra é simples: o que você monta fica com você - não existe conta, cadastro nem envio dos seus dados para um servidor nosso.</p>
+
+    <h2>O que fica no seu dispositivo</h2>
+    <p>O build escolhido, os preços que você digita, as peças marcadas "já tenho", os builds guardados (A/B) e os pedidos ficam no <code>localStorage</code> do navegador e no endereço da página (<code>#s=...&amp;p=...&amp;e=...</code>). Nada disso é enviado para nós. Limpar os dados do navegador apaga tudo.</p>
+
+    <h2>Servidor local opcional (preços ao vivo)</h2>
+    <p>Se você rodar o servidor local do projeto (<code>npm run serve</code>), o botão "Preços ao vivo" consulta a loja a partir do seu próprio computador e mostra o preço só na sessão. Sem o servidor, o site segue funcionando offline.</p>
+
+    <h2>Anúncios (Google AdSense)</h2>
+    <p>Para manter o site gratuito, podemos exibir anúncios do Google AdSense. O Google e seus parceiros podem usar cookies para exibir anúncios com base em visitas a este e a outros sites. Você pode saber mais e gerenciar preferências em <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">como o Google usa dados de sites parceiros</a> e em <a href="https://adssettings.google.com/" target="_blank" rel="noopener">configurações de anúncios do Google</a>.</p>
+
+    <h2>Links de loja e afiliados</h2>
+    <p>Os links de loja levam a sites de terceiros (KaBuM!, Mercado Livre, Pichau, Terabyte, Amazon), que têm as próprias políticas. Alguns podem ser links de afiliado: o preço para você não muda e o site pode receber uma comissão da loja. Os preços exibidos são referências capturadas em uma data e mudam todo dia - confira sempre no anúncio.</p>
+
+    <h2>Doações</h2>
+    <p>Doações via Ko-fi, PayPal, Stripe ou PIX são processadas nas próprias plataformas; o Monta Setup não vê nem guarda dados de pagamento.</p>
+
+    <h2>Contato</h2>
+    <p>Dúvidas sobre privacidade: <a href="mailto:pedrosimoescontato17@gmail.com">pedrosimoescontato17@gmail.com</a>.</p>
+
+    <a class="btn back" href="./">Voltar ao Monta Setup</a>
+  </main>
+</body>
+</html>

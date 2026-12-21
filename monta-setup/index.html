@@ -172,13 +172,18 @@
       <h3>Salvamento</h3>
       <p>Tudo fica no endereço da página (<code>#s=...&amp;p=...&amp;e=...</code>) e no armazenamento do navegador: recarregar mantém o build, e "copiar link do build" compartilha tudo.</p>
       <h3>Apoie o projeto</h3>
-      <p>O Monta Setup é grátis. Alguns links de loja podem ser de afiliado: o preço para você não muda e o site recebe uma comissão da loja. Se ele te ajudou, você também pode apoiar:
-        <a href="https://ko-fi.com/pedrosimoes" target="_blank" rel="noopener">Ko-fi</a> ·
-        <a href="https://www.paypal.com/donate/?business=VTA8G22Q4EM3N&amp;no_recurring=0&amp;currency_code=BRL" target="_blank" rel="noopener">PayPal</a> ·
-        PIX (chave aleatória): <code>fe17002f-fd15-4a76-be58-b1bf811f799f</code>
-      </p>
+      <p>O Monta Setup é grátis. Alguns links de loja podem ser de afiliado: o preço para você não muda e o site recebe uma comissão da loja. Se ele te ajudou, você também pode apoiar:</p>
+      <div class="support">
+        <a class="btn btn-small" href="https://ko-fi.com/pedrosimoes" target="_blank" rel="noopener">Ko-fi</a>
+        <a class="btn btn-small" href="https://www.paypal.com/donate/?business=VTA8G22Q4EM3N&amp;no_recurring=0&amp;currency_code=BRL" target="_blank" rel="noopener">PayPal</a>
+        <a class="btn btn-small" href="https://buy.stripe.com/dRm5kE9b8fUtdfifev04800" target="_blank" rel="noopener">Cartão (Stripe)</a>
+        <button type="button" class="btn btn-small" id="copyPix" data-pix="fe17002f-fd15-4a76-be58-b1bf811f799f">Copiar chave PIX</button>
+        <a class="btn btn-small" href="privacidade.html" target="_blank" rel="noopener">Privacidade</a>
+      </div>
     </div>
   </dialog>
+
+  <div class="ad-area" id="adFooter" data-ad="footer" aria-label="Publicidade"></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -196,6 +201,7 @@
 
   <script src="data.js"></script>
   <script src="affiliates.js"></script>
+  <script src="ads.js"></script>
   <script src="engine.js"></script>
   <script src="app.js"></script>
 </body>

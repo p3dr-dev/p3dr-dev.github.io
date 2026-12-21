@@ -877,6 +877,16 @@ test("copiar resumo com peça sem preço, já tenho e extra", function () {
   assert.ok(true);
 });
 
+test("ajuda: copiar a chave PIX", function () {
+  click($("#openHelp"));
+  const pix = $('#copyPix');
+  assert.ok(pix, "botão de copiar PIX na ajuda");
+  win.__clipboard.length = 0;
+  click(pix);
+  assert.strictEqual(win.__clipboard[win.__clipboard.length - 1], "fe17002f-fd15-4a76-be58-b1bf811f799f");
+  $("#closeHelp").click();
+});
+
 test("links de loja usam o código de afiliado quando configurado", function () {
   const aff = win.AFFILIATES;
   assert.ok(aff, "affiliates.js carregado");

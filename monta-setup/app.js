@@ -1191,6 +1191,8 @@
     if (ev.target.closest("#undoBuild")) undo();
     if (ev.target.closest("#redoBuild")) redo();
     if (ev.target.closest("#livePrices")) refreshLivePrices();
+    var pix = ev.target.closest("#copyPix");
+    if (pix) copyText(pix.getAttribute("data-pix"), "Chave PIX copiada.");
     var copy = ev.target.closest("#copySummary");
     if (copy) copySummary();
     var link = ev.target.closest("#copyLink");
@@ -1271,6 +1273,25 @@
     ev.preventDefault();
     if (k === "y" || ev.shiftKey) redo(); else undo();
   });
+
+  /* ---------- anúncios (AdSense) ---------- */
+  (function loadAds() {
+    var ads = window.ADS || {};
+    if (!ads.client || /X{3}/.test(ads.client)) return;
+    if (!/^https?:$/.test(location.protocol)) return; /* node:coverage disable */
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ads.client);
+    s.crossOrigin = "anonymous";
+    document.head.appendChild(s);
+    $$("[data-ad]").forEach(function (el) {
+      var slot = (ads.slots || {})[el.getAttribute("data-ad")];
+      if (!slot) return;
+      el.innerHTML = '<ins class="adsbygoogle" style="display:block" data-ad-client="' + ads.client + '" data-ad-slot="' + slot + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    });
+    /* node:coverage enable */
+  })();
 
   /* ---------- init ---------- */
   $("#logoMark").innerHTML = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="6" y="6" width="20" height="20" rx="5"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/><path d="M12 6V3M16 6V3M20 6V3M12 29v-3M16 29v-3M20 29v-3M6 12H3M6 16H3M6 20H3M29 12h-3M29 16h-3M29 20h-3"/></svg>';

@@ -31,6 +31,8 @@ data.js      base de peças: especificações, preços de referência e links
 engine.js    compatibilidade, pontuação e otimizador (sem DOM)
 app.js       interface e interação
 affiliates.js códigos de afiliado das lojas (vazio = links normais)
+ads.js       configuração do AdSense (blocos manuais opcionais)
+privacidade.html  política de privacidade (AdSense, localStorage, afiliados)
 fonts.css    @font-face das fontes locais
 fonts/       woff2 (Inter, Space Grotesk - SIL OFL)
 ```
