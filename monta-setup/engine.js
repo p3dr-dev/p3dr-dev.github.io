@@ -76,7 +76,7 @@
     if (build.ram) w += 6;
     if (build.storage) w += build.storage.specs.kind === "HDD" ? 10 : 7;
     if (build.cooler) w += 5;
-    (extras || []).forEach(function (p) { w += p.specs.kind === "HDD" ? 10 : 7; });
+    (extras || []).forEach(function (p) { w += p.cat === "ram" ? 3 : (p.specs.kind === "HDD" ? 10 : 7); });
     return Math.round(w);
   }
 
@@ -197,6 +197,21 @@
     if (ram && String(ram.specs.modules).indexOf("1 x") === 0) {
       add("info", "Um único módulo = canal único. Dois módulos dobram a banda de memória.", ["ram"]);
     }
+    var ramExtras = (extras || []).filter(function (x) { return x && x.cat === "ram"; });
+    if (mb) {
+      ramExtras.forEach(function (x) {
+        if (x.specs.type !== mb.specs.memType) add("error", "RAM extra é " + x.specs.type + " e a placa usa " + mb.specs.memType + ".", ["mb", "ram"]);
+        if (x.specs.ecc && !mb.specs.eccReg) add("warn", "RAM extra ECC REG é para placa de servidor (X99) - em placa comum costuma não dar boot.", ["mb", "ram"]);
+      });
+    }
+    (function () {
+      var mods = 0;
+      [ram].concat(ramExtras).forEach(function (x) {
+        var m = x && String(x.specs.modules || "").match(/^(\d+)/);
+        if (m) mods += Number(m[1]);
+      });
+      if (mods > 4) add("warn", "São " + mods + " módulos de RAM - a maioria das placas tem só 4 slots.", ["ram"]);
+    })();
     if (storage && storage.specs.kind === "HDD") {
       add("info", "HDD é lento para sistema: use como disco extra, não como único disco.", ["storage"]);
     }
@@ -348,6 +363,11 @@
 
     const caps = opts.caps || {};
     const locks = opts.locks || {};
+    const extras = (opts.extras || []).filter(Boolean);
+    /* extras do build continuam no setup depois de aplicar: entram na compatibilidade e no orçamento */
+    const extrasCost = extras.reduce(function (a, p) { const pr = priceOf(p, priceMap); return a + (pr == null ? 0 : pr); }, 0);
+    const budgetForBuild = budget - extrasCost;
+    function fits(b) { return !check(b, extras).some(function (m) { return m.level === "error"; }); }
     const partsById = byId(parts);
     const candidates = {};
     cats.forEach(function (cat) {
@@ -384,31 +404,27 @@
       });
       return wsum ? sum / wsum : 0;
     }
+    /* Com RAM extra o tipo de memória é fixo: começa pela placa (o hub de socket/memória),
+       senão o CPU mais barato pode não ter placa nenhuma do tipo certo. */
+    const seedOrder = extras.some(function (p) { return p.cat === "ram"; })
+      ? ["mb", "ram", "cpu"].filter(function (c) { return cats.indexOf(c) >= 0; }).concat(cats.filter(function (c) { return ["mb", "ram", "cpu"].indexOf(c) < 0; }))
+      : cats;
     function cheapestFrom(seed) {
       const b = Object.assign({}, seed);
-      for (const cat of cats) {
+      for (const cat of seedOrder) {
         if (b[cat]) continue;
         let best = null;
         for (const cand of candidates[cat]) {
           if (cand.id === (seed[cat] && seed[cat].id)) continue;
           const nb = Object.assign({}, b, { [cat]: cand });
-          if (!compatible(nb)) continue;
+          if (!fits(nb)) continue;
           const pr = priceOf(cand, priceMap);
           if (!best || pr < priceOf(best, priceMap)) best = cand;
         }
-        if (!best) {
-          /* tenta sem exigir compatibilidade plena quando ainda faltam peças */
-          const any = candidates[cat].slice().sort(function (a, c) { return priceOf(a, priceMap) - priceOf(c, priceMap); })[0];
-          if (!any) return null;
-          if (!compatible(Object.assign({}, b, { [cat]: any }))) {
-            let ok = null;
-            for (const cand of candidates[cat]) {
-              if (compatible(Object.assign({}, b, { [cat]: cand }))) { ok = cand; break; }
-            }
-            if (!ok) return null;
-            b[cat] = ok;
-          } else b[cat] = any;
-        } else b[cat] = best;
+        /* nenhuma peça da categoria combina com o que já foi escolhido:
+           adicionar mais peças não desfaz um conflito, então não há build possível. */
+        if (!best) return null;
+        b[cat] = best;
       }
       return b;
     }
@@ -420,9 +436,9 @@
           for (const cand of candidates[cat]) {
             if (b[cat] && b[cat].id === cand.id) continue;
             const nb = Object.assign({}, b, { [cat]: cand });
-            if (!compatible(nb)) continue;
+            if (!fits(nb)) continue;
             const nt = total(nb);
-            if (nt > budget) continue;
+            if (nt > budgetForBuild) continue;
             const ns = score(nb);
             const gain = ns - s;
             if (gain <= 1e-9) continue;
@@ -455,7 +471,7 @@
       const s = cheapestFrom(Object.assign({ gpu: gpu }, lockedSeed));
       if (s) seeds.push(s);
     }
-    if (!seeds.length) return { error: "Não consegui montar um setup compatível com esses preços." };
+    if (!seeds.length) return { error: "Não consegui montar um setup compatível com esses preços" + (extras.length ? " e com os extras do build" : "") + "." };
 
     /* menor build: só o mais barato compatível, sem gastar o orçamento */
     if (opts.minimize) {
@@ -466,13 +482,14 @@
 
     const cheapest = seeds.map(function (s) { return total(s); });
     const minTotal = Math.min.apply(null, cheapest);
-    if (minTotal > budget) {
-      return { error: "Orçamento insuficiente: o mínimo compatível sai por ~R$ " + Math.round(minTotal).toLocaleString("pt-BR") + ".", minimum: minTotal };
+    if (minTotal > budgetForBuild) {
+      const minimum = minTotal + extrasCost;
+      return { error: "Orçamento insuficiente: o mínimo compatível sai por ~R$ " + Math.round(minimum).toLocaleString("pt-BR") + ".", minimum: minimum };
     }
 
     let best = null;
     for (const seed of seeds) {
-      if (total(seed) > budget) continue;
+      if (total(seed) > budgetForBuild) continue;
       const r = climb(seed);
       if (!best || r.score > best.score || (r.score === best.score && r.total < best.total)) best = r;
     }

@@ -370,6 +370,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .chip-frontier { color: var(--good); border-color: rgba(127, 217, 154, 0.35); background: rgba(127, 217, 154, 0.08); }
+.chip-upgrade { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
 .chip-extra { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
 .chip {
   padding: 2.5px 8px;
@@ -544,6 +545,7 @@ button, input, select { font: inherit; color: inherit; }
 .summary-row .s-price.missing { color: var(--dim); font-style: italic; }
 .summary-row .s-extra { margin-left: 5px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--accent-line); color: var(--accent); font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; vertical-align: 1px; }
 .summary-row .s-owned { margin-left: 5px; padding: 0 6px; border-radius: 999px; border: 1px solid rgba(127, 217, 154, 0.35); color: var(--good); font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; vertical-align: 1px; }
+.summary-row .s-live { margin-left: 5px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--accent-line); color: var(--accent); font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; vertical-align: 1px; }
 .summary-row .s-owned-btn { display: grid; place-items: center; width: 20px; height: 20px; flex: none; border: 0; border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer; }
 .summary-row .s-owned-btn svg { width: 12px; height: 12px; }
 .summary-row .s-owned-btn:hover { color: var(--good); background: rgba(127, 217, 154, 0.1); }
@@ -626,6 +628,7 @@ button, input, select { font: inherit; color: inherit; }
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 .upgrade-row:hover { border-color: var(--accent-line); background: var(--accent-soft); }
+.upgrade-row.is-next { border-color: var(--accent-line); background: var(--accent-soft); }
 .upgrade-row .u-cat { color: var(--dim); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; width: 62px; flex: none; }
 .upgrade-row .u-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .upgrade-row .u-cur { display: block; color: var(--dim); font-size: 10px; }

@@ -59,7 +59,7 @@
   var LS_KEY = "monta-setup-v1";
   var state = {
     sel: {}, prices: {}, extras: [], owned: [], locked: {}, optCats: null, sort: {}, facet: {}, maxPrice: {},
-    active: "cpu", query: "", showIncompatible: false, compare: []
+    active: "cpu", query: "", showIncompatible: false, compare: [], live: {}
   };
   try {
     var raw = localStorage.getItem(LS_KEY);
@@ -68,9 +68,17 @@
       Object.keys(saved).forEach(function (k) { if (k in state) state[k] = saved[k]; });
     }
   } catch (e) {}
+  /* limite de 4 unidades extras POR PEÇA (não no total do build) */
+  function capExtras(list) {
+    var seen = {};
+    return list.filter(function (id) {
+      seen[id] = (seen[id] || 0) + 1;
+      return seen[id] <= 4;
+    });
+  }
   Object.keys(state.sel).forEach(function (k) { if (!PART[state.sel[k]]) delete state.sel[k]; });
   if (state.optCats) state.optCats = state.optCats.filter(function (id) { return !!CAT[id]; });
-  state.extras = (state.extras || []).filter(function (id) { var p = PART[id]; return p && (p.cat === "storage" || p.cat === "ram") && state.sel[p.cat] !== id; });
+  state.extras = capExtras((state.extras || []).filter(function (id) { var p = PART[id]; return p && (p.cat === "storage" || p.cat === "ram" || p.cat === "monitor") && state.sel[p.cat] !== id; }));
   state.owned = (state.owned || []).filter(function (id) { return !!PART[id]; });
 
   /* O build também vive no endereço (#s=...&p=...): recarregar ou compartilhar a URL mantém tudo. */
@@ -80,7 +88,7 @@
   if (fromHash) {
     state.sel = fromHash.sel;
     Object.keys(fromHash.prices).forEach(function (id) { state.prices[id] = fromHash.prices[id]; });
-    state.extras = fromHash.extras.filter(function (id) { var p = PART[id]; return p && (p.cat === "storage" || p.cat === "ram") && state.sel[p.cat] !== id; });
+    state.extras = capExtras(fromHash.extras.filter(function (id) { var p = PART[id]; return p && (p.cat === "storage" || p.cat === "ram" || p.cat === "monitor") && state.sel[p.cat] !== id; }));
     state.owned = fromHash.owned.filter(function (id) { return !!PART[id]; });
   }
   var undoStack = [], redoStack = [];
@@ -148,11 +156,13 @@
   }
   function hasAny() { return Object.keys(build()).length > 0 || state.extras.length > 0; }
   function extraParts() { return state.extras.map(function (id) { return PART[id]; }).filter(Boolean); }
-  function extrasPower() { return extraParts().reduce(function (a, p) { return a + (p.cat === "ram" ? 6 : p.specs.kind === "HDD" ? 10 : 7); }, 0); }
+  /* nome da peça extra na interface: disco, RAM ou monitor */
+  function extraLabel(p) { return p.cat === "storage" ? "Disco extra" : p.cat === "ram" ? "RAM extra" : p.cat === "monitor" ? "Monitor extra" : "Extra"; }
+  function extrasPower() { return extraParts().reduce(function (a, p) { return a + (p.cat === "ram" ? 3 : p.specs.kind === "HDD" ? 10 : 7); }, 0); }
   function totalWithExtras() {
-    var tot = E.buildTotal(build(), state.prices);
+    var tot = E.buildTotal(build(), priceMap());
     extraParts().forEach(function (p) {
-      var pr = E.priceOf(p, state.prices);
+      var pr = E.priceOf(p, priceMap());
       if (pr == null) tot.missing++; else tot.total += pr;
     });
     return tot;
@@ -166,7 +176,7 @@
     return list;
   }
   function ownedSum() {
-    return ownedSelected().reduce(function (a, p) { return a + (E.priceOf(p, state.prices) || 0); }, 0);
+    return ownedSelected().reduce(function (a, p) { return a + (E.priceOf(p, priceMap()) || 0); }, 0);
   }
   function summaryRow(cat, p, act) {
     var pr = effectivePrice(p);
@@ -174,7 +184,7 @@
     return '<div class="summary-row">' +
       '<span class="s-icon">' + icon(CAT[cat].icon) + '</span>' +
       '<span class="s-name">' + esc(p.name) + ' <span class="s-brand">' + esc(p.brand) + '</span>' + (act === "remove-extra" ? '<span class="s-extra">extra</span>' : "") + (owned ? '<span class="s-owned">já tenho</span>' : "") + '</span>' +
-      '<span class="s-price' + (pr == null ? " missing" : "") + '">' + (pr == null ? "sem preço" : brl.format(pr)) + '</span>' +
+      '<span class="s-price' + (pr == null ? " missing" : "") + '">' + (pr == null ? "sem preço" : brl.format(pr)) + (state.live[p.id] != null && state.prices[p.id] == null ? '<span class="s-live" title="preço ao vivo da loja">ao vivo</span>' : "") + '</span>' +
       '<button type="button" class="s-owned-btn' + (owned ? " on" : "") + '" data-act="owned" data-id="' + p.id + '" title="' + (owned ? "Já tenho - clique para desmarcar" : "Já tenho esta peça") + '" aria-label="' + (owned ? "Desmarcar já tenho" : "Marcar já tenho") + '">' + icon("box") + '</button>' +
       (act === "remove" ? '<button type="button" class="s-lock' + (state.locked[cat] ? " on" : "") + '" data-act="lock" data-cat="' + cat + '" title="' + (state.locked[cat] ? "Destravar" : "Travar esta peça no otimizador") + '" aria-label="' + (state.locked[cat] ? "Destravar" : "Travar") + '">' + icon("lock") + '</button>' : "") +
       '<button type="button" class="s-remove" data-act="' + act + '" data-cat="' + cat + '" data-id="' + p.id + '" aria-label="Remover ' + esc(p.name) + '">×</button>' +
@@ -193,7 +203,7 @@
     return tot;
   }
   function slotLoad(slot) {
-    return E.estimateLoad(slotBuild(slot)) + slotExtras(slot).reduce(function (a, p) { return a + (p.specs.kind === "HDD" ? 10 : 7); }, 0);
+    return E.estimateLoad(slotBuild(slot)) + slotExtras(slot).reduce(function (a, p) { return a + (p.cat === "ram" ? 3 : p.specs.kind === "HDD" ? 10 : 7); }, 0);
   }
   function renderSlots() {
     var rows = ["A", "B"].map(function (k) {
@@ -216,7 +226,9 @@
 
   /* ---------- precos ---------- */
   function parsePriceInput(rawv) { return E.parsePrice(rawv); }
-  function effectivePrice(part) { return E.priceOf(part, state.prices); }
+  /* preço digitado pelo usuário manda; senão vale o preço ao vivo do servidor local */
+  function priceMap() { return Object.assign({}, state.live, state.prices); }
+  function effectivePrice(part) { return E.priceOf(part, priceMap()); }
   function fmtPrice(part) { var v = effectivePrice(part); return v == null ? "sem preço" : brl.format(v); }
 
   /* ---------- specs ---------- */
@@ -329,7 +341,7 @@
   }
 
   /* ---------- próximo upgrade ---------- */
-  function suggestUpgrades() { return E.suggestUpgrades(PARTS, build(), state.prices, 0); }
+  function suggestUpgrades() { return E.suggestUpgrades(PARTS, build(), priceMap(), 0); }
 
   /* ---------- compatibilidade ---------- */
   function baseMsgs() { return E.check(build()); }
@@ -361,7 +373,7 @@
   var railEl = $("#rail");
   function renderRail() {
     railEl.innerHTML = CATS.map(function (c) {
-      var sel = !!state.sel[c.id] || (c.id === "storage" && state.extras.length > 0);
+      var sel = !!state.sel[c.id] || state.extras.some(function (id) { return PART[id] && PART[id].cat === c.id; });
       return '<button type="button" class="rail-item' + (state.active === c.id ? " active" : "") + '" data-cat="' + c.id + '">' +
         icon(c.icon) +
         '<span class="rail-label">' + esc(c.label) + '</span>' +
@@ -473,23 +485,30 @@
       return;
     }
     var frontier = paretoSet(PARTS.filter(function (p) { return p.cat === state.active; }));
-    grid.innerHTML = hint + entries.map(function (e) { return cardHTML(e, frontier); }).join("");
+    var upMap = {};
+    if (hasAny()) suggestUpgrades().forEach(function (u) { upMap[u.cand.id] = u; });
+    grid.innerHTML = hint + entries.map(function (e) { return cardHTML(e, frontier, upMap); }).join("");
   }
-  function cardHTML(entry, frontier) {
+  function cardHTML(entry, frontier, upMap) {
     var p = entry.part;
     var selected = state.sel[p.cat] === p.id;
     var vi = valueScore(p);
     var pr = effectivePrice(p);
     var inCompare = state.compare.indexOf(p.id) >= 0;
-    var isExtra = p.cat === "storage" && state.extras.indexOf(p.id) >= 0;
-    var links = STORES.map(function (s) {
-      return '<a class="store-link" href="' + s.url(p.search) + '" target="_blank" rel="noopener" title="Ver no ' + esc(s.name) + ' (abre em nova aba)">' + s.key + '</a>';
-    }).join("");
+    var extraQty = state.extras.filter(function (x) { return x === p.id; }).length;
+    var links = (p.offers && p.offers.length
+      ? p.offers.map(function (o) {
+          return '<a class="store-link" href="' + esc(o.url) + '" target="_blank" rel="noopener" title="' + esc(o.store + ' - R$ ' + nf.format(o.price) + ' - ' + (o.stock === false ? 'esgotado' : 'em estoque') + ' - verificado em ' + o.checked) + '">' + esc(o.store) + '</a>';
+        }).join("")
+      : STORES.map(function (s) {
+          return '<a class="store-link" href="' + s.url(p.search) + '" target="_blank" rel="noopener" title="Buscar no ' + esc(s.name) + ' - ainda sem link direto verificado do produto">' + s.key + '·busca</a>';
+        }).join(""));
     return '<article class="card' + (selected ? " selected" : "") + (entry.incompat ? " incompatible" : "") + '" data-id="' + p.id + '">' +
       '<div class="card-top"><span class="card-icon">' + icon(CAT[p.cat].icon) + '</span>' +
         '<div class="card-title"><h2>' + esc(p.name) + '</h2><span class="brand-chip">' + esc(p.brand) + '</span></div></div>' +
-      '<div class="chips">' + (isExtra ? '<span class="chip chip-extra">' + (p.cat === "storage" ? "disco extra" : "RAM extra") + '</span>' : "") +
+      '<div class="chips">' + (extraQty ? '<span class="chip chip-extra">' + (p.cat === "storage" ? "disco extra" : p.cat === "ram" ? "RAM extra" : "monitor extra") + (extraQty > 1 ? " ×" + extraQty : "") + '</span>' : "") +
         (frontier && frontier[p.id] ? '<span class="chip chip-frontier" title="Nenhuma outra peça é mais barata e mais rápida ao mesmo tempo">fronteira</span>' : "") +
+        (upMap && upMap[p.id] ? '<span class="chip chip-upgrade" title="Próximo upgrade sugerido para o seu build: +' + (upMap[p.id].gain * 100).toFixed(1).replace(".", ",") + ' pts por ' + brl.format(upMap[p.id].delta) + '">upgrade +' + (upMap[p.id].gain * 100).toFixed(1).replace(".", ",") + '</span>' : "") +
         chips(p).map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join("") + '</div>' +
       specSheet(p) +
       '<div class="meters">' +
@@ -505,7 +524,7 @@
       '</div>' +
       '<div class="card-actions">' +
         '<button type="button" class="btn btn-small' + (selected ? " btn-primary" : "") + '" data-act="select" data-id="' + p.id + '">' + (selected ? icon("check") + " Selecionado" : "Selecionar") + '</button>' +
-        ((p.cat === "storage" || p.cat === "ram") && !selected ? '<button type="button" class="compare-btn' + (isExtra ? " on" : "") + '" data-act="extra" data-id="' + p.id + '" title="Somar ao build sem trocar o principal">' + (isExtra ? icon("check") + ' extra' : '+ extra') + '</button>' : "") +
+        ((p.cat === "storage" || p.cat === "ram" || p.cat === "monitor") && !selected ? '<button type="button" class="compare-btn' + (extraQty ? " on" : "") + '" data-act="extra" data-id="' + p.id + '" title="Somar outra unidade ao build (até 4 de cada peça)">' + (extraQty ? icon("check") + ' +1' : '+ extra') + '</button>' : "") +
         '<button type="button" class="compare-btn' + (inCompare ? " on" : "") + '" data-act="compare" data-id="' + p.id + '">' + icon("scale") + ' comparar</button>' +
       '</div>' +
     '</article>';
@@ -552,7 +571,7 @@
       (function () {
         var vals = {};
         selCats.forEach(function (cat) { var pr = effectivePrice(b[cat]); if (pr != null) vals[cat] = (vals[cat] || 0) + pr; });
-        extraParts().forEach(function (xp) { var pr = E.priceOf(xp, state.prices); if (pr != null) vals.storage = (vals.storage || 0) + pr; });
+        extraParts().forEach(function (xp) { var pr = E.priceOf(xp, state.prices); if (pr != null) vals[xp.cat] = (vals[xp.cat] || 0) + pr; });
         var rows = Object.keys(vals).map(function (cat) { return { cat: cat, v: vals[cat] }; });
         var sum = rows.reduce(function (a, r) { return a + r.v; }, 0);
         if (!sum) return "";
@@ -567,6 +586,13 @@
         var notes = [];
         if (tot.missing) notes.push(tot.missing + " peça(s) sem preço - não entram no total.");
         if (ownedV > 0) notes.push("já tenho: " + brl.format(ownedV));
+        var mods = 0;
+        [b.ram].concat(extraParts().filter(function (x) { return x.cat === "ram"; })).forEach(function (x) {
+          var mm = x && String(x.specs.modules || "").match(/^(\d+)/);
+          if (mm) mods += Number(mm[1]);
+        });
+        if (state.extras.length) notes.push("extras " + state.extras.length + " (máx 4 por peça)");
+        if (mods) notes.push("módulos de RAM: " + mods);
         if (!notes.length) notes.push("novo, usado, qualquer marca - só especificação e preço.");
         return '<div class="totals"><span class="total-label">' + (ownedV > 0 ? "total a comprar" : "total do setup") + '</span><span class="total-value">' + brl.format(tot.total - ownedV) + '</span>' +
           '<span class="total-note">' + notes.join(" · ") + '</span></div>';
@@ -578,10 +604,15 @@
       '</div>' +
       '<div class="messages">' + msgHTML + '</div>' +
       (function () {
+        if (!hasAny()) return "";
         var ups = suggestUpgrades();
-        if (!ups.length) return "";
-        return '<div class="upgrades"><div class="upgrades-head">próximo upgrade</div>' + ups.map(function (u) {
-          return '<button type="button" class="upgrade-row" data-act="upgrade" data-id="' + u.cand.id + '">' +
+        if (!ups.length) {
+          return '<div class="upgrades"><div class="upgrades-head">próximo upgrade · nenhum viável</div>' +
+            '<div class="opt-hint">Nenhum upgrade viável agora: adicione peças com preço ao build para ver sugestões.</div></div>';
+        }
+        var top = ups.slice(0, 6);
+        return '<div class="upgrades"><div class="upgrades-head">próximo upgrade · ' + ups.length + ' opç' + (ups.length === 1 ? "ão" : "ões") + '</div>' + top.map(function (u, i) {
+          return '<button type="button" class="upgrade-row' + (i === 0 ? " is-next" : "") + '" data-act="upgrade" data-id="' + u.cand.id + '">' +
             '<span class="u-cat">' + esc(CAT[u.cat].short) + '</span>' +
             '<span class="u-name">' + esc(u.cand.name) + (u.cur ? '<span class="u-cur">troca ' + esc(u.cur.name) + '</span>' : '') + '</span>' +
             '<span class="u-gain">+' + (u.gain * 100).toFixed(1).replace(".", ",") + ' pts<br>+' + brl.format(u.delta) + '</span>' +
@@ -589,6 +620,7 @@
         }).join("") + '</div>';
       })() +
       '<div class="summary-actions">' +
+        '<button type="button" class="btn" id="livePrices">' + icon("search") + ' Preços ao vivo</button>' +
         '<button type="button" class="btn" id="copySummary">' + icon("copy") + ' Copiar resumo</button>' +
         '<button type="button" class="btn" id="copyLink">' + icon("link") + ' Copiar link do build</button>' +
         '<button type="button" class="btn" id="openJson">' + icon("json") + ' Build em JSON</button>' +
@@ -689,7 +721,7 @@
       function extrasCell(list) {
         return '<td>' + (list.length ? list.map(function (p) { return '<strong>+ ' + esc(p.name) + '</strong>'; }).join("") : '<span class="slot-empty">-</span>') + '</td>';
       }
-      rows += '<tr><td>Discos extras</td>' + extrasCell(eA) + extrasCell(eB) + '</tr>';
+      rows += '<tr><td>Extras</td>' + extrasCell(eA) + extrasCell(eB) + '</tr>';
     }
     var tA = slotTotal(slots.A), tB = slotTotal(slots.B);
     var diff = tB.total - tA.total;
@@ -752,16 +784,17 @@
   }
   function renderOptimizerForm() {
     var b = build();
-    var tot = E.buildTotal(b, state.prices).total;
+    var tot = totalWithExtras().total;
     var suggestion = tot > 0 ? Math.max(2500, Math.ceil(tot / 500) * 500) : 5000;
     $("#optimizerBody").innerHTML =
       '<div class="field"><label for="optBudget">Orçamento total (R$)</label><input id="optBudget" class="input" inputmode="decimal" value="' + nf.format(suggestion) + '"></div>' +
       '<div class="field"><label>Categorias do orçamento</label><div class="opt-cats" id="optCats">' + optCatsHTML() + '</div>' +
         '<div class="opt-cats-links"><button type="button" data-optcat="__all">todas</button><button type="button" data-optcat="__build">só as do build</button></div></div>' +
+      '<label class="check-inline"><input type="checkbox" id="optFromBuild"' + (Object.keys(b).length ? "" : " disabled") + '> travar as peças do build atual</label>' +
       '<button type="button" class="btn btn-primary" id="runOptimizer">Gerar build</button>' +
       '<button type="button" class="btn" id="runMinBuild">Ver o menor build compatível</button>' +
       '<div id="optResult"></div>' +
-      '<p class="opt-hint">Índice geral, sem recorte de uso: usa as peças com preço conhecido, respeita os limites "até R$" das categorias e mantém as peças travadas com cadeado no resumo. Peças marcadas "já tenho" custam 0 no orçamento. Marca e condição não entram na conta.</p>';
+      '<p class="opt-hint">Índice geral, sem recorte de uso: usa as peças com preço conhecido, respeita os limites "até R$" das categorias e mantém as peças travadas com cadeado no resumo. Peças marcadas "já tenho" custam 0 no orçamento. Extras do build (RAM, discos, monitores) continuam no setup e entram no orçamento. Marca e condição não entram na conta.</p>';
   }
   function runOptimizer(minimize) {
     var result = $("#optResult");
@@ -769,15 +802,18 @@
     if (budget == null || budget <= 0) { result.innerHTML = '<div class="opt-error">Informe um orçamento válido.</div>'; return; }
     var locks = {};
     Object.keys(state.locked).forEach(function (c) { if (state.sel[c]) locks[c] = state.sel[c]; });
+    var fromBuild = $("#optFromBuild");
+    if (fromBuild && fromBuild.checked) Object.keys(state.sel).forEach(function (c) { locks[c] = state.sel[c]; });
     /* peças "já tenho" ficam travadas e custam 0 no orçamento */
-    var ownedPM = Object.assign({}, state.prices);
+    var ownedPM = Object.assign({}, priceMap());
     ORDER.forEach(function (c) {
       var op = state.sel[c] && PART[state.sel[c]];
       if (op && ownedOn(op.id)) { locks[c] = op.id; ownedPM[op.id] = 0; }
     });
+    extraParts().forEach(function (xp) { if (ownedOn(xp.id)) ownedPM[xp.id] = 0; });
     var chosen = (state.optCats || []).filter(pricedPart);
     if (!chosen.length) { result.innerHTML = '<div class="opt-error">Escolha ao menos uma categoria com preço.</div>'; return; }
-    var r = E.optimize({ parts: PARTS, priceMap: ownedPM, budget: budget, minimize: !!minimize, caps: state.maxPrice, locks: locks, cats: chosen });
+    var r = E.optimize({ parts: PARTS, priceMap: ownedPM, budget: budget, minimize: !!minimize, caps: state.maxPrice, locks: locks, cats: chosen, extras: extraParts() });
     if (r.error) {
       result.innerHTML = '<div class="opt-error">' + esc(r.error) + '</div>';
       return;
@@ -787,9 +823,11 @@
       var p = r.build[c];
       return '<div class="opt-row"><span class="o-cat">' + esc(CAT[c].short) + '</span><span class="o-name">' + esc(p.name) + '</span><span class="o-price">' + (ownedOn(p.id) ? "já tenho" : brl.format(E.priceOf(p, state.prices))) + '</span></div>';
     }).join("");
-    var msgs = E.check(r.build).filter(function (m) { return m.level !== "info"; });
+    var extrasCost = extraParts().reduce(function (a, xp) { var pr = E.priceOf(xp, ownedPM); return a + (pr == null ? 0 : pr); }, 0);
+    var msgs = E.check(r.build, extraParts()).filter(function (m) { return m.level !== "info"; });
     result.innerHTML = '<div class="opt-result">' + rows +
-      '<div class="opt-total"><span class="lbl">total · índice ' + r.score + '/100</span><span class="val">' + brl.format(r.total) + '</span></div>' +
+      (extraParts().length ? '<div class="opt-row"><span class="o-cat">extras</span><span class="o-name">' + extraParts().length + ' peça(s) do seu build continuam</span><span class="o-price">' + brl.format(extrasCost) + '</span></div>' : "") +
+      '<div class="opt-total"><span class="lbl">total · índice ' + r.score + '/100</span><span class="val">' + brl.format(r.total + extrasCost) + '</span></div>' +
       (msgs.length ? '<div class="messages">' + msgs.map(function (m) { return '<div class="msg ' + m.level + '">' + icon("alert") + '<span>' + esc(m.msg) + '</span></div>'; }).join("") + '</div>' : "") +
       '<button type="button" class="btn btn-primary" id="applyOptimized">Aplicar este build</button></div>';
   }
@@ -823,7 +861,7 @@
     });
     extraParts().forEach(function (p) {
       var pr = E.priceOf(p, state.prices);
-      lines.push("Disco extra: " + p.brand + " " + p.name + (pr != null ? " - " + brl.format(pr) : " - preço a definir"));
+      lines.push(extraLabel(p) + ": " + p.brand + " " + p.name + (pr != null ? " - " + brl.format(pr) : " - preço a definir"));
     });
     var tot = totalWithExtras();
     lines.push("Total: " + brl.format(tot.total) + (tot.missing ? " (+ " + tot.missing + " sem preço)" : ""));
@@ -847,6 +885,25 @@
     } else fallback();
   }
   function copySummary() { copyText(summaryText(), "Resumo copiado."); }
+  /* preço ao vivo: consulta o servidor local (npm run serve) e guarda só na sessão */
+  function refreshLivePrices() {
+    if (typeof fetch !== "function") { toast("Preço ao vivo precisa do servidor local (npm run serve)."); return; }
+    var ids = ORDER.map(function (c) { return state.sel[c]; }).filter(Boolean).concat(state.extras);
+    if (!ids.length) { toast("Monte algo antes de buscar preços."); return; }
+    toast("Buscando preços ao vivo...");
+    fetch("/api/prices?ids=" + ids.join(",")).then(function (r) {
+      if (!r.ok) throw new Error("servidor");
+      return r.json();
+    }).then(function (data) {
+      state.live = {};
+      (data.prices || []).forEach(function (x) { if (x && x.id && x.price != null) state.live[x.id] = x.price; });
+      var n = Object.keys(state.live).length;
+      renderAll();
+      toast(n ? "Preços ao vivo: " + n + " peça(s)." : "Nenhum preço ao vivo encontrado.");
+    }).catch(function () {
+      toast("Preço ao vivo precisa do servidor local (npm run serve).");
+    });
+  }
   function linksText() {
     var b = build();
     var lines = ["Links - Monta Setup"];
@@ -856,7 +913,7 @@
       lines.push(CAT[cat].label + " (" + p.name + "): " + STORES[0].url(p.search));
     });
     extraParts().forEach(function (p) {
-      lines.push("Disco extra (" + p.name + "): " + STORES[0].url(p.search));
+      lines.push(extraLabel(p) + " (" + p.name + "): " + STORES[0].url(p.search));
     });
     return lines.join("\n");
   }
@@ -873,9 +930,9 @@
     var sel = {}, extras = [], prices = {};
     var srcSel = obj.sel && typeof obj.sel === "object" ? obj.sel : {};
     ORDER.forEach(function (c) { var id = srcSel[c]; if (id && PART[id] && PART[id].cat === c) sel[c] = id; });
-    (Array.isArray(obj.extras) ? obj.extras : []).forEach(function (id) {
-      if (PART[id] && (PART[id].cat === "storage" || PART[id].cat === "ram") && sel[PART[id].cat] !== id && extras.indexOf(id) < 0) extras.push(id);
-    });
+    extras = capExtras((Array.isArray(obj.extras) ? obj.extras : []).filter(function (id) {
+      return PART[id] && (PART[id].cat === "storage" || PART[id].cat === "ram" || PART[id].cat === "monitor") && sel[PART[id].cat] !== id;
+    }));
     if (obj.prices && typeof obj.prices === "object") {
       Object.keys(obj.prices).forEach(function (id) {
         var v = obj.prices[id];
@@ -950,15 +1007,21 @@
       save(); renderAll();
     } else if (act === "extra") {
       if (state.sel.storage === id) { toast("Este já é o disco principal."); return; }
-      var ei = state.extras.indexOf(id);
-      if (ei >= 0) state.extras.splice(ei, 1);
-      else {
-        if (state.extras.length >= 3) { toast("Máximo de 3 itens extras no build."); return; }
+      {
+        var xp = PART[id];
+        var before = E.check(build(), extraParts());
+        var after = E.check(build(), extraParts().concat([xp]));
+        var freshExtra = after.filter(function (m) {
+          return m.level === "error" && !before.some(function (b) { return b.msg === m.msg; });
+        });
+        if (freshExtra.length) { toast(freshExtra[0].msg); return; }
+        if (state.extras.filter(function (x) { return x === id; }).length >= 4) { toast("Máximo de 4 unidades extras desta peça."); return; }
         state.extras.push(id);
       }
       save(); renderAll();
     } else if (act === "remove-extra") {
-      state.extras = state.extras.filter(function (x) { return x !== id; });
+      var xi = state.extras.indexOf(id);
+      if (xi >= 0) state.extras.splice(xi, 1);
       save(); renderAll();
     } else if (act === "lock") {
       var lc = t.getAttribute("data-cat");
@@ -1059,8 +1122,6 @@
     } else if (act === "compare-slots") {
       renderBuildsDialog();
       buildsDialog.showModal();
-    } else if (act === "clear") {
-      state.sel = {}; save(); renderAll();
     }
   });
 
@@ -1115,6 +1176,7 @@
     if (btn) { state.sel = {}; state.extras = []; state.owned = []; state.locked = {}; save(); renderAll(); }
     if (ev.target.closest("#undoBuild")) undo();
     if (ev.target.closest("#redoBuild")) redo();
+    if (ev.target.closest("#livePrices")) refreshLivePrices();
     var copy = ev.target.closest("#copySummary");
     if (copy) copySummary();
     var link = ev.target.closest("#copyLink");

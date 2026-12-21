@@ -8,16 +8,16 @@ Abra o arquivo `index.html` no navegador (duplo clique). Não precisa instalar n
 
 ## O que ele faz
 
-- **Base de 1055 peças com especificações reais** - CPU, placa-mãe, RAM, GPU, armazenamento, fonte, gabinete, cooler, monitor, mouse, teclado, headset, webcam, mousepad, microfone e caixa de som, de AM4/DDR4 a AM3+/DDR3, com marcas nacionais (Pichau, Mancer, SuperFrame, Husky, TGT, Duex, Rise Mode, Fortrek, Redragon) e itens genéricos, além de limites marcados como n/d quando não são públicos.
+- **Base de 1434 peças com especificações reais** - CPU, placa-mãe, RAM, GPU, armazenamento, fonte, gabinete, cooler, monitor, mouse, teclado, headset, webcam, mousepad, microfone e caixa de som, de AM4/DDR4 a AM3+/DDR3, com marcas nacionais (Pichau, Mancer, SuperFrame, Husky, TGT, Duex, Rise Mode, Fortrek, Redragon) e itens genéricos, além de limites marcados como n/d quando não são públicos.
 - **Preço de novo ou usado** - o campo aceita o valor do anúncio que você encontrar; peças antigas e genéricas também entram no build.
 - **Checagem de compatibilidade ao vivo** - socket, tipo de memória (DDR3/DDR4/DDR5), formato da placa no gabinete, comprimento da GPU, altura do cooler, consumo x fonte, avisos de BIOS.
-- **Preço real** - cada peça mostra links diretos para Mercado Livre, KaBuM!, Pichau, Terabyte e Amazon; o campo de preço aceita o valor real que você encontrar. Preço de referência é um retrato datado, nunca um número inventado.
+- **Preço real** - cada peça mostra links para Mercado Livre, KaBuM!, Pichau, Terabyte e Amazon; o campo de preço aceita o valor real que você encontrar. Quando há oferta verificada (página exata do produto, preço lido na loja, data e estoque), o link direto aparece no lugar da busca e o preço entra no build. Preço de referência é um retrato datado, nunca um número inventado.
 - **Custo-benefício** - ranking por desempenho relativo dividido pelo preço, sem marca.
 - **Filtros por plataforma** - chips de socket (AM4, LGA1151...), tipo de memória (DDR3/DDR4/DDR5), tipo de disco, VRAM e resolução, direto no catálogo.
-- **Otimizador por orçamento** - um índice geral, sem recorte de uso: informe quanto quer gastar, escolha quais categorias entram no orçamento (todas, só as do build, ou uma a uma) e ele monta o conjunto compatível de melhor índice. Aplicar um build parcial mantém o resto do seu setup.
+- **Otimizador por orçamento** - um índice geral, sem recorte de uso: informe quanto quer gastar, escolha quais categorias entram no orçamento (todas, só as do build, ou uma a uma) e ele monta o conjunto compatível de melhor índice. Extras do build (RAM, discos, monitores) continuam no setup e entram no orçamento. Aplicar um build parcial mantém o resto do seu setup.
 - **Comparador** - até 4 peças da mesma categoria lado a lado.
 - **Próximo upgrade** - o resumo sugere a troca de maior ganho por categoria (GPU, CPU, disco...), com o custo extra de cada uma.
-- **Vários discos no mesmo build** - um disco principal + até 3 extras (SSD, HDD), com preço e consumo somados no resumo.
+- **Vários discos no mesmo build** - um disco principal + extras (SSD, HDD), até 4 unidades de cada peça, com preço e consumo somados no resumo.
 - **Marcas à vista** - todas as marcas aparecem; o ranking de custo-benefício continua ignorando marca.
 - **Build em JSON** - exporte/importe o build completo (peças, extras e preços) para guardar em arquivo.
 - **Salva sozinho** - o build fica no endereço da página (#s=...&p=...) e no armazenamento do navegador; "copiar link do build" compartilha tudo.
@@ -35,6 +35,18 @@ fonts/       woff2 (Inter, Space Grotesk - SIL OFL)
 ```
 
 Para adicionar ou corrigir uma peça, edite `data.js`. O preço de referência é opcional (`price: null` pede o preço real ao usuário).
+
+## Sincronizar ofertas com as lojas (ferramenta)
+
+`tools/price-sync.js` roda com Node puro (sem dependências) e não entra no site:
+
+```
+node tools/price-sync.js find --limit 10        procura ofertas novas no KaBuM
+node tools/price-sync.js find --ids hs-cloud3-wireless --write   grava as ofertas casadas em data.js
+node tools/price-sync.js check --ids hs-cloud3-wireless          confere preço/estoque das ofertas gravadas
+```
+
+O casamento é o mesmo da rotina manual: marca no título, todos os tokens do modelo, variante colada ao modelo (Pro/Plus/Mini/Core/S/X/2...) rejeitada quando o catálogo não a menciona, e dimensões/DDR/capacidade conferidas contra a ficha. A KaBuM é lida do JSON do Next.js (busca e página do produto); Pichau, Terabyte, Amazon e Mercado Livre hoje respondem com bloqueio anti-bot no acesso simples e o relatório diz isso em vez de inventar preço.
 
 ## Testes
 

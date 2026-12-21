@@ -5,8 +5,8 @@ const path = require("path");
 
 globalThis.window = globalThis;
 const dir = path.join(__dirname, "..");
-eval(fs.readFileSync(path.join(dir, "data.js"), "utf8"));
-eval(fs.readFileSync(path.join(dir, "engine.js"), "utf8"));
+require(path.join(dir, "data.js"));
+require(path.join(dir, "engine.js"));
 const D = window.DATA, E = window.Engine;
 const byId = E.byId(D.parts);
 
@@ -46,6 +46,37 @@ t("dados: campos obrigatórios", function () {
 });
 t("dados: preço positivo ou nulo", function () {
   D.parts.forEach(function (p) { ok(p.price == null || p.price > 0, p.id + " preço " + p.price); });
+});
+t("dados: ofertas verificadas são válidas", function () {
+  D.parts.forEach(function (p) {
+    (p.offers || []).forEach(function (o) {
+      ok(/^https:\/\//.test(o.url), p.id + " oferta sem https");
+      ok(o.store && typeof o.store === "string", p.id + " oferta sem loja");
+      ok(o.price > 0, p.id + " oferta com preço inválido");
+      ok(/^\d{4}-\d{2}-\d{2}$/.test(o.checked || ""), p.id + " oferta sem data de verificação");
+    });
+  });
+});
+t("organização: README mostra a contagem real de peças", function () {
+  const readme = fs.readFileSync(path.join(dir, "README.md"), "utf8");
+  const m = readme.match(/Base de (\d+) peças/);
+  ok(m, "README sem contagem de peças");
+  eq(Number(m[1]), D.parts.length, "contagem do README");
+});
+t("dados: sem nomes repetidos nem URLs de oferta repetidas", function () {
+  const names = {};
+  D.parts.forEach(function (p) {
+    const key = p.cat + "|" + p.brand + "|" + p.name;
+    ok(!names[key], "nome repetido: " + key + " (" + names[key] + " e " + p.id + ")");
+    names[key] = p.id;
+  });
+  const urls = {};
+  D.parts.forEach(function (p) {
+    (p.offers || []).forEach(function (o) {
+      ok(!urls[o.url], "URL repetida: " + o.url + " (" + urls[o.url] + " e " + p.id + ")");
+      urls[o.url] = p.id;
+    });
+  });
 });
 t("dados: cada categoria tem ao menos 3 opções", function () {
   D.categories.forEach(function (c) {
@@ -130,6 +161,23 @@ t("compat: fonte fraca para GPU forte", function () {
 t("compat: ECC REG em placa comum avisa", function () {
   ok(hasMsg(E.check(B("mb-b550m", "ram-ecc-16-2400")), "warn", /ECC REG/));
 });
+t("compat: GPU comprida demais", function () {
+  ok(hasMsg(E.check(B("gpu-rtx4090", "case-nr200p")), "error", /não cabe no gabinete/));
+});
+t("compat: avisos de BIOS por chipset", function () {
+  ok(hasMsg(E.check(B("cpu-14600k", "mb-h610m")), "warn", /14ª geração/));
+  ok(hasMsg(E.check(B("cpu-9400f", "mb-h310m")), "warn", /9ª geração/));
+});
+t("compat: GPU modesta para 1440p", function () {
+  ok(hasMsg(E.check(B("gpu-gtx1650", "mon-27gp850")), "info", /1440p/));
+});
+t("compat: RAM extra do tipo errado", function () {
+  ok(hasMsg(E.check(B("mb-b550m"), [byId["ram-ddr3-8-1600"]]), "error", /DDR3/));
+});
+t("compat: RAM extra ECC e módulos demais", function () {
+  ok(hasMsg(E.check(B("mb-b550m"), [byId["ram-ecc-16-2400"]]), "warn", /ECC REG/));
+  ok(hasMsg(E.check(B("mb-b550m", "ram-ddr4-16-3200"), [byId["ram-ddr4-32-3600"], byId["ram-ddr4-8-3200"]]), "warn", /módulos/));
+});
 t("compat: Xeon v4 em X99 avisa BIOS", function () {
   ok(hasMsg(E.check(B("cpu-xeon2650v4", "mb-x99-mr9ah")), "warn", /BIOS/));
   ok(!hasMsg(E.check(B("cpu-xeon2670v3", "mb-x99-mr9ah")), "warn", /Xeon v4/));
@@ -177,6 +225,12 @@ t("specs: som, cadeira e webcam usam a direção", function () {
   eq(E.directionOf("power"), 1);
   eq(E.directionOf("socket"), 0);
 });
+t("motor: índice do build", function () {
+  const b = B("cpu-5600", "mb-b550m", "ram-ddr4-16-3200", "gpu-rx6600");
+  const s = E.scoreBuild(b, D.parts);
+  ok(s > 0 && s <= 100, "índice fora da faixa: " + s);
+  eq(E.scoreBuild({}, D.parts), 0);
+});
 t("specs: direção mais-é-melhor e menos-é-melhor", function () {
   const mice = D.parts.filter(function (p) { return p.cat === "mouse"; });
   const g502 = byId["mouse-g502"], g203 = byId["mouse-g203"];
@@ -200,6 +254,66 @@ t("estado: hash ida e volta", function () {
   eq(back.prices["cpu-5600"], 999.9);
   eq(back.extras[0], "ssd-a400-240");
   eq(back.owned[0], "cpu-5600");
+});
+t("motor: ramos de estado, energia e sockets", function () {
+  eq(E.encodeState({ sel: { cpu: "cpu-5600" } }), "#s=cpu-5600");
+  eq(E.encodeState({ sel: {}, prices: { "cpu-5600": 10 } }), "#p=cpu-5600:10");
+  eq(E.encodeState({ sel: {}, prices: {}, extras: [], owned: ["cpu-5600"] }), "#o=cpu-5600");
+  eq(E.encodeState({ sel: { cpu: "cpu-5600" }, prices: { "cpu-5600": 10 } }), "#s=cpu-5600&p=cpu-5600:10");
+  ok(E.estimateLoad({ cpu: { power: undefined }, gpu: { power: undefined } }) >= 60);
+  ok(E.estimateLoad({}, [byId["ssd-nv2"]]) > 60);
+  ok(!hasMsg(E.check({ cpu: byId["cpu-7600"], cooler: { id: "c", cat: "cooler", specs: { tdpRated: 300, sockets: "AM4, , AM5" } } }), "warn", /socket/));
+  ok(!hasMsg(E.check({ cpu: byId["cpu-13400f"], cooler: { id: "c2", cat: "cooler", specs: { tdpRated: 300, sockets: "LGA115x-1700" } } }), "warn", /socket/), "faixa LGA cobre 1700");
+  ok(hasMsg(E.check({ gpu: { id: "g-sem-perf", cat: "gpu", specs: { length: 200 } }, monitor: byId["mon-27gp850"] }), "info", /1440p/));
+  ok(!hasMsg(E.check(B("mb-b550m"), [{ cat: "ram", specs: { type: "DDR4" } }]), "warn", /módulos/));
+  ok(typeof E.scoreBuild({ cpu: { id: "fantasma", cat: "cpu", perfGame: 50, perfWork: 50, specs: {} } }, D.parts) === "number");
+});
+t("motor: ramos defensivos", function () {
+  eq(Object.keys(E.decodeState("#s=", byId).sel).length, 0);
+  eq(E.priceOf({ id: "x", price: 42 }, { x: NaN }), 42);
+  ok(E.estimateLoad({}, [byId["hdd-barracuda"], byId["ram-ddr4-8-3200"]]) > 60, "extras somam consumo");
+  ok(!hasMsg(E.check(B("gpu-rtx5060", "mon-27gp850")), "info", /1440p/), "GPU forte não avisa 1440p");
+  ok(!hasMsg(E.check({ cpu: byId["cpu-5600"], cooler: { id: "c-sem-socket", cat: "cooler", specs: { tdpRated: 300 } } }), "warn", /socket/), "cooler sem lista não avisa");
+  const r = E.optimize({ parts: D.parts, budget: 5000, cats: ["cpu"], locks: { gpu: "gpu-rx6600" } });
+  ok(!r.error, "trava fora das categorias ignorada: " + r.error);
+  const r2 = E.optimize({ parts: D.parts, cats: ["chair"], budget: 5000 });
+  ok(r2.build && r2.build.chair, "montou cadeira só com categoria sem peso");
+});
+t("motor: caminhos de borda", function () {
+  eq(E.priceOf(null, {}), null);
+  eq(E.priceOf(byId["mouse-g502"], { "mouse-g502": 0 }), 0);
+  eq(E.parsePrice(null), null);
+  eq(E.encodeState({ sel: {}, prices: {}, extras: [], owned: [] }), "");
+  eq(E.decodeState("", byId), null);
+  eq(Object.keys(E.decodeState("#s", byId).sel).length, 0);
+  const semPreco = D.parts.find(function (p) { return p.price == null; });
+  eq(E.buildTotal({ ram: semPreco }, {}).missing, 1);
+  ok(E.estimateLoad(B("cpu-5600", "gpu-rx6600")) > 60);
+  const iguais = [{ specs: { dpi: 8000 } }, { specs: { dpi: 8000 } }];
+  eq(E.specScore(iguais[0], iguais), 0);
+});
+t("compat: socket do cooler com atalho e faixa", function () {
+  const cpu = byId["cpu-7600"];
+  const cool = function (sockets) { return { id: "c-x", cat: "cooler", specs: { tdpRated: 300, sockets: sockets } }; };
+  ok(!hasMsg(E.check({ cpu: cpu, cooler: cool("LGA115x-1700, AM2-AM5") }), "warn", /socket/), "faixa devia cobrir AM5");
+  ok(hasMsg(E.check({ cpu: cpu, cooler: cool("LGA115x-1200") }), "warn", /socket AM5/), "fora da faixa devia avisar");
+  ok(!hasMsg(E.check({ cpu: cpu, cooler: cool(undefined) }), "warn", /socket/), "sem lista não avisa");
+});
+t("otimizador: erros de entrada", function () {
+  ok(/categoria/i.test(E.optimize({ parts: D.parts, priceMap: {}, budget: 5000, cats: ["nao-existe"] }).error || ""));
+  ok(/travada/i.test(E.optimize({ parts: D.parts, priceMap: {}, budget: 5000, locks: { gpu: "gpu-inexistente" } }).error || ""));
+  const semPreco = { id: "fake-sem-preco", cat: "gpu", name: "x", price: null, specs: { vram: 8 } };
+  ok(/Informe um preço/i.test(E.optimize({ parts: [semPreco], budget: 5000, cats: ["gpu"] }).error || ""));
+});
+t("upgrades: sugere categoria vazia", function () {
+  const ups = E.suggestUpgrades(D.parts, B("cpu-5600", "mb-b550m", "ram-ddr4-16-3200"), {}, 0);
+  ok(ups.some(function (u) { return u.cat === "gpu" && !u.cur; }), "devia sugerir GPU quando não há GPU");
+});
+t("estado: extras repetidos sobrevivem ao hash", function () {
+  const s = { sel: {}, prices: {}, extras: ["ssd-nv2", "ssd-nv2", "ram-ddr4-8-3200"], owned: [] };
+  const back = E.decodeState(E.encodeState(s), byId);
+  eq(back.extras.length, 3);
+  eq(back.extras.filter(function (x) { return x === "ssd-nv2"; }).length, 2);
 });
 t("estado: hash ignora lixo", function () {
   const back = E.decodeState("#s=cpu-5600,nao-existe&e=nao-existe&p=cpu-5600:-5", byId);
@@ -251,9 +365,50 @@ t("otimizador avisa limite impossível", function () {
   const r = E.optimize({ parts: D.parts, priceMap: {}, budget: 6000, includeMonitor: false, caps: { gpu: 100 } });
   ok(r.error && /limite/i.test(r.error), "esperava erro de limite, veio: " + (r.error || "build"));
 });
+t("otimizador: avisa quando não há build compatível", function () {
+  const parts = ["cpu-7600", "mb-b650e-strix", "case-nr200p"].map(function (id) { return byId[id]; });
+  const r = E.optimize({ parts: parts, priceMap: {}, budget: 99999, cats: ["cpu", "mb", "case"] });
+  ok(r.error && /compatível/i.test(r.error), "esperava erro de build, veio: " + (r.error || "build"));
+});
 t("otimizador: orçamento insuficiente explica o mínimo", function () {
   const r = E.optimize({ parts: D.parts, priceMap: {}, budget: 800, includeMonitor: false });
   ok(r.error && /insuficiente/i.test(r.error), "esperava erro de orçamento");
+});
+t("otimizador respeita extras do build", function () {
+  const extra = byId["ram-ddr5-32-5600-cl28"];
+  const r = E.optimize({ parts: D.parts, priceMap: {}, budget: 20000, extras: [extra] });
+  ok(!r.error, r.error);
+  ok(r.total <= 20000, "estourou o orçamento: " + r.total);
+  const errs = E.check(r.build, [extra]).filter(function (m) { return m.level === "error"; });
+  eq(errs.length, 0);
+});
+t("otimizador desconta extras do orçamento", function () {
+  const extra = byId["mon-24g2"]; /* monitor extra: não é candidato das categorias do orçamento */
+  const pr = E.priceOf(extra, {});
+  const min = E.optimize({ parts: D.parts, priceMap: {}, budget: Infinity, minimize: true, cats: ["cpu", "mb", "ram"], extras: [extra] });
+  ok(!min.error, min.error);
+  const tight = E.optimize({ parts: D.parts, priceMap: {}, budget: min.total + pr - 1, cats: ["cpu", "mb", "ram"], extras: [extra] });
+  ok(tight.error && /insuficiente/i.test(tight.error), "esperava erro de orçamento: " + (tight.error || "build"));
+  eq(tight.minimum, min.total + pr);
+  const fits = E.optimize({ parts: D.parts, priceMap: {}, budget: min.total + pr, cats: ["cpu", "mb", "ram"], extras: [extra] });
+  ok(!fits.error, fits.error);
+  /* preço informado pelo usuário para o extra vale no orçamento */
+  const pm = {}; pm[extra.id] = 100;
+  const priced = E.optimize({ parts: D.parts, priceMap: pm, budget: min.total + 99, cats: ["cpu", "mb", "ram"], extras: [extra] });
+  ok(priced.error && /insuficiente/i.test(priced.error), "esperava erro com preço informado");
+});
+t("otimizador trata extra sem preço como zero", function () {
+  const extra = byId["mon-s24r350"];
+  eq(E.priceOf(extra, {}), null);
+  const r = E.optimize({ parts: D.parts, priceMap: {}, budget: 4000, cats: ["cpu", "mb", "ram"], extras: [extra] });
+  ok(!r.error, r.error);
+  ok(r.total <= 4000, "estourou o orçamento: " + r.total);
+});
+t("otimizador explica quando extras impedem o build", function () {
+  const parts = ["cpu-7600", "mb-b650e-strix", "case-nr200p"].map(function (id) { return byId[id]; });
+  const ddr4 = D.parts.filter(function (p) { return p.cat === "ram" && p.specs.type === "DDR4"; })[0];
+  const r = E.optimize({ parts: parts, priceMap: {}, budget: 99999, cats: ["cpu", "mb", "case"], extras: [ddr4] });
+  ok(r.error && /extras/.test(r.error), "esperava erro mencionando extras: " + (r.error || "build"));
 });
 
 console.log("\n" + pass + " passaram, " + fail + " falharam");
