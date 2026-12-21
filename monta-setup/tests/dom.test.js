@@ -884,6 +884,9 @@ test("ajuda: copiar a chave PIX", function () {
   win.__clipboard.length = 0;
   click(pix);
   assert.strictEqual(win.__clipboard[win.__clipboard.length - 1], "fe17002f-fd15-4a76-be58-b1bf811f799f");
+  const hot = $$('#helpDialog a[href*="go.hotmart.com"]');
+  assert.strictEqual(hot.length, 3, "3 produtos do autor");
+  hot.forEach(function (a) { assert.match(a.rel, /sponsored/); });
   $("#closeHelp").click();
 });
 

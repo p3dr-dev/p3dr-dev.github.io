@@ -547,6 +547,9 @@ button, input, select { font: inherit; color: inherit; }
 .summary-row .s-owned { margin-left: 5px; padding: 0 6px; border-radius: 999px; border: 1px solid rgba(127, 217, 154, 0.35); color: var(--good); font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; vertical-align: 1px; }
 .summary-row .s-live { margin-left: 5px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--accent-line); color: var(--accent); font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; vertical-align: 1px; }
 .support { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+.author-links { margin: 6px 0 4px; padding-left: 18px; }
+.author-links li { margin: 3px 0; }
+.author-links a { color: var(--accent); }
 .ad-area { max-width: 970px; margin: 16px auto 28px; padding: 0 14px; text-align: center; }
 .ad-area:empty { display: none; }
 .ad-area ins { display: block; }
