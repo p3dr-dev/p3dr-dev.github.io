@@ -412,7 +412,7 @@ t("otimizador explica quando extras impedem o build", function () {
 });
 
 t("guia: presets abrem builds compatíveis", function () {
-  ["guia-montagem.html", "pc-gamer-barato.html", "upgrade-pc-antigo.html", "pc-para-estudo-e-trabalho.html"].forEach(function (file) {
+  ["guia-montagem.html", "pc-gamer-barato.html", "upgrade-pc-antigo.html", "pc-para-estudo-e-trabalho.html", "pc-pronto-ou-montado.html"].forEach(function (file) {
     const html = fs.readFileSync(path.join(dir, file), "utf8");
     const hashes = [];
     const re = /href="index\.html#([^"]+)"/g;
