@@ -49,6 +49,7 @@ processador-como-escolher.html  socket, núcleos e custo-benefício dos CPUs (ge
 gabinete-e-cooler-como-escolher.html  formato, dimensões e TDP de gabinetes e coolers (gerado por tools/gen-pages.js)
 monitor-como-escolher.html  resolução, Hz, painel e tamanho dos monitores (gerado por tools/gen-pages.js)
 perifericos-como-escolher.html  mouse, teclado, headset, webcam e cadeira (gerado por tools/gen-pages.js)
+placa-de-video-como-escolher.html  chip x VRAM x preço das GPUs do catálogo (gerado por tools/gen-pages.js)
 guia-de-compra-pc.html  página de venda do e-book (PIX hoje; Hotmart via checkout.js)
 pc-usado.html  guia para comprar peças usadas sem prejuízo
 checkout.js  links de checkout dos produtos (vazio = só PIX na página de venda)
