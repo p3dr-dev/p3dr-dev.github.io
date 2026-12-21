@@ -361,12 +361,26 @@
   function slug(s) {
     return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
+  /* afiliado: com o código configurado em affiliates.js o link monetiza; sem código, é o link normal */
+  var AFF = window.AFFILIATES || {};
+  function affiliateUrl(url, store) {
+    var a = AFF[store];
+    if (!a || !url) return url;
+    if (store === "amazon" && a.tag) {
+      if (/([?&])tag=/.test(url)) return url;
+      return url + (url.indexOf("?") >= 0 ? "&" : "?") + "tag=" + encodeURIComponent(a.tag);
+    }
+    if (store === "kabum" && a.awinmid && a.awinaffid) {
+      return "https://www.awin1.com/cread.php?awinmid=" + encodeURIComponent(a.awinmid) + "&awinaffid=" + encodeURIComponent(a.awinaffid) + "&ued=" + encodeURIComponent(url);
+    }
+    return url;
+  }
   var STORES = [
-    { key: "ML", name: "Mercado Livre", url: function (n) { return "https://lista.mercadolivre.com.br/" + slug(n); } },
-    { key: "KM", name: "KaBuM!", url: function (n) { return "https://www.kabum.com.br/busca/" + slug(n); } },
-    { key: "PC", name: "Pichau", url: function (n) { return "https://www.pichau.com.br/search?q=" + encodeURIComponent(n); } },
-    { key: "TB", name: "Terabyte", url: function (n) { return "https://www.terabyteshop.com.br/busca?str=" + encodeURIComponent(n); } },
-    { key: "AM", name: "Amazon", url: function (n) { return "https://www.amazon.com.br/s?k=" + encodeURIComponent(n); } }
+    { key: "ML", store: "mercadolivre", name: "Mercado Livre", url: function (n) { return affiliateUrl("https://lista.mercadolivre.com.br/" + slug(n), "mercadolivre"); } },
+    { key: "KM", store: "kabum", name: "KaBuM!", url: function (n) { return affiliateUrl("https://www.kabum.com.br/busca/" + slug(n), "kabum"); } },
+    { key: "PC", store: "pichau", name: "Pichau", url: function (n) { return affiliateUrl("https://www.pichau.com.br/search?q=" + encodeURIComponent(n), "pichau"); } },
+    { key: "TB", store: "terabyte", name: "Terabyte", url: function (n) { return affiliateUrl("https://www.terabyteshop.com.br/busca?str=" + encodeURIComponent(n), "terabyte"); } },
+    { key: "AM", store: "amazon", name: "Amazon", url: function (n) { return affiliateUrl("https://www.amazon.com.br/s?k=" + encodeURIComponent(n), "amazon"); } }
   ];
 
   /* ---------- render: rail ---------- */
@@ -498,7 +512,7 @@
     var extraQty = state.extras.filter(function (x) { return x === p.id; }).length;
     var links = (p.offers && p.offers.length
       ? p.offers.map(function (o) {
-          return '<a class="store-link" href="' + esc(o.url) + '" target="_blank" rel="noopener" title="' + esc(o.store + ' - R$ ' + nf.format(o.price) + ' - ' + (o.stock === false ? 'esgotado' : 'em estoque') + ' - verificado em ' + o.checked) + '">' + esc(o.store) + '</a>';
+          return '<a class="store-link" href="' + esc(affiliateUrl(o.url, "kabum")) + '" target="_blank" rel="noopener" title="' + esc(o.store + ' - R$ ' + nf.format(o.price) + ' - ' + (o.stock === false ? 'esgotado' : 'em estoque') + ' - verificado em ' + o.checked) + '">' + esc(o.store) + '</a>';
         }).join("")
       : STORES.map(function (s) {
           return '<a class="store-link" href="' + s.url(p.search) + '" target="_blank" rel="noopener" title="Buscar no ' + esc(s.name) + ' - ainda sem link direto verificado do produto">' + s.key + '·busca</a>';

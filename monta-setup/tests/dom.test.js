@@ -877,6 +877,29 @@ test("copiar resumo com peça sem preço, já tenho e extra", function () {
   assert.ok(true);
 });
 
+test("links de loja usam o código de afiliado quando configurado", function () {
+  const aff = win.AFFILIATES;
+  assert.ok(aff, "affiliates.js carregado");
+  const bk = { mid: aff.kabum.awinmid, aff: aff.kabum.awinaffid, tag: aff.amazon.tag };
+  aff.kabum.awinmid = "12345";
+  aff.kabum.awinaffid = "678";
+  aff.amazon.tag = "teste-20";
+  click($('.rail-item[data-cat="headset"]'));
+  const kab = $$('#cardGrid .store-links a').find(function (a) { return a.href.indexOf("kabum.com.br") >= 0; });
+  if (kab) {
+    assert.match(kab.href, /awin1\.com\/cread\.php\?awinmid=12345&awinaffid=678&ued=/);
+  }
+  click($('.rail-item[data-cat="chair"]'));
+  const am = $$('#cardGrid .store-links a').find(function (a) { return a.href.indexOf("amazon.com.br") >= 0; });
+  if (am) assert.match(am.href, /tag=teste-20/);
+  aff.kabum.awinmid = bk.mid;
+  aff.kabum.awinaffid = bk.aff;
+  aff.amazon.tag = bk.tag;
+  click($('.rail-item[data-cat="chair"]'));
+  const am2 = $$('#cardGrid .store-links a').find(function (a) { return a.href.indexOf("amazon.com.br") >= 0; });
+  if (am2) assert.ok(am2.href.indexOf("tag=") < 0, "sem código, link normal");
+});
+
 test("preços ao vivo: botão consulta o servidor local e atualiza o resumo", async function () {
   const clear = $('#clearBuild');
   if (clear) clear.click();

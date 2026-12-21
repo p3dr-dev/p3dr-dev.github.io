@@ -30,6 +30,7 @@ styles.css   tema e layout
 data.js      base de peças: especificações, preços de referência e links
 engine.js    compatibilidade, pontuação e otimizador (sem DOM)
 app.js       interface e interação
+affiliates.js códigos de afiliado das lojas (vazio = links normais)
 fonts.css    @font-face das fontes locais
 fonts/       woff2 (Inter, Space Grotesk - SIL OFL)
 ```
