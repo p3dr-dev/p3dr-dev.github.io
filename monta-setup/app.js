@@ -513,7 +513,7 @@
     var extraQty = state.extras.filter(function (x) { return x === p.id; }).length;
     var links = (p.offers && p.offers.length
       ? p.offers.map(function (o) {
-          return '<a class="store-link" href="' + esc(affiliateUrl(o.url, STORE_KEYS[o.store] || "")) + '" target="_blank" rel="noopener" title="' + esc(o.store + ' - R$ ' + nf.format(o.price) + ' - ' + (o.stock === false ? 'esgotado' : 'em estoque') + ' - verificado em ' + o.checked) + '">' + esc(o.store) + '</a>';
+          return '<a class="store-link' + (o.stock === false ? " oos" : "") + '" href="' + esc(affiliateUrl(o.url, STORE_KEYS[o.store] || "")) + '" target="_blank" rel="noopener" title="' + esc(o.store + ' - R$ ' + nf.format(o.price) + ' - ' + (o.stock === false ? 'esgotado' : 'em estoque') + ' - verificado em ' + o.checked) + '">' + esc(o.store) + ' · ' + brl.format(o.price) + (o.stock === false ? ' (esgotado)' : '') + '</a>';
         }).join("")
       : STORES.map(function (s) {
           return '<a class="store-link" href="' + s.url(p.search) + '" target="_blank" rel="noopener" title="Buscar no ' + esc(s.name) + ' - ainda sem link direto verificado do produto">' + s.key + '·busca</a>';

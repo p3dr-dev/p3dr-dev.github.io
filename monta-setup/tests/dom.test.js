@@ -906,6 +906,7 @@ test("links de loja usam o código de afiliado quando configurado", function () 
   const kab = $$('#cardGrid .store-links a').find(function (a) { return a.href.indexOf("kabum.com.br") >= 0; });
   if (kab) {
     assert.match(kab.href, /awin1\.com\/cread\.php\?awinmid=12345&awinaffid=678&ued=/);
+    assert.match(kab.textContent, /R\$/, "link de oferta mostra o preço verificado");
   }
   click($('.rail-item[data-cat="keyboard"]'));
   const pic = $$('#cardGrid .store-links a').find(function (a) { return a.href.indexOf("pichau.com.br") >= 0; });
