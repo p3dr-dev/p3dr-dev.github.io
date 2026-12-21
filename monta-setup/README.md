@@ -55,6 +55,7 @@ headset-como-escolher.html  conexão, driver e peso dos headsets (gerado por too
 teclado-como-escolher.html  layout, tipo e switch dos teclados (gerado por tools/gen-pages.js)
 mouse-como-escolher.html  sensor, DPI, peso e conexão dos mouses (gerado por tools/gen-pages.js)
 pc-para-streaming.html  builds e prioridades para jogar e transmitir (gerado por tools/gen-pages.js)
+cadeira-como-escolher.html  ergonomia, tipo e peso máximo das cadeiras (gerado por tools/gen-pages.js)
 guia-de-compra-pc.html  página de venda do e-book (PIX hoje; Hotmart via checkout.js)
 pc-usado.html  guia para comprar peças usadas sem prejuízo
 checkout.js  links de checkout dos produtos (vazio = só PIX na página de venda)
