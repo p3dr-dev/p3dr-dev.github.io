@@ -32,6 +32,7 @@
 - [PC para home office](https://p3dr-dev.github.io/monta-setup/pc-para-home-office.html): estabilidade, dois monitores e ergonomia.
 - [PC para programar](https://p3dr-dev.github.io/monta-setup/pc-para-programar.html): RAM e núcleos antes de GPU.
 - [PC para streaming](https://p3dr-dev.github.io/monta-setup/pc-para-streaming.html): encoder, upload e OBS.
+- [PC para TV 4K e sala](https://p3dr-dev.github.io/monta-setup/pc-para-tv-4k-e-sala.html): jogar no sofá e media center.
 - [PC para edição de vídeo](https://p3dr-dev.github.io/monta-setup/pc-para-edicao-de-video.html): 1080p a 4K, proxy e armazenamento.
 - [PC para fotografia e design](https://p3dr-dev.github.io/monta-setup/pc-para-fotografia-e-design.html): RAM, SSD e cor antes de GPU.
 - [PC para IA local](https://p3dr-dev.github.io/monta-setup/pc-para-ia.html): VRAM por tamanho de modelo e GPU.

@@ -55,6 +55,7 @@ headset-como-escolher.html  conexão, driver e peso dos headsets (gerado por too
 teclado-como-escolher.html  layout, tipo e switch dos teclados (gerado por tools/gen-pages.js)
 mouse-como-escolher.html  sensor, DPI, peso e conexão dos mouses (gerado por tools/gen-pages.js)
 pc-para-streaming.html  builds e prioridades para jogar e transmitir (gerado por tools/gen-pages.js)
+pc-para-tv-4k-e-sala.html  jogar no sofá e media center (gerado por tools/gen-pages.js)
 cadeira-como-escolher.html  ergonomia, tipo e peso máximo das cadeiras (gerado por tools/gen-pages.js)
 webcam-como-escolher.html  resolução, fps e conexão das webcams (gerado por tools/gen-pages.js)
 microfone-como-escolher.html  tipo, conexão e padrão polar dos microfones (gerado por tools/gen-pages.js)
