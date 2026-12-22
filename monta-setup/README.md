@@ -81,6 +81,7 @@ onde-comprar-pecas-de-pc.html  lojas verificadas e como comparar (gerado por too
 como-vender-pc-usado.html  preço de usado, anúncio honesto e segurança (gerado por tools/gen-pages.js)
 water-cooler-ou-air-cooler.html  TDP x preço de air e water coolers (gerado por tools/gen-pages.js)
 pc-para-emulacao.html  exigência por console e builds para emular (gerado por tools/gen-pages.js)
+pc-para-fotografia-e-design.html  RAM, SSD e cor para foto e design (gerado por tools/gen-pages.js)
 fonts.css    @font-face das fontes locais
 fonts/       woff2 (Inter, Space Grotesk - SIL OFL)
 ```

@@ -32,6 +32,7 @@
 - [PC para programar](https://p3dr-dev.github.io/monta-setup/pc-para-programar.html): RAM e núcleos antes de GPU.
 - [PC para streaming](https://p3dr-dev.github.io/monta-setup/pc-para-streaming.html): encoder, upload e OBS.
 - [PC para edição de vídeo](https://p3dr-dev.github.io/monta-setup/pc-para-edicao-de-video.html): 1080p a 4K, proxy e armazenamento.
+- [PC para fotografia e design](https://p3dr-dev.github.io/monta-setup/pc-para-fotografia-e-design.html): RAM, SSD e cor antes de GPU.
 - [PC para IA local](https://p3dr-dev.github.io/monta-setup/pc-para-ia.html): VRAM por tamanho de modelo e GPU.
 - [PC para design 3D](https://p3dr-dev.github.io/monta-setup/pc-para-design-3d.html): Blender, CAD e render: GPU, VRAM e RAM.
 - [PC para servidor/NAS](https://p3dr-dev.github.io/monta-setup/pc-para-servidor-nas.html): Xeon, ECC, discos e consumo 24h.
