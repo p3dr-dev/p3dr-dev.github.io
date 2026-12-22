@@ -9,7 +9,7 @@
 1. **Unidade - motor** (`tests/engine.test.js`): compatibilidade, pontuação, otimizador, estado no hash, parse de preço, upgrades.
 2. **Integridade dos dados**: ids únicos, campos obrigatórios, ofertas verificadas válidas, cada categoria com no mínimo 3 opções.
 3. **Interface (DOM)**: jsdom carrega `index.html` + scripts e simula cliques (selecionar, extras, facetas, otimizador).
-4. **End-to-end** (`e2e/browser.test.js`): Playwright abre a página real no Chromium, monta um PC, roda e aplica o otimizador, recarrega mantendo o build pelo endereço, adiciona o mesmo modelo de RAM como segundo módulo, valida o service worker offline e exige zero erros de console. Fica fora de `tests/` de propósito: o gate de cobertura não depende de navegador.
+4. **End-to-end** (`e2e/browser.test.js`): Playwright abre a página real no Chromium, monta um PC, roda e aplica o otimizador, recarrega mantendo o build pelo endereço, adiciona o mesmo modelo de RAM como segundo módulo, valida o service worker offline, carrega TODAS as páginas do sitemap no servidor local exigindo h1 e zero erros, e exige zero erros de console. Fica fora de `tests/` de propósito: o gate de cobertura não depende de navegador.
 5. **Falsificações**: fixtures de peças sintéticas no motor - nenhum teste depende de rede ou de loja real.
 6. **UX/UI e responsividade**: checagem visual em larguras de celular, tablet e desktop; foco, teclado e aria.
 7. **Teste como usuário**: roteiros de tarefas (montar um PC, trocar peça, achar erro de compatibilidade) executados na interface.

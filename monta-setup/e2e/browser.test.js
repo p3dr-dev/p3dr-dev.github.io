@@ -80,6 +80,38 @@ test("e2e: service worker deixa o site offline pelo link online", async () => {
   } finally { srv.kill(); }
 });
 
+test("e2e: todas as páginas do sitemap carregam sem erro", async () => {
+  const { spawn } = require("child_process");
+  const fs = require("fs");
+  const srv = spawn(process.execPath, [path.join(__dirname, "..", "tools", "serve.js")], { env: Object.assign({}, process.env, { PORT: "8798" }), stdio: "ignore" });
+  try {
+    let up = false;
+    for (let i = 0; i < 60 && !up; i++) {
+      try { const r = await fetch("http://127.0.0.1:8798/api/health"); up = r.ok; } catch (e) { await new Promise(function (res) { setTimeout(res, 100); }); }
+    }
+    assert.ok(up, "servidor local subiu");
+    const sitemap = fs.readFileSync(path.join(__dirname, "..", "sitemap.xml"), "utf8");
+    const pages = Array.from(sitemap.matchAll(/<loc>https:\/\/[^/]+\/monta-setup\/([^<]*)<\/loc>/g)).map(function (m) { return m[1] || "index.html"; });
+    assert.ok(pages.length > 40, "sitemap com páginas, achei " + pages.length);
+    const p = await browser.newPage();
+    const bad = [];
+    for (const f of pages) {
+      const errs = [];
+      const onConsole = function (m) { if (m.type() === "error") errs.push(m.text()); };
+      const onError = function (e) { errs.push(String(e)); };
+      p.on("console", onConsole);
+      p.on("pageerror", onError);
+      const resp = await p.goto("http://127.0.0.1:8798/" + f, { waitUntil: "load" });
+      await p.waitForTimeout(150);
+      const h1 = await p.locator("h1").count();
+      if (!resp.ok() || errs.length || !h1) bad.push({ f: f, status: resp.status(), errs: errs, h1: h1 });
+      p.off("console", onConsole);
+      p.off("pageerror", onError);
+    }
+    await p.close();
+    assert.deepStrictEqual(bad, []);
+  } finally { srv.kill(); }
+});
 test("e2e: sem erros de console", () => {
   assert.deepStrictEqual(errors, []);
 });
