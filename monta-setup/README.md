@@ -75,6 +75,7 @@ guia-de-compra-pc.html  página de venda do e-book (PIX hoje; Hotmart via checko
 pc-usado.html  guia para comprar peças usadas sem prejuízo
 checkout.js  links de checkout dos produtos (vazio = só PIX na página de venda)
 privacidade.html  política de privacidade (AdSense, localStorage, afiliados)
+sobre.html / contato.html  páginas de transparência e contato (geradas por tools/gen-pages.js)
 fonts.css    @font-face das fontes locais
 fonts/       woff2 (Inter, Space Grotesk - SIL OFL)
 ```

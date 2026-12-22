@@ -265,6 +265,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://p3dr-dev.github.io/monta-setup/sobre.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://p3dr-dev.github.io/monta-setup/contato.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://p3dr-dev.github.io/monta-setup/guias.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
