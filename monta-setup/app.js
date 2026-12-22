@@ -448,7 +448,7 @@
         '<label class="check-inline"><input type="checkbox" id="showIncompat"' + (state.showIncompatible ? " checked" : "") + '> mostrar incompatíveis</label>' +
         '<label class="check-inline"><input type="checkbox" id="onlyOffers"' + (state.onlyOffers ? " checked" : "") + '> só com oferta verificada</label>' +
         '<label class="max-price">até <input id="maxPrice" type="text" inputmode="decimal" placeholder="R$" value="' + (state.maxPrice[state.active] != null ? esc(nf.format(state.maxPrice[state.active])) : "") + '" aria-label="Preço máximo"></label>' +
-        (hasFilters() ? '<button type="button" class="btn btn-small" id="clearFilters">limpar filtros</button>' : "") +
+        '<button type="button" class="btn btn-small" id="clearFilters"' + (hasFilters() ? "" : " hidden") + '>limpar filtros</button>' +
       '</div>' + facetHTML;
     renderGrid();
   }
@@ -487,6 +487,8 @@
     return entries;
   }
   function renderGrid() {
+    var cf = $("#clearFilters");
+    if (cf) cf.hidden = !hasFilters();
     var entries = visibleEntries();
     /* busca global: mostra em quais outras categorias o termo aparece */
     var q = state.query.trim().toLowerCase();

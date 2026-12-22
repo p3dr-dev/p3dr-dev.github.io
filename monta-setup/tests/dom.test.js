@@ -113,12 +113,12 @@ test("catálogo: limpar filtros", function () {
   const cb = $("#onlyOffers");
   cb.checked = true;
   cb.dispatchEvent(new win.Event("change", { bubbles: true }));
-  assert.ok($("#clearFilters"), "botão aparece com filtro ativo");
+  assert.ok(!$("#clearFilters").hidden, "botão aparece com filtro ativo");
   click($("#clearFilters"));
   assert.strictEqual($("#searchInput").value, "");
   assert.strictEqual($("#maxPrice").value, "");
   assert.strictEqual($("#onlyOffers").checked, false);
-  assert.ok(!$("#clearFilters"), "botão some sem filtros");
+  assert.ok($("#clearFilters").hidden, "botão some sem filtros");
 });
 
 test("otimizador gera e aplica build", function () {
