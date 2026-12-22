@@ -907,3 +907,6 @@ button, input, select { font: inherit; color: inherit; }
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--accent); }
 .site-footer p { margin: 0; }
+
+/* o atributo hidden precisa vencer o display das classes (.btn, .comparebar...) */
+[hidden] { display: none !important; }
