@@ -448,10 +448,14 @@
         '<label class="check-inline"><input type="checkbox" id="showIncompat"' + (state.showIncompatible ? " checked" : "") + '> mostrar incompatíveis</label>' +
         '<label class="check-inline"><input type="checkbox" id="onlyOffers"' + (state.onlyOffers ? " checked" : "") + '> só com oferta verificada</label>' +
         '<label class="max-price">até <input id="maxPrice" type="text" inputmode="decimal" placeholder="R$" value="' + (state.maxPrice[state.active] != null ? esc(nf.format(state.maxPrice[state.active])) : "") + '" aria-label="Preço máximo"></label>' +
+        (hasFilters() ? '<button type="button" class="btn btn-small" id="clearFilters">limpar filtros</button>' : "") +
       '</div>' + facetHTML;
     renderGrid();
   }
   function sortMode() { return state.sort[state.active] || "valor"; }
+  function hasFilters() {
+    return !!state.query || Object.keys(state.facet || {}).length > 0 || Object.keys(state.maxPrice || {}).length > 0 || state.showIncompatible || state.onlyOffers;
+  }
   function matchHay(p) {
     return (p.name + " " + p.brand + " " + p.search + " " + Object.keys(p.specs).map(function (k) { return p.specs[k]; }).join(" ")).toLowerCase();
   }
@@ -1216,6 +1220,7 @@
     if (link) copyLink();
     if (ev.target.closest("#shareBuild")) shareBuild();
     if (ev.target.closest("#copyLinks")) copyText(linksText(), "Links copiados.");
+    if (ev.target.closest("#clearFilters")) { state.query = ""; state.facet = {}; state.maxPrice = {}; state.showIncompatible = false; state.onlyOffers = false; renderBoard(); }
     if (ev.target.closest("#printSummary")) window.print();
     var jsonBtn = ev.target.closest("#openJson");
     if (jsonBtn) openJson();

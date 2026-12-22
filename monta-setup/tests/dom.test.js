@@ -102,6 +102,25 @@ test("catálogo: filtro só com oferta verificada", function () {
   cb.dispatchEvent(new win.Event("change", { bubbles: true }));
 });
 
+test("catálogo: limpar filtros", function () {
+  click($('.rail-item[data-cat="ram"]'));
+  const si = $("#searchInput");
+  si.value = "ddr4";
+  si.dispatchEvent(new win.Event("input", { bubbles: true }));
+  const mx = $("#maxPrice");
+  mx.value = "100";
+  mx.dispatchEvent(new win.Event("input", { bubbles: true }));
+  const cb = $("#onlyOffers");
+  cb.checked = true;
+  cb.dispatchEvent(new win.Event("change", { bubbles: true }));
+  assert.ok($("#clearFilters"), "botão aparece com filtro ativo");
+  click($("#clearFilters"));
+  assert.strictEqual($("#searchInput").value, "");
+  assert.strictEqual($("#maxPrice").value, "");
+  assert.strictEqual($("#onlyOffers").checked, false);
+  assert.ok(!$("#clearFilters"), "botão some sem filtros");
+});
+
 test("otimizador gera e aplica build", function () {
   const clear = $("#clearBuild");
   if (clear) clear.click();
