@@ -37,6 +37,7 @@
 - [PC para design 3D](https://p3dr-dev.github.io/monta-setup/pc-para-design-3d.html): Blender, CAD e render: GPU, VRAM e RAM.
 - [PC para servidor/NAS](https://p3dr-dev.github.io/monta-setup/pc-para-servidor-nas.html): Xeon, ECC, discos e consumo 24h.
 - [PC para música](https://p3dr-dev.github.io/monta-setup/pc-para-musica.html): DAW, plugins e latência sem GPU.
+- [PC para trading](https://p3dr-dev.github.io/monta-setup/pc-para-trading.html): 2-3 monitores, CPU estável e vídeo integrado.
 - [Upgrade de PC antigo](https://p3dr-dev.github.io/monta-setup/upgrade-pc-antigo.html): o que trocar primeiro.
 - [PC lento](https://p3dr-dev.github.io/monta-setup/pc-lento-o-que-trocar.html): diagnóstico antes de gastar.
 
