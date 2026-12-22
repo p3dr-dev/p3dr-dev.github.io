@@ -1,0 +1,72 @@
+# Monta Setup
+
+> Montador de PC gratuito que compara só especificação e preço, sem marca. Catálogo de 1434 peças com checagem de compatibilidade, otimizador por orçamento e guias de compra em português.
+
+## Ferramenta
+- [Montador](https://p3dr-dev.github.io/monta-setup/): monte o PC peça por peça, otimize por orçamento, compare peças e veja a compatibilidade (socket, memória, gabinete, fonte, BIOS).
+
+## Guias
+
+### Montar e comprar o PC
+- [Guia de montagem por orçamento](https://p3dr-dev.github.io/monta-setup/guia-montagem.html): o que o otimizador escolhe de R$ 3.000 a R$ 12.000.
+- [Montagem de PC passo a passo](https://p3dr-dev.github.io/monta-setup/montagem-de-pc-passo-a-passo.html): ordem, primeiro boot e quando não dá imagem.
+- [Compatibilidade de peças](https://p3dr-dev.github.io/monta-setup/compatibilidade-de-pecas.html): as regras que o motor checa, com exemplos reais.
+- [PC gamer barato](https://p3dr-dev.github.io/monta-setup/pc-gamer-barato.html): o que cada orçamento compra em jogos.
+- [Quanto custa montar um PC](https://p3dr-dev.github.io/monta-setup/quanto-custa-montar-pc.html): piso técnico, faixas e custos esquecidos.
+- [Mapa do orçamento](https://p3dr-dev.github.io/monta-setup/mapa-de-orcamento.html): o que cada R$ 1.000 compra e onde o retorno cai.
+- [Glossário de peças](https://p3dr-dev.github.io/monta-setup/glossario-de-pecas.html): os termos que importam, com números do catálogo.
+- [Onde comprar peças](https://p3dr-dev.github.io/monta-setup/onde-comprar-pecas-de-pc.html): lojas verificadas e como comparar.
+- [Melhores peças custo-benefício](https://p3dr-dev.github.io/monta-setup/melhores-pecas.html): ranking por categoria com avisos.
+- [Checklist de compra](https://p3dr-dev.github.io/monta-setup/checklist-de-compra.html): folha para imprimir e levar na loja.
+- [Primeiro PC](https://p3dr-dev.github.io/monta-setup/primeiro-pc-como-comecar.html): a trilha do zero até o primeiro boot.
+- [Perguntas frequentes](https://p3dr-dev.github.io/monta-setup/perguntas-frequentes.html): as dúvidas mais comuns, respondidas curto.
+- [PC pronto ou montado](https://p3dr-dev.github.io/monta-setup/pc-pronto-ou-montado.html): quando o pronto vale e como comparar a ficha.
+- [Notebook ou desktop?](https://p3dr-dev.github.io/monta-setup/notebook-ou-desktop.html): a decisão e a conta do desktop.
+- [Comprar peças usadas](https://p3dr-dev.github.io/monta-setup/pc-usado.html): o que testar antes de pagar.
+- [Vender PC e peças usadas](https://p3dr-dev.github.io/monta-setup/como-vender-pc-usado.html): preço, prova e segurança.
+
+### Por uso
+- [PC para estudo e trabalho](https://p3dr-dev.github.io/monta-setup/pc-para-estudo-e-trabalho.html): o que importa para aula e escritório.
+- [PC para home office](https://p3dr-dev.github.io/monta-setup/pc-para-home-office.html): estabilidade, dois monitores e ergonomia.
+- [PC para programar](https://p3dr-dev.github.io/monta-setup/pc-para-programar.html): RAM e núcleos antes de GPU.
+- [PC para streaming](https://p3dr-dev.github.io/monta-setup/pc-para-streaming.html): encoder, upload e OBS.
+- [PC para edição de vídeo](https://p3dr-dev.github.io/monta-setup/pc-para-edicao-de-video.html): 1080p a 4K, proxy e armazenamento.
+- [PC para IA local](https://p3dr-dev.github.io/monta-setup/pc-para-ia.html): VRAM por tamanho de modelo e GPU.
+- [PC para design 3D](https://p3dr-dev.github.io/monta-setup/pc-para-design-3d.html): Blender, CAD e render: GPU, VRAM e RAM.
+- [PC para servidor/NAS](https://p3dr-dev.github.io/monta-setup/pc-para-servidor-nas.html): Xeon, ECC, discos e consumo 24h.
+- [PC para música](https://p3dr-dev.github.io/monta-setup/pc-para-musica.html): DAW, plugins e latência sem GPU.
+- [Upgrade de PC antigo](https://p3dr-dev.github.io/monta-setup/upgrade-pc-antigo.html): o que trocar primeiro.
+- [PC lento](https://p3dr-dev.github.io/monta-setup/pc-lento-o-que-trocar.html): diagnóstico antes de gastar.
+
+### Peças
+- [Processador](https://p3dr-dev.github.io/monta-setup/processador-como-escolher.html): socket, núcleos e custo-benefício.
+- [Placa-mãe](https://p3dr-dev.github.io/monta-setup/placa-mae-como-escolher.html): socket, chipset, formato e VRM.
+- [Placa de vídeo](https://p3dr-dev.github.io/monta-setup/placa-de-video-como-escolher.html): chip, VRAM e preço.
+- [VRAM para 1080p e 1440p](https://p3dr-dev.github.io/monta-setup/placa-de-video-vram-para-1080p-1440p.html): quanto de memória por resolução.
+- [Memória RAM](https://p3dr-dev.github.io/monta-setup/memoria-ram-quanto-preciso.html): quanto precisa e preço por GB.
+- [SSD e disco](https://p3dr-dev.github.io/monta-setup/ssd-como-escolher.html): NVMe x SATA x HDD e preço por GB.
+- [Fonte (watts)](https://p3dr-dev.github.io/monta-setup/fonte-para-pc-quantos-watts.html): consumo estimado x potência.
+- [Gabinete e cooler](https://p3dr-dev.github.io/monta-setup/gabinete-e-cooler-como-escolher.html): formato, dimensões e TDP.
+- [Water cooler x air cooler](https://p3dr-dev.github.io/monta-setup/water-cooler-ou-air-cooler.html): TDP, preço e quando cada um faz sentido.
+- [Monitor](https://p3dr-dev.github.io/monta-setup/monitor-como-escolher.html): resolução, Hz, painel e tamanho.
+
+### Periféricos e máquina
+- [Periféricos](https://p3dr-dev.github.io/monta-setup/perifericos-como-escolher.html): o panorama antes de comprar.
+- [Teclado](https://p3dr-dev.github.io/monta-setup/teclado-como-escolher.html): ABNT2, mecanico x membrana e switch.
+- [Mouse](https://p3dr-dev.github.io/monta-setup/mouse-como-escolher.html): sensor, peso e conexão.
+- [Headset](https://p3dr-dev.github.io/monta-setup/headset-como-escolher.html): conexão, driver e conforto.
+- [Webcam](https://p3dr-dev.github.io/monta-setup/webcam-como-escolher.html): resolução, fps e conexão.
+- [Microfone](https://p3dr-dev.github.io/monta-setup/microfone-como-escolher.html): USB x XLR e padrão polar.
+- [Mousepad](https://p3dr-dev.github.io/monta-setup/mousepad-como-escolher.html): tamanho e espessura.
+- [Caixa de som](https://p3dr-dev.github.io/monta-setup/caixa-de-som-como-escolher.html): 2.0 x 2.1 e potência.
+- [Cadeira](https://p3dr-dev.github.io/monta-setup/cadeira-como-escolher.html): ergonomia e peso máximo.
+
+### Produto e site
+- [Guia de Compra de PC 2026 (e-book)](https://p3dr-dev.github.io/monta-setup/guia-de-compra-pc.html): o guia completo em PDF, com amostra grátis.
+- [Sobre o Monta Setup](https://p3dr-dev.github.io/monta-setup/sobre.html): o que é, como os dados são tratados e quem faz.
+- [Contato](https://p3dr-dev.github.io/monta-setup/contato.html): correção, bug, sugestão, privacidade ou compra.
+
+## Notas
+- Preços são referências datadas do catálogo; o site nunca inventa preço (usa n/d quando não é público).
+- Índices de desempenho são estimativas relativas a partir de benchmarks públicos, não medições do site.
+- Marca e condição (novo/usado) não entram na conta de valor do montador.
