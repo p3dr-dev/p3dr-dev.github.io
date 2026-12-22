@@ -40,6 +40,23 @@
     .guide-list li { margin: 5px 0; }
     .glossary dt { color: var(--text); font-weight: 600; margin-top: 12px; }
     .glossary dd { margin: 2px 0 0; }
+    .check { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .check th, .check td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
+    .check td.blank { border-bottom: 1px solid var(--dim); min-width: 110px; }
+    .check td.box { width: 24px; text-align: center; }
+    .check td.box:before { content: "\2610"; color: var(--muted); }
+    ul.checks { list-style: none; padding-left: 0; }
+    ul.checks li:before { content: "\2610 "; color: var(--accent); }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .bg-glow, .site-footer { display: none !important; }
+      .guide { max-width: none; padding: 0; }
+      .guide p, .guide li, .guide td, .guide th { color: #000 !important; }
+      .guide a { color: #000 !important; text-decoration: none; }
+      .guide h2 { border-top: 1px solid #000; page-break-after: avoid; }
+      .check td.blank { border-bottom: 1px solid #000 !important; }
+      .note { border: 1px solid #000 !important; background: #fff !important; }
+    }
     .preset-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; }
     .preset { border: 1px solid var(--accent-line); border-radius: 12px; padding: 14px 16px; background: var(--panel, rgba(255,255,255,0.03)); }
     .preset h3 { margin: 0 0 6px; font-size: 15px; }

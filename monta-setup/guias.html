@@ -40,6 +40,23 @@
     .guide-list li { margin: 5px 0; }
     .glossary dt { color: var(--text); font-weight: 600; margin-top: 12px; }
     .glossary dd { margin: 2px 0 0; }
+    .check { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .check th, .check td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
+    .check td.blank { border-bottom: 1px solid var(--dim); min-width: 110px; }
+    .check td.box { width: 24px; text-align: center; }
+    .check td.box:before { content: "\2610"; color: var(--muted); }
+    ul.checks { list-style: none; padding-left: 0; }
+    ul.checks li:before { content: "\2610 "; color: var(--accent); }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .bg-glow, .site-footer { display: none !important; }
+      .guide { max-width: none; padding: 0; }
+      .guide p, .guide li, .guide td, .guide th { color: #000 !important; }
+      .guide a { color: #000 !important; text-decoration: none; }
+      .guide h2 { border-top: 1px solid #000; page-break-after: avoid; }
+      .check td.blank { border-bottom: 1px solid #000 !important; }
+      .note { border: 1px solid #000 !important; background: #fff !important; }
+    }
     .preset-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; }
     .preset { border: 1px solid var(--accent-line); border-radius: 12px; padding: 14px 16px; background: var(--panel, rgba(255,255,255,0.03)); }
     .preset h3 { margin: 0 0 6px; font-size: 15px; }
@@ -102,6 +119,7 @@
       <li><a href="mapa-de-orcamento.html">Mapa do orçamento</a> - o que cada R$ 1.000 compra e onde o retorno cai</li>
       <li><a href="glossario-de-pecas.html">Glossário de peças</a> - os termos que importam, com números do catálogo</li>
       <li><a href="melhores-pecas.html">Melhores peças custo-benefício</a> - ranking por categoria com avisos</li>
+      <li><a href="checklist-de-compra.html">Checklist de compra</a> - folha para imprimir e levar na loja</li>
       <li><a href="pc-pronto-ou-montado.html">PC pronto ou montado</a> - quando o pronto vale e como comparar a ficha</li>
       <li><a href="notebook-ou-desktop.html">Notebook ou desktop?</a> - a decisão e a conta do desktop</li>
       <li><a href="pc-usado.html">Comprar peças usadas</a> - o que testar antes de pagar</li>
