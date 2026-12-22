@@ -78,6 +78,7 @@ privacidade.html  política de privacidade (AdSense, localStorage, afiliados)
 sobre.html / contato.html  páginas de transparência e contato (geradas por tools/gen-pages.js)
 perguntas-frequentes.html  FAQ geral com dados do catálogo (gerado por tools/gen-pages.js)
 onde-comprar-pecas-de-pc.html  lojas verificadas e como comparar (gerado por tools/gen-pages.js)
+como-vender-pc-usado.html  preço de usado, anúncio honesto e segurança (gerado por tools/gen-pages.js)
 fonts.css    @font-face das fontes locais
 fonts/       woff2 (Inter, Space Grotesk - SIL OFL)
 ```
