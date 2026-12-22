@@ -59,7 +59,7 @@
   var LS_KEY = "monta-setup-v1";
   var state = {
     sel: {}, prices: {}, extras: [], owned: [], locked: {}, optCats: null, sort: {}, facet: {}, maxPrice: {},
-    active: "cpu", query: "", showIncompatible: false, compare: [], live: {}
+    active: "cpu", query: "", showIncompatible: false, onlyOffers: false, compare: [], live: {}
   };
   try {
     var raw = localStorage.getItem(LS_KEY);
@@ -446,6 +446,7 @@
           '<option value="perf"' + (sortMode() === "perf" ? " selected" : "") + '>desempenho</option>' +
         '</select></div>' +
         '<label class="check-inline"><input type="checkbox" id="showIncompat"' + (state.showIncompatible ? " checked" : "") + '> mostrar incompatíveis</label>' +
+        '<label class="check-inline"><input type="checkbox" id="onlyOffers"' + (state.onlyOffers ? " checked" : "") + '> só com oferta verificada</label>' +
         '<label class="max-price">até <input id="maxPrice" type="text" inputmode="decimal" placeholder="R$" value="' + (state.maxPrice[state.active] != null ? esc(nf.format(state.maxPrice[state.active])) : "") + '" aria-label="Preço máximo"></label>' +
       '</div>' + facetHTML;
     renderGrid();
@@ -465,6 +466,7 @@
     if (cap != null) arr = arr.filter(function (p) { var pr = effectivePrice(p); return pr != null && pr <= cap; });
     var entries = arr.map(function (p) { return { part: p, incompat: incompatFor(p) }; });
     if (!state.showIncompatible) entries = entries.filter(function (e) { return !e.incompat; });
+    if (state.onlyOffers) entries = entries.filter(function (e) { return e.part.offers && e.part.offers.length; });
     var mode = sortMode();
     entries.sort(function (a, b) {
       var pa = effectivePrice(a.part), pb = effectivePrice(b.part);
@@ -494,9 +496,11 @@
       if (chips) hint = '<div class="search-hint"><span>também em</span>' + chips + '</div>';
     }
     if (!entries.length) {
-      grid.innerHTML = hint + '<div class="empty">' + (state.showIncompatible
-        ? 'Nada encontrado para esse filtro.'
-        : 'Nenhuma peça compatível com o resto do setup. <strong>Marque “mostrar incompatíveis” para ver todas.</strong>') + '</div>';
+      grid.innerHTML = hint + '<div class="empty">' + (state.onlyOffers
+        ? 'Nenhuma peça com oferta verificada para esse filtro. Desmarque "só com oferta verificada" para ver todas.'
+        : state.showIncompatible
+          ? 'Nada encontrado para esse filtro.'
+          : 'Nenhuma peça compatível com o resto do setup. <strong>Marque "mostrar incompatíveis" para ver todas.</strong>') + '</div>';
       return;
     }
     var frontier = paretoSet(PARTS.filter(function (p) { return p.cat === state.active; }));
@@ -1177,6 +1181,7 @@
     var el = ev.target;
     if (el.id === "sortSelect") { state.sort[state.active] = el.value; renderGrid(); }
     else if (el.id === "showIncompat") { state.showIncompatible = el.checked; renderGrid(); }
+    else if (el.id === "onlyOffers") { state.onlyOffers = el.checked; renderGrid(); }
     else if (el.id === "catalogUnpriced") { renderCatalogList(); }
   });
 

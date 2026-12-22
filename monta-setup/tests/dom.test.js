@@ -84,6 +84,24 @@ test("faceta e busca filtram o catálogo", function () {
   input.dispatchEvent(new win.Event("input", { bubbles: true }));
 });
 
+test("catálogo: filtro só com oferta verificada", function () {
+  click($('.rail-item[data-cat="gpu"]'));
+  const cb = $("#onlyOffers");
+  assert.ok(cb, "checkbox de ofertas no catálogo");
+  cb.checked = true;
+  cb.dispatchEvent(new win.Event("change", { bubbles: true }));
+  assert.ok($$("#cardGrid .card").length > 0, "sobram GPUs com oferta");
+  $$("#cardGrid .store-link").forEach(function (a) { assert.doesNotMatch(a.textContent, /busca/); });
+  const si = $("#searchInput");
+  si.value = "zzzzz";
+  si.dispatchEvent(new win.Event("input", { bubbles: true }));
+  assert.match($("#cardGrid").textContent, /só com oferta verificada/i);
+  si.value = "";
+  si.dispatchEvent(new win.Event("input", { bubbles: true }));
+  cb.checked = false;
+  cb.dispatchEvent(new win.Event("change", { bubbles: true }));
+});
+
 test("otimizador gera e aplica build", function () {
   const clear = $("#clearBuild");
   if (clear) clear.click();
