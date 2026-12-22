@@ -47,6 +47,9 @@
     .sample { font-size: 14px; }
     .sample li { margin: 3px 0; }
     .guarantee { display: flex; gap: 10px; align-items: baseline; }
+    .buy-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: rgba(8, 9, 12, 0.94); border-top: 1px solid var(--line); backdrop-filter: blur(8px); font-size: 13px; }
+    .buy-bar strong { color: var(--text); }
+    @media (max-width: 720px) { .buy-bar { display: flex; } body { padding-bottom: 58px; } }
     .guarantee strong { color: var(--text); }
   </style>
   <script type="application/ld+json">
@@ -211,6 +214,11 @@
     </nav>
     <p>Monta Setup - especificação real, preço real. Feito por Pedro Simões.</p>
   </footer>
+
+  <div class="buy-bar">
+    <span><strong>R$ 14,90</strong> · Guia de Compra de PC 2026</span>
+    <a class="btn btn-primary btn-small" href="#comprar">Comprar</a>
+  </div>
 
   <script src="checkout.js"></script>
   <script>

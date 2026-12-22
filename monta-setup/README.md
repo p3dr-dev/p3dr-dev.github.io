@@ -66,6 +66,7 @@ pc-para-design-3d.html  builds e prioridades para modelagem e render 3D (gerado 
 checklist-de-compra.html  folha de compra imprimível com referências de preço (gerado por tools/gen-pages.js)
 primeiro-pc-como-comecar.html  trilha do primeiro PC com builds e links (gerado por tools/gen-pages.js)
 pc-para-musica.html  builds e prioridades para produção musical (gerado por tools/gen-pages.js)
+pc-para-home-office.html  PC e estação de home office (gerado por tools/gen-pages.js)
 pc-lento-o-que-trocar.html  diagnóstico de PC lento e ordem de troca de peças (gerado por tools/gen-pages.js)
 compatibilidade-de-pecas.html  hub das regras do motor com exemplos reais (gerado por tools/gen-pages.js)
 notebook-ou-desktop.html  decisão notebook x desktop com a conta do desktop (gerado por tools/gen-pages.js)
