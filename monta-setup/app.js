@@ -638,6 +638,7 @@
         '<button type="button" class="btn" id="livePrices">' + icon("search") + ' Preços ao vivo</button>' +
         '<button type="button" class="btn" id="copySummary">' + icon("copy") + ' Copiar resumo</button>' +
         '<button type="button" class="btn" id="copyLink">' + icon("link") + ' Copiar link do build</button>' +
+        '<button type="button" class="btn" id="shareBuild">' + icon("link") + ' Compartilhar</button>' +
         '<button type="button" class="btn" id="openJson">' + icon("json") + ' Build em JSON</button>' +
         '<button type="button" class="btn" id="copyLinks">' + icon("link") + ' Copiar links das peças</button>' +
         '<button type="button" class="btn" id="printSummary">' + icon("printer") + ' Imprimir resumo</button>' +
@@ -933,6 +934,16 @@
     return lines.join("\n");
   }
   function copyLink() { save(); copyText(location.href, "Link do build copiado."); }
+  /* compartilhar: usa o menu do sistema quando existe; senão abre o WhatsApp */
+  function shareBuild() {
+    save();
+    var url = location.href;
+    if (navigator.share) {
+      navigator.share({ title: "Meu build no Monta Setup", url: url }).catch(function () {});
+      return;
+    }
+    window.open("https://wa.me/?text=" + encodeURIComponent("Meu build no Monta Setup: " + url), "_blank", "noopener");
+  }
 
   /* Build em JSON: backup portátil (peças, extras e preços). */
   function buildJSON() {
@@ -1198,6 +1209,7 @@
     if (copy) copySummary();
     var link = ev.target.closest("#copyLink");
     if (link) copyLink();
+    if (ev.target.closest("#shareBuild")) shareBuild();
     if (ev.target.closest("#copyLinks")) copyText(linksText(), "Links copiados.");
     if (ev.target.closest("#printSummary")) window.print();
     var jsonBtn = ev.target.closest("#openJson");

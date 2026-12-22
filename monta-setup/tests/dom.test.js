@@ -310,6 +310,15 @@ test("copiar resumo, link, links e imprimir", function () {
   click($("#copyLink"));
   click($("#copyLinks"));
   click($("#printSummary"));
+  let opened = null;
+  win.open = function (u) { opened = u; return null; };
+  click($("#shareBuild"));
+  assert.match(String(opened), /wa\.me/);
+  let shared = null;
+  Object.defineProperty(win.navigator, "share", { value: function (o) { shared = o; return Promise.resolve(); }, configurable: true });
+  click($("#shareBuild"));
+  assert.ok(shared && /Monta Setup/.test(shared.title), "share do sistema chamado");
+  Object.defineProperty(win.navigator, "share", { value: undefined, configurable: true });
   const clip = win.navigator.clipboard;
   Object.defineProperty(win.navigator, "clipboard", { value: undefined, configurable: true });
   click($("#copySummary"));
