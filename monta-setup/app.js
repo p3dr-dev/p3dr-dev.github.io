@@ -805,7 +805,7 @@
     $("#optimizerBody").innerHTML =
       '<div class="field"><label for="optBudget">Orçamento total (R$)</label><input id="optBudget" class="input" inputmode="decimal" value="' + nf.format(suggestion) + '"></div>' +
       '<div class="field"><label>Categorias do orçamento</label><div class="opt-cats" id="optCats">' + optCatsHTML() + '</div>' +
-        '<div class="opt-cats-links"><button type="button" data-optcat="__all">todas</button><button type="button" data-optcat="__build">só as do build</button></div></div>' +
+        '<div class="opt-cats-links"><button type="button" data-optcat="__all">todas</button><button type="button" data-optcat="__build">só as do build</button><button type="button" data-optcat="__game">perfil gamer</button><button type="button" data-optcat="__work">perfil trabalho</button></div></div>' +
       '<label class="check-inline"><input type="checkbox" id="optFromBuild"' + (Object.keys(b).length ? "" : " disabled") + '> travar as peças do build atual</label>' +
       '<button type="button" class="btn btn-primary" id="runOptimizer">Gerar build</button>' +
       '<button type="button" class="btn" id="runMinBuild">Ver o menor build compatível</button>' +
@@ -1246,6 +1246,8 @@
       var cid = catBtn.getAttribute("data-optcat");
       if (cid === "__all") state.optCats = CATS.filter(function (c) { return pricedPart(c.id); }).map(function (c) { return c.id; });
       else if (cid === "__build") state.optCats = defaultOptCats();
+      else if (cid === "__game") state.optCats = ["cpu", "mb", "ram", "gpu", "storage", "psu", "case", "cooler"].filter(pricedPart);
+      else if (cid === "__work") state.optCats = ["cpu", "mb", "ram", "storage", "psu", "case", "cooler"].filter(pricedPart);
       else {
         var oi = state.optCats.indexOf(cid);
         if (oi >= 0) state.optCats.splice(oi, 1); else state.optCats.push(cid);

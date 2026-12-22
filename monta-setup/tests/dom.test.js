@@ -342,6 +342,10 @@ test("otimizador: alternar categorias do orçamento", function () {
   if (chip) click(chip);
   click($('[data-optcat="__all"]'));
   click($('[data-optcat="__build"]'));
+  click($('[data-optcat="__game"]'));
+  assert.ok($('#optCats .facet.on[data-optcat="gpu"]'), "perfil gamer inclui GPU");
+  click($('[data-optcat="__work"]'));
+  assert.ok(!$('#optCats .facet.on[data-optcat="gpu"]'), "perfil trabalho sem GPU");
   click($("#closeOptimizer"));
 });
 
