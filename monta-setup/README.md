@@ -104,7 +104,7 @@ O casamento é o mesmo da rotina manual: marca no título, todos os tokens do mo
 
 ## Páginas de conteúdo (SEO)
 
-guias.html é o hub com todos os guias (o rodapé do site aponta para ele). O gerador confere que nenhuma página HTML fica fora do hub.
+guias.html é o hub com todos os guias (o rodapé do site aponta para ele). O gerador confere que nenhuma página HTML fica fora do hub e adiciona um bloco "Continue lendo" (4 links da mesma categoria) ao fim de cada página.
 
 As páginas estáticas fora do montador são geradas a partir do catálogo e commitadas junto:
 
