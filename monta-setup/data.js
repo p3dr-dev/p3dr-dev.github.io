@@ -1316,8 +1316,8 @@ window.DATA = {
     { id: "psu-rm850x", cat: "psu", brand: "Corsair", name: "RM850x 850 W", search: "Corsair RM850x", price: 899.99,
       specs: { watts: 850, efficiency: "80+ Gold", modular: "Total", atx3: false } },
     /* ---------------- Gabinete ---------------- */
-    { id: "case-cm-cmp320l", cat: "case", brand: "Cooler Master", name: "CMP 320L", search: "Cooler Master CMP 320L", price: 507.01,
-      offers: [{ store: "KaBuM!", url: "https://www.kabum.com.br/produto/446970/gabinete-cooler-master-cmp-320l-lateral-de-vidro-preto-cp320-kgnn-s03", price: 507.01, checked: "2026-12-21", stock: true }],
+    { id: "case-cm-cmp320l", cat: "case", brand: "Cooler Master", name: "CMP 320L", search: "Cooler Master CMP 320L", price: 502.43,
+      offers: [{ store: "KaBuM!", url: "https://www.kabum.com.br/produto/446970/gabinete-cooler-master-cmp-320l-lateral-de-vidro-preto-cp320-kgnn-s03", price: 502.43, checked: "2026-12-22", stock: true }],
       specs: { forms: "ATX, mATX, ITX", maxGpu: null, maxCooler: null } },
     { id: "case-cm-elite302", cat: "case", brand: "Cooler Master", name: "Elite 302", search: "Cooler Master Elite 302", price: 439,
       offers: [{ store: "KaBuM!", url: "https://www.kabum.com.br/produto/995088/gabinete-cooler-master-elite-302-micro-atx-lateral-em-vidro-temperado-preto-e302-kgnn-s00", price: 439, checked: "2026-12-21", stock: true }],
@@ -1637,8 +1637,8 @@ window.DATA = {
     { id: "cooler-nhd15", cat: "cooler", brand: "Noctua", name: "NH-D15", search: "Noctua NH-D15", price: 1117.64,
       offers: [{ store: "Pichau", url: "https://www.pichau.com.br/cooler-para-processador-noctua-nh-d15-chromax-140mm-preta-nh-d15-ch-bk", price: 1117.64, checked: "2026-12-20", stock: true }],
       specs: { kind: "Air", height: 165, tdpRated: 250, sockets: "AM4, AM5, LGA1700" } },
-    { id: "cooler-ak620", cat: "cooler", brand: "DeepCool", name: "AK620", search: "DeepCool AK620", price: 588.12,
-      offers: [{ store: "KaBuM!", url: "https://www.kabum.com.br/produto/1070327/air-cooler-120mm-deepcool-ak620-g2-dual-tower-black-wood-r-ak620g2-bknnmn-gjd", price: 588.12, checked: "2026-12-21", stock: true }],
+    { id: "cooler-ak620", cat: "cooler", brand: "DeepCool", name: "AK620", search: "DeepCool AK620", price: 607.2,
+      offers: [{ store: "KaBuM!", url: "https://www.kabum.com.br/produto/1070327/air-cooler-120mm-deepcool-ak620-g2-dual-tower-black-wood-r-ak620g2-bknnmn-gjd", price: 607.2, checked: "2026-12-22", stock: true }],
       specs: { kind: "Air", height: 160, tdpRated: 260, sockets: "AM4, AM5, LGA1700" } },
 
     { id: "cooler-gammaxx400", cat: "cooler", brand: "DeepCool", name: "Gammaxx 400", search: "DeepCool Gammaxx 400", price: 155,
