@@ -14,7 +14,8 @@
 6. **UX/UI e responsividade**: checagem visual em larguras de celular, tablet e desktop; foco, teclado e aria.
 7. **Teste como usuário**: roteiros de tarefas (montar um PC, trocar peça, achar erro de compatibilidade) executados na interface.
 8. **Padrão operacional**: antes de qualquer entrega, `npm run check` (sintaxe + suíte).
-9. **Ferramenta de ofertas** (`tests/price-sync.test.js`): parse do KaBuM (busca e produto) com HTML de fixture, casamento estrito (marca, modelo, variantes, dimensões, DDR, capacidade) e escrita de ofertas em `data.js` - sem rede.
+9. **Qualidade das páginas** (`tests/pages.test.js`): roda sobre o HTML publicado - exige uma h1, lang pt-BR, canonical, título de 15 a 60 caracteres sem repetição, descrição de 40 a 160, nenhum artefato de template (`${}`, undefined, NaN, [object Object]) e o hub `guias.html` linkando todas as páginas indexáveis.
+10. **Ferramenta de ofertas** (`tests/price-sync.test.js`): parse do KaBuM (busca e produto) com HTML de fixture, casamento estrito (marca, modelo, variantes, dimensões, DDR, capacidade) e escrita de ofertas em `data.js` - sem rede.
 
 ## Cobertura
 - `npm run coverage` mede com o runner do Node (`--experimental-test-coverage`).
