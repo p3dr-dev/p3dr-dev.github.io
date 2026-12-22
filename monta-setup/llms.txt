@@ -36,6 +36,7 @@
 - [PC para fotografia e design](https://p3dr-dev.github.io/monta-setup/pc-para-fotografia-e-design.html): RAM, SSD e cor antes de GPU.
 - [PC para IA local](https://p3dr-dev.github.io/monta-setup/pc-para-ia.html): VRAM por tamanho de modelo e GPU.
 - [PC para design 3D](https://p3dr-dev.github.io/monta-setup/pc-para-design-3d.html): Blender, CAD e render: GPU, VRAM e RAM.
+- [PC para CAD e engenharia](https://p3dr-dev.github.io/monta-setup/pc-para-cad-e-engenharia.html): CPU por núcleo, RAM e GPU certificada.
 - [PC para servidor/NAS](https://p3dr-dev.github.io/monta-setup/pc-para-servidor-nas.html): Xeon, ECC, discos e consumo 24h.
 - [PC para música](https://p3dr-dev.github.io/monta-setup/pc-para-musica.html): DAW, plugins e latência sem GPU.
 - [PC para trading](https://p3dr-dev.github.io/monta-setup/pc-para-trading.html): 2-3 monitores, CPU estável e vídeo integrado.
@@ -67,6 +68,7 @@
 
 ### Produto e site
 - [Guia de Compra de PC 2026 (e-book)](https://p3dr-dev.github.io/monta-setup/guia-de-compra-pc.html): o guia completo em PDF, com amostra grátis.
+- [Como usar o Monta Setup](https://p3dr-dev.github.io/monta-setup/como-usar-o-monta-setup.html): otimizador, comparador, slots, JSON e atalhos.
 - [Sobre o Monta Setup](https://p3dr-dev.github.io/monta-setup/sobre.html): o que é, como os dados são tratados e quem faz.
 - [Contato](https://p3dr-dev.github.io/monta-setup/contato.html): correção, bug, sugestão, privacidade ou compra.
 
