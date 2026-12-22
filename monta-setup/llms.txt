@@ -28,6 +28,7 @@
 
 ### Por uso
 - [PC para estudo e trabalho](https://p3dr-dev.github.io/monta-setup/pc-para-estudo-e-trabalho.html): o que importa para aula e escritório.
+- [PC para criança e família](https://p3dr-dev.github.io/monta-setup/pc-para-criancas-e-familia.html): primeiro PC, controle parental e ergonomia.
 - [PC para home office](https://p3dr-dev.github.io/monta-setup/pc-para-home-office.html): estabilidade, dois monitores e ergonomia.
 - [PC para programar](https://p3dr-dev.github.io/monta-setup/pc-para-programar.html): RAM e núcleos antes de GPU.
 - [PC para streaming](https://p3dr-dev.github.io/monta-setup/pc-para-streaming.html): encoder, upload e OBS.
