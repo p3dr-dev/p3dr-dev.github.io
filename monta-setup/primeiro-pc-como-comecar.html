@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primeiro PC: por onde começar (passo a passo) - Monta Setup</title>
+  <meta name="description" content="Como comprar o primeiro PC: as 3 decisões iniciais, quanto custa entrar, o que não economizar, a trilha completa (orçamento, compatibilidade, peças, onde comprar, montagem) e builds reais do catálogo do Monta Setup.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#08090c">
+  <meta property="og:title" content="Primeiro PC: por onde começar (passo a passo) - Monta Setup">
+  <meta property="og:description" content="Como comprar o primeiro PC: as 3 decisões iniciais, quanto custa entrar, o que não economizar, a trilha completa (orçamento, compatibilidade, peças, onde comprar, montagem) e builds reais do catálogo do Monta Setup.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://p3dr-dev.github.io/monta-setup/primeiro-pc-como-comecar.html">
+  <meta property="og:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Monta Setup">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Primeiro PC: por onde começar (passo a passo) - Monta Setup">
+  <meta name="twitter:description" content="Como comprar o primeiro PC: as 3 decisões iniciais, quanto custa entrar, o que não economizar, a trilha completa (orçamento, compatibilidade, peças, onde comprar, montagem) e builds reais do catálogo do Monta Setup.">
+  <meta name="twitter:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <link rel="canonical" href="https://p3dr-dev.github.io/monta-setup/primeiro-pc-como-comecar.html">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 40px 20px 20px; line-height: 1.7; }
+    .guide h1 { font-size: 32px; margin-bottom: 8px; }
+    .guide h2 { font-size: 20px; margin-top: 34px; }
+    .guide h3 { font-size: 16px; margin-top: 22px; }
+    .guide p, .guide li { color: var(--muted); }
+    .guide a { color: var(--accent); }
+    .guide .lead { color: var(--text); font-size: 17px; }
+    .guide .note { border-left: 3px solid var(--accent-line); padding: 8px 14px; background: var(--panel); border-radius: 0 10px 10px 0; }
+    .guide table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+    .guide th, .guide td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    .guide th { color: var(--text); }
+    .guide td { color: var(--muted); }
+    .guide .bad { color: #e08a7d; }
+    .guide .warn { color: #e8d18f; }
+    .guide-list { padding-left: 20px; }
+    .guide-list li { margin: 5px 0; }
+    .glossary dt { color: var(--text); font-weight: 600; margin-top: 12px; }
+    .glossary dd { margin: 2px 0 0; }
+    .check { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .check th, .check td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
+    .check td.blank { border-bottom: 1px solid var(--dim); min-width: 110px; }
+    .check td.box { width: 24px; text-align: center; }
+    .check td.box:before { content: "\2610"; color: var(--muted); }
+    ul.checks { list-style: none; padding-left: 0; }
+    ul.checks li:before { content: "\2610 "; color: var(--accent); }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .bg-glow, .site-footer { display: none !important; }
+      .guide { max-width: none; padding: 0; }
+      .guide p, .guide li, .guide td, .guide th { color: #000 !important; }
+      .guide a { color: #000 !important; text-decoration: none; }
+      .guide h2 { border-top: 1px solid #000; page-break-after: avoid; }
+      .check td.blank { border-bottom: 1px solid #000 !important; }
+      .note { border: 1px solid #000 !important; background: #fff !important; }
+    }
+    .preset-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; }
+    .preset { border: 1px solid var(--accent-line); border-radius: 12px; padding: 14px 16px; background: var(--panel, rgba(255,255,255,0.03)); }
+    .preset h3 { margin: 0 0 6px; font-size: 15px; }
+    .preset-parts { margin: 0; color: var(--text); font-size: 13px; }
+    .preset-rest { margin: 2px 0 0; color: var(--dim); font-size: 12px; }
+    .preset-total { margin: 8px 0 0; font-size: 13px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Primeiro PC: por onde começar",
+  "description": "Como comprar o primeiro PC: as 3 decisões iniciais, quanto custa entrar, o que não economizar, a trilha completa (orçamento, compatibilidade, peças, onde comprar, montagem) e builds reais do catálogo do Monta Setup.",
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": "https://p3dr-dev.github.io/monta-setup/primeiro-pc-como-comecar.html",
+  "author": {
+    "@type": "Person",
+    "name": "Pedro Simões"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Monta Setup",
+    "url": "https://p3dr-dev.github.io/monta-setup/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quanto custa o primeiro PC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O piso técnico do catálogo fica na casa de R$ 2.000 para o núcleo e ~R$ 3.100 com periféricos. Um primeiro PC confortável (16 GB, SSD, GPU de entrada) fica na faixa de R$ 3.000 a R$ 4.000. Acima disso você compra mais desempenho, não mais funcionalidade."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Primeiro PC: novo ou usado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para o primeiro PC, misture: fonte, SSD e placa-mãe novos; GPU e gabinete usados bem testados rendem muito. Se não quiser risco, compre novo com garantia - a diferença de preço é o prêmio da tranquilidade."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Notebook ou desktop como primeiro PC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se precisa levar para aula/trabalho, notebook. Se fica na mesa, desktop rende mais por real e dura mais. Muitos resolvem com notebook + monitor em casa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que NÃO economizar no primeiro PC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fonte (pode levar tudo junto), SSD (sem HD como único disco) e uma placa-mãe decente. O que pode esperar: GPU topo, 32 GB, RGB e gabinete caro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por onde começo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Defina orçamento e uso, monte no Monta Setup, confira compatibilidade, compare o preço real em cada loja e só então compre. A trilha desta página liga cada etapa ao guia certo."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Monta Setup",
+      "item": "https://p3dr-dev.github.io/monta-setup/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Primeiro PC: por onde começar",
+      "item": "https://p3dr-dev.github.io/monta-setup/primeiro-pc-como-comecar.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <main class="guide">
+    <h1>Primeiro PC: por onde começar</h1>
+    <p class="lead">Comprar o primeiro PC é menos sobre peça e mais sobre ordem: decidir orçamento, uso e mobilidade, depois escolher as peças que combinam e só então comparar preço. Esta é a trilha completa, com builds reais do <a href="./">Monta Setup</a>.</p>
+
+    <h2>1. Três decisões antes de qualquer peça</h2>
+    <table>
+      <thead><tr><th>Decisão</th><th>Pergunta</th><th>Guia</th></tr></thead>
+      <tbody>
+        <tr><td>Quanto gastar</td><td>Teto total (PC + monitor + periféricos)</td><td><a href="quanto-custa-montar-pc.html">Quanto custa um PC</a></td></tr>
+        <tr><td>Para quê</td><td>Jogar, estudar, trabalhar, criar?</td><td><a href="guias.html">Guias por uso</a></td></tr>
+        <tr><td>Onde</td><td>Precisa levar ou fica na mesa?</td><td><a href="notebook-ou-desktop.html">Notebook ou desktop</a></td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Quanto custa entrar</h2>
+    <p>O menor conjunto que o motor monta hoje (não é recomendação - é o piso):</p>
+    <div class="preset-grid">
+<article class="preset"><h3>núcleo mínimo</h3><p class="preset-parts">Xeon E5-2620 v3 · Radeon RX 570 4 GB · 4 GB (1x4) DDR4-2400 CL16 · MP510 480 GB NVMe</p><p class="preset-rest">MR9A-H X99 · Dash 500 W · CH510 · Hazel 120 mm</p><p class="preset-total"><strong>R$ 1.983,61</strong> · índice 11/100 · <a href="index.html#s=cpu-xeon2620v3,mb-x99-mr9ah,ram-ddr4-4-2400,gpu-rx570,ssd-mp510-480,psu-vinik-dash500,case-ch510,cooler-mancer-hazel">abrir no montador</a></p></article>
+    </div>
+
+    <h2>3. Três faixas para começar</h2>
+    <div class="preset-grid">
+<article class="preset"><h3>PC até R$ 2.500</h3><p class="preset-parts">Xeon E5-2680 v3 · Radeon RX 570 4 GB · ECC REG 32 GB (1x32) DDR4-3200 CL22 · Black SN770 500 GB NVMe</p><p class="preset-rest">MR9A-H X99 · Dash 500 W · CH510 · Royal Pretor 130</p><p class="preset-total"><strong>R$ 2.482,53</strong> · índice 24/100 · <a href="index.html#s=cpu-xeon2680v3,mb-x99-mr9ah,ram-ecc-32-3200,gpu-rx570,ssd-sn770-500,psu-vinik-dash500,case-ch510,cooler-royal-pretor-130">abrir no montador</a></p></article>
+<article class="preset"><h3>PC até R$ 4.000</h3><p class="preset-parts">Xeon E5-2690 v3 · GeForce GTX 1070 8 GB · Vengeance 64 GB (2x32) DDR4-3200 CL16 · P5 Plus 1 TB NVMe</p><p class="preset-rest">MR9A-H X99 · Dash 500 W · CH510 · Phantom Spirit 120 EVO</p><p class="preset-total"><strong>R$ 3.943,63</strong> · índice 31/100 · <a href="index.html#s=cpu-xeon2690v3,mb-x99-mr9ah,ram-ddr4-64-3200,gpu-gtx1070,ssd-p5-plus-1tb,psu-vinik-dash500,case-ch510,cooler-phantom-spirit-evo">abrir no montador</a></p></article>
+<article class="preset"><h3>PC até R$ 6.000</h3><p class="preset-parts">Xeon E5-2690 v3 · Radeon RX 6800 16 GB · Vengeance 64 GB (2x32) DDR4-3200 CL16 · P5 Plus 1 TB NVMe</p><p class="preset-rest">MR9A-H X99 · Core Reactor 650 W · CH510 · Phantom Spirit 120 EVO</p><p class="preset-total"><strong>R$ 5.981,00</strong> · índice 39/100 · <a href="index.html#s=cpu-xeon2690v3,mb-x99-mr9ah,ram-ddr4-64-3200,gpu-rx6800,ssd-p5-plus-1tb,psu-core-reactor650,case-ch510,cooler-phantom-spirit-evo">abrir no montador</a></p></article>
+    </div>
+
+    <h2>4. A trilha</h2>
+    <ol>
+      <li><strong>Defina o orçamento</strong> - incluindo monitor/periféricos: <a href="quanto-custa-montar-pc.html">quanto custa</a>.</li>
+      <li><strong>Monte no site</strong> - o otimizador escolhe o melhor conjunto: <a href="./">abrir o montador</a>.</li>
+      <li><strong>Confira compatibilidade</strong> - <a href="compatibilidade-de-pecas.html">as regras do motor</a>.</li>
+      <li><strong>Entenda cada peça</strong> - <a href="processador-como-escolher.html">CPU</a>, <a href="placa-mae-como-escolher.html">placa-mãe</a>, <a href="memoria-ram-quanto-preciso.html">RAM</a>, <a href="placa-de-video-como-escolher.html">GPU</a>, <a href="ssd-como-escolher.html">SSD</a>, <a href="fonte-para-pc-quantos-watts.html">fonte</a>.</li>
+      <li><strong>Compare preço real</strong> - <a href="pc-usado.html">novo x usado</a> e <a href="pc-pronto-ou-montado.html">pronto x montado</a>.</li>
+      <li><strong>Monte</strong> - <a href="montagem-de-pc-passo-a-passo.html">montagem em 8 passos</a>.</li>
+      <li><strong>Primeiro boot</strong> - BIOS, XMP, sistema e teste.</li>
+    </ol>
+
+    <h2>5. O que não economizar (e o que pode esperar)</h2>
+    <ul>
+      <li><strong>Não economize:</strong> fonte, SSD e placa-mãe decente.</li>
+      <li><strong>Pode esperar:</strong> GPU topo, 32 GB, RGB, gabinete caro, monitor 1440p.</li>
+    </ul>
+
+    <h2>6. Quer o caminho completo em PDF?</h2>
+    <p>O <a href="guia-de-compra-pc.html">Guia de Compra de PC 2026</a> junta a decisão de peças, compatibilidade, montagem e onde comprar numa leitura só.</p>
+
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Páginas do Monta Setup">
+      <a href="./">Montador</a>
+      <a href="guias.html">Guias</a>
+      <a href="guia-de-compra-pc.html">E-book</a>
+      <a href="privacidade.html">Privacidade</a>
+    </nav>
+    <p>Monta Setup - especificação real, preço real. Feito por Pedro Simões.</p>
+  </footer>
+</body>
+</html>
