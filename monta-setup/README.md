@@ -63,6 +63,7 @@ caixa-de-som-como-escolher.html  tipo, conexão e potência das caixas de som (g
 montagem-de-pc-passo-a-passo.html  ordem de montagem, primeiro boot e checklist (gerado por tools/gen-pages.js)
 pc-para-ia.html  VRAM por tamanho de modelo e presets para IA local (gerado por tools/gen-pages.js)
 pc-para-design-3d.html  builds e prioridades para modelagem e render 3D (gerado por tools/gen-pages.js)
+pc-para-cad-e-engenharia.html  CAD, BIM e GPU certificada (gerado por tools/gen-pages.js)
 checklist-de-compra.html  folha de compra imprimível com referências de preço (gerado por tools/gen-pages.js)
 primeiro-pc-como-comecar.html  trilha do primeiro PC com builds e links (gerado por tools/gen-pages.js)
 pc-para-musica.html  builds e prioridades para produção musical (gerado por tools/gen-pages.js)
