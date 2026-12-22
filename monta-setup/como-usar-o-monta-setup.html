@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como usar o Monta Setup - guia do montador de PC</title>
+  <meta name="description" content="Guia do montador: escolher peças, preço real, otimizador com perfis, comparador, slots A/B, já tenho, extras de RAM e disco, JSON e atalhos.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#08090c">
+  <meta property="og:title" content="Como usar o Monta Setup - guia do montador de PC">
+  <meta property="og:description" content="Guia do montador: escolher peças, preço real, otimizador com perfis, comparador, slots A/B, já tenho, extras de RAM e disco, JSON e atalhos.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://p3dr-dev.github.io/monta-setup/como-usar-o-monta-setup.html">
+  <meta property="og:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Monta Setup">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Como usar o Monta Setup - guia do montador de PC">
+  <meta name="twitter:description" content="Guia do montador: escolher peças, preço real, otimizador com perfis, comparador, slots A/B, já tenho, extras de RAM e disco, JSON e atalhos.">
+  <meta name="twitter:image" content="https://p3dr-dev.github.io/monta-setup/og-image.png">
+  <link rel="canonical" href="https://p3dr-dev.github.io/monta-setup/como-usar-o-monta-setup.html">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 40px 20px 20px; line-height: 1.7; }
+    .guide h1 { font-size: 32px; margin-bottom: 8px; }
+    .guide h2 { font-size: 20px; margin-top: 34px; }
+    .guide h3 { font-size: 16px; margin-top: 22px; }
+    .guide p, .guide li { color: var(--muted); }
+    .guide a { color: var(--accent); }
+    .guide .lead { color: var(--text); font-size: 17px; }
+    .guide .note { border-left: 3px solid var(--accent-line); padding: 8px 14px; background: var(--panel); border-radius: 0 10px 10px 0; }
+    .guide table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+    .guide th, .guide td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    .guide th { color: var(--text); }
+    .guide td { color: var(--muted); }
+    .guide .bad { color: #e08a7d; }
+    .guide .warn { color: #e8d18f; }
+    .guide-list { padding-left: 20px; }
+    .guide-list li { margin: 5px 0; }
+    .glossary dt { color: var(--text); font-weight: 600; margin-top: 12px; }
+    .glossary dd { margin: 2px 0 0; }
+    .check { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .check th, .check td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
+    .check td.blank { border-bottom: 1px solid var(--dim); min-width: 110px; }
+    .check td.box { width: 24px; text-align: center; }
+    .check td.box:before { content: "\2610"; color: var(--muted); }
+    ul.checks { list-style: none; padding-left: 0; }
+    ul.checks li:before { content: "\2610 "; color: var(--accent); }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .bg-glow, .site-footer { display: none !important; }
+      .guide { max-width: none; padding: 0; }
+      .guide p, .guide li, .guide td, .guide th { color: #000 !important; }
+      .guide a { color: #000 !important; text-decoration: none; }
+      .guide h2 { border-top: 1px solid #000; page-break-after: avoid; }
+      .check td.blank { border-bottom: 1px solid #000 !important; }
+      .note { border: 1px solid #000 !important; background: #fff !important; }
+    }
+    .preset-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; }
+    .preset { border: 1px solid var(--accent-line); border-radius: 12px; padding: 14px 16px; background: var(--panel, rgba(255,255,255,0.03)); }
+    .preset h3 { margin: 0 0 6px; font-size: 15px; }
+    .preset-parts { margin: 0; color: var(--text); font-size: 13px; }
+    .preset-rest { margin: 2px 0 0; color: var(--dim); font-size: 12px; }
+    .preset-total { margin: 8px 0 0; font-size: 13px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Como usar o Monta Setup",
+  "description": "Guia do montador: escolher peças, preço real, otimizador com perfis, comparador, slots A/B, já tenho, extras de RAM e disco, JSON e atalhos.",
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": "https://p3dr-dev.github.io/monta-setup/como-usar-o-monta-setup.html",
+  "author": {
+    "@type": "Person",
+    "name": "Pedro Simões"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Monta Setup",
+    "url": "https://p3dr-dev.github.io/monta-setup/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O Monta Setup precisa de cadastro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Abra o site e use - não há conta, login nem envio de dados para servidor. Tudo fica no seu navegador e no endereço da página."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como o site salva o meu build?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No endereço da página (#s=...&p=...&e=...) e no armazenamento do navegador: recarregar mantém tudo e \"copiar link do build\" compartilha."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funciona offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, depois de abrir uma vez pelo link online: o service worker guarda o app. Abrindo o index.html direto do disco também funciona."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Preciso instalar algo para preços ao vivo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Só se você quiser consultar preços de loja em tempo real: rode o servidor local do projeto (npm run serve). Sem ele, o resto do site funciona normalmente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O otimizador escolhe por marca?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Ele usa o índice de desempenho por preço, sem marca, condição ou loja. Você trava o que não quer trocar e ele monta o resto."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Monta Setup",
+      "item": "https://p3dr-dev.github.io/monta-setup/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Como usar o Monta Setup",
+      "item": "https://p3dr-dev.github.io/monta-setup/como-usar-o-monta-setup.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <main class="guide">
+    <h1>Como usar o Monta Setup</h1>
+    <p class="lead">O montador faz mais do que parece: além de escolher peças, ele otimiza por orçamento, compara, guarda builds, lê preços ao vivo e funciona offline. Este é o mapa de tudo. <a href="./">Abrir o montador</a>.</p>
+
+    <h2>1. Montar peça por peça</h2>
+    <p>Escolha a categoria no trilho lateral, filtre por plataforma (AM4, DDR4...), busque por spec e clique em Selecionar. O resumo mostra compatibilidade, consumo, fonte recomendada e o total em tempo real.</p>
+
+    <h2>2. Preço real</h2>
+    <p>Cada peça tem links de loja e um campo de preço: cole o valor do anúncio (novo ou usado) e ele entra no total e no otimizador. Oferta verificada aparece com link direto, data e estoque.</p>
+
+    <h2>3. Otimizador por orçamento</h2>
+    <ul>
+      <li>Informe o orçamento e escolha as categorias - ou use os atalhos <strong>todas</strong>, <strong>só as do build</strong>, <strong>perfil gamer</strong> e <strong>perfil trabalho</strong>.</li>
+      <li>Trave peças que você não quer trocar (ou use "travar as peças do build atual").</li>
+      <li>"Ver o menor build compatível" mostra o piso possível.</li>
+      <li>Aplique o resultado: build parcial mantém o resto do seu setup.</li>
+    </ul>
+
+    <h2>4. Comparador</h2>
+    <p>Até 4 peças da mesma categoria lado a lado - specs, preço e compatibilidade.</p>
+
+    <h2>5. Slots A/B</h2>
+    <p>Guarde dois builds, compare os totais e carregue o que quiser - útil para "meu PC atual" x "PC novo".</p>
+
+    <h2>6. Já tenho</h2>
+    <p>Marque peças que você já possui: elas ficam travadas, custam zero no orçamento e o resumo mostra o total "a comprar".</p>
+
+    <h2>7. Extras de RAM, disco e monitor</h2>
+    <p>Some unidades extras ao build (até 4 de cada peça) - inclusive o mesmo modelo de RAM, para 2 módulos iguais. Elas entram no consumo, no preço e na compatibilidade.</p>
+
+    <h2>8. Guardar e levar</h2>
+    <ul>
+      <li><strong>Link do build</strong>: tudo no endereço da página.</li>
+      <li><strong>Compartilhar</strong>: menu do sistema ou WhatsApp.</li>
+      <li><strong>JSON</strong>: exporta/importa o build completo (backup).</li>
+      <li><strong>Imprimir resumo</strong>: leva em papel.</li>
+    </ul>
+
+    <h2>9. Pedidos</h2>
+    <p>Anote o que quer melhorar no app com contexto do seu build, copie ou baixe em .txt e cole no chat do assistente - o site é estático e não conversa sozinho com modelo.</p>
+
+    <h2>10. Preços ao vivo (opcional)</h2>
+    <p>Com o servidor local do projeto (npm run serve), o botão "Preços ao vivo" consulta a loja a partir do seu PC. O preço digitado tem prioridade.</p>
+
+    <h2>11. Atalhos</h2>
+    <p><code>/</code> busca · <code>Ctrl+Z</code> desfaz · <code>Ctrl+Shift+Z</code> ou <code>Ctrl+Y</code> refaz.</p>
+
+    <h2>12. Offline e instalação</h2>
+    <p>Depois de abrir pelo link online uma vez, o site funciona offline (PWA). No celular ou no PC dá para instalar pelo navegador.</p>
+
+    <h2>Continue lendo</h2>
+    <ul class="guide-list">
+      <li><a href="guia-de-compra-pc.html">Guia de Compra de PC 2026 (e-book)</a> - o guia completo em PDF, com amostra grátis</li>
+      <li><a href="sobre.html">Sobre o Monta Setup</a> - o que é, como os dados são tratados e quem faz</li>
+      <li><a href="contato.html">Contato</a> - correção, bug, sugestão, privacidade ou compra</li>
+    </ul>
+
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Páginas do Monta Setup">
+      <a href="./">Montador</a>
+      <a href="guias.html">Guias</a>
+      <a href="guia-de-compra-pc.html">E-book</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+      <a href="privacidade.html">Privacidade</a>
+    </nav>
+    <p>Monta Setup - especificação real, preço real. Feito por Pedro Simões.</p>
+  </footer>
+</body>
+</html>
