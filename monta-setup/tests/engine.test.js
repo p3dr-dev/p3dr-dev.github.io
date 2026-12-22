@@ -412,7 +412,7 @@ t("otimizador explica quando extras impedem o build", function () {
 });
 
 t("guia: presets abrem builds compatíveis", function () {
-  ["guia-montagem.html", "pc-gamer-barato.html", "upgrade-pc-antigo.html", "pc-para-estudo-e-trabalho.html", "pc-pronto-ou-montado.html", "melhores-pecas.html", "pc-para-programar.html", "quanto-custa-montar-pc.html", "fonte-para-pc-quantos-watts.html", "pc-para-edicao-de-video.html", "pc-para-streaming.html", "montagem-de-pc-passo-a-passo.html", "pc-para-ia.html", "pc-lento-o-que-trocar.html", "notebook-ou-desktop.html", "pc-para-design-3d.html", "primeiro-pc-como-comecar.html", "pc-para-musica.html", "pc-para-home-office.html", "pc-para-servidor-nas.html"].forEach(function (file) {
+  ["guia-montagem.html", "pc-gamer-barato.html", "upgrade-pc-antigo.html", "pc-para-estudo-e-trabalho.html", "pc-pronto-ou-montado.html", "melhores-pecas.html", "pc-para-programar.html", "quanto-custa-montar-pc.html", "fonte-para-pc-quantos-watts.html", "pc-para-edicao-de-video.html", "pc-para-streaming.html", "montagem-de-pc-passo-a-passo.html", "pc-para-ia.html", "pc-lento-o-que-trocar.html", "notebook-ou-desktop.html", "pc-para-design-3d.html", "primeiro-pc-como-comecar.html", "pc-para-musica.html", "pc-para-home-office.html", "pc-para-servidor-nas.html", "pc-para-emulacao.html"].forEach(function (file) {
     const html = fs.readFileSync(path.join(dir, file), "utf8");
     const hashes = [];
     const re = /href="index\.html#([^"]+)"/g;

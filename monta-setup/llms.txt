@@ -12,6 +12,7 @@
 - [Montagem de PC passo a passo](https://p3dr-dev.github.io/monta-setup/montagem-de-pc-passo-a-passo.html): ordem, primeiro boot e quando não dá imagem.
 - [Compatibilidade de peças](https://p3dr-dev.github.io/monta-setup/compatibilidade-de-pecas.html): as regras que o motor checa, com exemplos reais.
 - [PC gamer barato](https://p3dr-dev.github.io/monta-setup/pc-gamer-barato.html): o que cada orçamento compra em jogos.
+- [PC para emulação](https://p3dr-dev.github.io/monta-setup/pc-para-emulacao.html): PS2 a PS3: CPU por núcleo antes de GPU.
 - [Quanto custa montar um PC](https://p3dr-dev.github.io/monta-setup/quanto-custa-montar-pc.html): piso técnico, faixas e custos esquecidos.
 - [Mapa do orçamento](https://p3dr-dev.github.io/monta-setup/mapa-de-orcamento.html): o que cada R$ 1.000 compra e onde o retorno cai.
 - [Glossário de peças](https://p3dr-dev.github.io/monta-setup/glossario-de-pecas.html): os termos que importam, com números do catálogo.
